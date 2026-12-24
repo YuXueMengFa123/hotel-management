@@ -1,3 +1,4 @@
+
 # IDE / OS
 .idea/
 .vscode/
@@ -17,10 +18,13 @@ logs/
 
 # Secrets and local environment overrides
 .env
-.env.*.local
+.env.*
 !.env.example
-application-local.yml
-application-local.yaml
+**/application-local.yml
+**/application-local.yaml
+
+# Temporary upstream repositories
+_upstream/
 
 # Local databases / dumps
 *.sql.gz
