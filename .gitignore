@@ -1,0 +1,28 @@
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build outputs
+**/target/
+**/dist/
+**/node_modules/
+**/.turbo/
+
+# Logs and local runtime
+*.log
+logs/
+.tmp/
+
+# Secrets and local environment overrides
+.env
+.env.*.local
+!.env.example
+application-local.yml
+application-local.yaml
+
+# Local databases / dumps
+*.sql.gz
+*.dump
+*.bak
