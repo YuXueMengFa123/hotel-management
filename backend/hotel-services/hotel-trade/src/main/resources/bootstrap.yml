@@ -1,0 +1,6 @@
+server:
+  port: 9306
+
+spring:
+  application:
+    name: hotel-trade
