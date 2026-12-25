@@ -44,6 +44,26 @@ public class LoginUser implements Serializable
     private String ipaddr;
 
     /**
+     * 当前租户ID
+     */
+    private Long tenantId;
+
+    /**
+     * 当前租户成员关系ID
+     */
+    private Long membershipId;
+
+    /**
+     * 租户上下文版本
+     */
+    private Long tenantVersion;
+
+    /**
+     * 成员关系上下文版本
+     */
+    private Long membershipVersion;
+
+    /**
      * 权限列表
      */
     private Set<String> permissions;
@@ -116,6 +136,46 @@ public class LoginUser implements Serializable
     public void setIpaddr(String ipaddr)
     {
         this.ipaddr = ipaddr;
+    }
+
+    public Long getTenantId()
+    {
+        return tenantId;
+    }
+
+    public void setTenantId(Long tenantId)
+    {
+        this.tenantId = tenantId;
+    }
+
+    public Long getMembershipId()
+    {
+        return membershipId;
+    }
+
+    public void setMembershipId(Long membershipId)
+    {
+        this.membershipId = membershipId;
+    }
+
+    public Long getTenantVersion()
+    {
+        return tenantVersion;
+    }
+
+    public void setTenantVersion(Long tenantVersion)
+    {
+        this.tenantVersion = tenantVersion;
+    }
+
+    public Long getMembershipVersion()
+    {
+        return membershipVersion;
+    }
+
+    public void setMembershipVersion(Long membershipVersion)
+    {
+        this.membershipVersion = membershipVersion;
     }
 
     public Set<String> getPermissions()
