@@ -1,0 +1,6 @@
+server:
+  port: 9308
+
+spring:
+  application:
+    name: hotel-message

@@ -1,0 +1,6 @@
+server:
+  port: 9307
+
+spring:
+  application:
+    name: hotel-member

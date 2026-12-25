@@ -1,0 +1,6 @@
+server:
+  port: 9304
+
+spring:
+  application:
+    name: hotel-inventory
