@@ -45,6 +45,7 @@
 
 - `GET /repos/.../branches/main` 显示 `protected=false`；`main`、`develop` 均未受保护。
 - 对 `main` 和 `develop` 提交分支保护配置（PUT `/branches/{branch}/protection`）时，GitHub API 均返回 **403 Forbidden**；当前 Git 登录凭据没有仓库 Administration 写权限（仓库用户权限为 admin，但所用 token 权限不足）。
+- 2026-12-25 项目负责人另提供的细粒度 GitHub PAT 再次调用同一 API，仍返回 **403 Forbidden**；分支保护未设置成功。该凭据已在会话中暴露，已建议立即撤销/轮换；执行者未将任何 token 写入仓库或日志。
 - 因此**保护分支和代码评审规则未落实**。S3-02B 未完成，S3-10 最终合并验收仍被该条件阻断（V1.2.1 §6、§10）。
 
 ### 2.2 待项目负责人完成的配置
