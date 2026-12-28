@@ -1,0 +1,6 @@
+server:
+  port: 9309
+
+spring:
+  application:
+    name: hotel-ops

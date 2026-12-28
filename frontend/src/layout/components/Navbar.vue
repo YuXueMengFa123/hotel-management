@@ -9,6 +9,7 @@
     </template>
 
     <div class="right-menu">
+      <tenant-selector />
       <template v-if="appStore.device !== 'mobile'">
         <header-search id="header-search" class="right-menu-item" />
 
@@ -81,6 +82,7 @@ import useUserStore from '@/store/modules/user'
 import useLockStore from '@/store/modules/lock'
 import useSettingsStore from '@/store/modules/settings'
 import HeaderNotice from './HeaderNotice/index.vue'
+import TenantSelector from './TenantSelector/index.vue'
 
 const route = useRoute()
 const router = useRouter()

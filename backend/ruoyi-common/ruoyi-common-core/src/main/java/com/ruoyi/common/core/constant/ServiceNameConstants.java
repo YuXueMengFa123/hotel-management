@@ -21,4 +21,9 @@ public class ServiceNameConstants
      * 文件服务的serviceid
      */
     public static final String FILE_SERVICE = "ruoyi-file";
+
+    /**
+     * 酒店平台服务的serviceid
+     */
+    public static final String HOTEL_PLATFORM = "hotel-platform";
 }

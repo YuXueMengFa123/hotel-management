@@ -1,0 +1,6 @@
+server:
+  port: 9305
+
+spring:
+  application:
+    name: hotel-order

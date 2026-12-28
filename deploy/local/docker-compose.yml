@@ -1,0 +1,358 @@
+name: hotel-dev
+
+# Local Docker Personal stack for the hotel platform.
+# - Middleware: MySQL 8, Redis 7, Nacos 3.0.2, RocketMQ 5
+# - Applications: gateway, auth, system, hotel-platform
+# - Frontend: hotel-ui (built from ../../frontend, served by Nginx)
+# - Host ports are bound to loopback only, matching deploy/local/.env access.
+# - The gm-dev stack uses different project/container names and is not touched.
+
+services:
+  hotel-mysql:
+    image: mysql:8.0
+    container_name: hotel-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_ROOT_HOST: "%"
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+      - --lower-case-table-names=1
+      - --max-allowed-packet=64M
+    ports:
+      - "127.0.0.1:13308:3306"
+    volumes:
+      - hotel-mysql-data:/var/lib/mysql
+      - ./init/mysql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  hotel-redis:
+    image: redis:7-alpine
+    container_name: hotel-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:16379:6379"
+    volumes:
+      - hotel-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  hotel-redis-init:
+    image: redis:7-alpine
+    container_name: hotel-redis-init
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        for key in \
+          hotel:tenant:1001:authz-version \
+          hotel:tenant:1002:authz-version \
+          hotel:tenant:1003:authz-version \
+          hotel:tenant:1001:membership:2001:authz-version \
+          hotel:tenant:1002:membership:2002:authz-version \
+          hotel:tenant:1003:membership:2003:authz-version
+        do
+          redis-cli -h hotel-redis SET "$$key" 1 NX >/dev/null
+        done
+    depends_on:
+      hotel-redis:
+        condition: service_healthy
+
+  hotel-rocketmq-namesrv:
+    image: apache/rocketmq:5.3.1
+    container_name: hotel-rocketmq-namesrv
+    restart: unless-stopped
+    # The image runs as uid 3000 while Docker named volumes are root-owned.
+    # Local stack runs as root so the broker can write its store and logs.
+    user: "0:0"
+    command: ["sh", "mqnamesrv"]
+    ports:
+      - "127.0.0.1:19876:9876"
+    volumes:
+      - hotel-rocketmq-namesrv-logs:/home/rocketmq/logs
+
+  hotel-rocketmq-broker:
+    image: apache/rocketmq:5.3.1
+    container_name: hotel-rocketmq-broker
+    restart: unless-stopped
+    user: "0:0"
+    command: ["sh", "mqbroker", "-n", "hotel-rocketmq-namesrv:9876", "-c",
+      "/home/rocketmq/rocketmq-5.3.1/conf/broker.conf"]
+    ports:
+      - "127.0.0.1:10911:10911"
+      - "127.0.0.1:10909:10909"
+    volumes:
+      - ./rocketmq/broker.conf:/home/rocketmq/rocketmq-5.3.1/conf/broker.conf:ro
+      - hotel-rocketmq-store:/home/rocketmq/store
+      - hotel-rocketmq-broker-logs:/home/rocketmq/logs
+    depends_on:
+      - hotel-rocketmq-namesrv
+
+  hotel-nacos:
+    image: nacos/nacos-server:v3.0.2
+    container_name: hotel-nacos
+    restart: unless-stopped
+    environment:
+      MODE: standalone
+      NACOS_DEPLOYMENT_TYPE: merged
+      NACOS_AUTH_ENABLE: "false"
+      NACOS_AUTH_TOKEN: ${NACOS_AUTH_TOKEN}
+      NACOS_AUTH_IDENTITY_KEY: ${NACOS_AUTH_IDENTITY_KEY}
+      NACOS_AUTH_IDENTITY_VALUE: ${NACOS_AUTH_IDENTITY_VALUE}
+      GM_DB_PASSWORD: ${GM_DB_PASSWORD}
+      JVM_XMS: 512m
+      JVM_XMX: 512m
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:8848:8848"
+      - "127.0.0.1:9848:9848"
+      - "127.0.0.1:8849:8080"
+    volumes:
+      - ./nacos/application.properties:/home/nacos/conf/application.properties:ro
+      - hotel-nacos-logs:/home/nacos/logs
+    depends_on:
+      hotel-mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8848/nacos/v1/ns/operator/metrics >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  hotel-config-init:
+    image: nacos/nacos-server:v3.0.2
+    container_name: hotel-config-init
+    restart: "no"
+    entrypoint: ["/bin/sh", "/publish-configs.sh"]
+    volumes:
+      - ./nacos/configs:/configs:ro
+      - ./nacos/publish-configs.sh:/publish-configs.sh:ro
+    depends_on:
+      hotel-nacos:
+        condition: service_healthy
+
+  hotel-auth:
+    image: dockerproxy.net/library/eclipse-temurin:21-jre
+    container_name: hotel-auth
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: dev
+    command:
+      - java
+      - -Dfile.encoding=UTF-8
+      - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
+      - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
+      - -Dspring.data.redis.host=hotel-redis
+      - -Dspring.data.redis.port=6379
+      - -Dsecurity.jwt.secret=${JWT_SECRET}
+      - -Dhotel.context.issuer=ruoyi-auth
+      - -Dhotel.context.key-id=auth-t3
+      - -Dhotel.context.private-key=${AUTH_PRIVATE_KEY}
+      - -jar
+      - /app/app.jar
+    volumes:
+      - ../../backend/ruoyi-auth/target/ruoyi-auth.jar:/app/app.jar:ro
+    ports:
+      - "127.0.0.1:19200:9200"
+    depends_on:
+      hotel-nacos:
+        condition: service_healthy
+      hotel-config-init:
+        condition: service_completed_successfully
+      hotel-redis:
+        condition: service_healthy
+      hotel-redis-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9200'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+
+  hotel-system:
+    image: dockerproxy.net/library/eclipse-temurin:21-jre
+    container_name: hotel-system
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: dev
+      GM_DB_PASSWORD: ${GM_DB_PASSWORD}
+    command:
+      - java
+      - -Dfile.encoding=UTF-8
+      - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
+      - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
+      - -Dspring.data.redis.host=hotel-redis
+      - -Dspring.data.redis.port=6379
+      - "-Dspring.datasource.dynamic.datasource.master.url=jdbc:mysql://hotel-mysql:3306/ry-cloud?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8"
+      - -Dspring.datasource.dynamic.datasource.master.username=root
+      - -Dspring.datasource.dynamic.datasource.master.password=${GM_DB_PASSWORD}
+      - -Dsecurity.jwt.secret=${JWT_SECRET}
+      - -jar
+      - /app/app.jar
+    volumes:
+      - ../../backend/ruoyi-modules/ruoyi-system/target/ruoyi-modules-system.jar:/app/app.jar:ro
+    ports:
+      - "127.0.0.1:19201:9201"
+    depends_on:
+      hotel-nacos:
+        condition: service_healthy
+      hotel-config-init:
+        condition: service_completed_successfully
+      hotel-redis:
+        condition: service_healthy
+      hotel-redis-init:
+        condition: service_completed_successfully
+      hotel-mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9201'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+
+  hotel-platform:
+    image: dockerproxy.net/library/eclipse-temurin:21-jre
+    container_name: hotel-platform
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: dev
+      NACOS_SERVER_ADDR: hotel-nacos:8848
+      GM_DB_PASSWORD: ${GM_DB_PASSWORD}
+      PLATFORM_PRIVATE_KEY: ${PLATFORM_PRIVATE_KEY}
+    command:
+      - java
+      - -Dfile.encoding=UTF-8
+      - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
+      - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
+      - -Dspring.data.redis.host=hotel-redis
+      - -Dspring.data.redis.port=6379
+      - "-Dspring.datasource.url=jdbc:mysql://hotel-mysql:3306/hotel_platform?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8"
+      - -Dspring.datasource.username=root
+      - -Dspring.datasource.password=${GM_DB_PASSWORD}
+      - -Dsecurity.jwt.secret=${JWT_SECRET}
+      - -Dhotel.context.issuer=hotel-platform
+      - -Dhotel.context.key-id=platform-t3
+      - -Dhotel.context.private-key=${PLATFORM_PRIVATE_KEY}
+      - -jar
+      - /app/app.jar
+    volumes:
+      - ../../backend/hotel-services/hotel-platform/target/hotel-platform-1.0.0-SNAPSHOT.jar:/app/app.jar:ro
+    ports:
+      - "127.0.0.1:9301:9301"
+    depends_on:
+      hotel-nacos:
+        condition: service_healthy
+      hotel-config-init:
+        condition: service_completed_successfully
+      hotel-redis:
+        condition: service_healthy
+      hotel-redis-init:
+        condition: service_completed_successfully
+      hotel-mysql:
+        condition: service_healthy
+      hotel-rocketmq-namesrv:
+        condition: service_started
+      hotel-rocketmq-broker:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9301'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+
+  hotel-gateway:
+    image: dockerproxy.net/library/eclipse-temurin:21-jre
+    container_name: hotel-gateway
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: dev
+    command:
+      - java
+      - -Dfile.encoding=UTF-8
+      - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
+      - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
+      - -Dspring.cloud.sentinel.datasource.ds1.nacos.server-addr=hotel-nacos:8848
+      - -Dspring.data.redis.host=hotel-redis
+      - -Dspring.data.redis.port=6379
+      - -Dsecurity.jwt.secret=${JWT_SECRET}
+      - -Dhotel.context.issuer=ruoyi-gateway
+      - -Dhotel.context.key-id=gateway-t3
+      - -Dhotel.context.private-key=${GATEWAY_PRIVATE_KEY}
+      - -jar
+      - /app/app.jar
+    volumes:
+      - ../../backend/ruoyi-gateway/target/ruoyi-gateway.jar:/app/app.jar:ro
+    ports:
+      - "127.0.0.1:18080:8080"
+    depends_on:
+      hotel-nacos:
+        condition: service_healthy
+      hotel-config-init:
+        condition: service_completed_successfully
+      hotel-redis:
+        condition: service_healthy
+      hotel-redis-init:
+        condition: service_completed_successfully
+      hotel-auth:
+        condition: service_healthy
+      hotel-system:
+        condition: service_healthy
+      hotel-platform:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/8080'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+
+  hotel-ui:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+      args:
+        NODE_IMAGE: docker.m.daocloud.io/library/node:22-bookworm-slim
+        NGINX_IMAGE: docker.m.daocloud.io/library/nginx:alpine
+    image: hotel-ui:local
+    container_name: hotel-ui
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      hotel-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  hotel-mysql-data:
+  hotel-redis-data:
+  hotel-nacos-logs:
+  hotel-rocketmq-store:
+  hotel-rocketmq-broker-logs:
+  hotel-rocketmq-namesrv-logs:

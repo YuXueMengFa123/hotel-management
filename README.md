@@ -1,6 +1,6 @@
 # hotel-management
 
-多商户酒店管理与预订平台。当前目录为 INIT-01 仓库初始化骨架，不包含酒店业务实现。
+多商户酒店管理与预订平台。当前处于 INIT-03 实施阶段（S3-03 编码与 T3-02 本地自测完成，待负责人验收；S3-04/S3-05 实现与本地自测完成，待负责人验收；S3-06 实现与本地自测完成，待独立评审与负责人验收），尚未实现酒店业务功能。
 
 ## 目录约定
 
@@ -28,6 +28,8 @@
 
 `platform`、`merchant`、`product`、`inventory`、`order`、`trade`、`member`、`message`、`ops`。不新增独立 Tenant 微服务。服务与 Schema 对应关系以 HLD V1.1、DB V1.3 为准。
 
-## 初始化状态
+## 当前状态
 
-见 `docs/engineering/INIT-01-仓库初始化记录.md`。当前骨架不代表远程 GitHub 仓库已被写入，也不代表构建、启动或数据库部署已验证。
+INIT-01、INIT-02 已完成/冻结；INIT-03 多租户底座进行中（S3-03 上下文建立编码、单元测试与 T3-02 本地端到端自测完成，待项目负责人验收；S3-04/S3-05 实现与本地自测证据已补齐，待项目负责人验收；S3-06 认证集成、前端租户切换与 npm 锁文件实现及本地自测完成，待独立评审与负责人验收；S3-07—S3-10 未开始）。最新状态与下一步见 [INIT-03 实施状态与下一步-2026-12-28](docs/engineering/INIT-03-实施状态与下一步-2026-12-28.md)；S3-03 实现细节见 [S3-03 上下文建立实现与验证记录](docs/engineering/INIT-03-S3-03-上下文建立实现与验证记录.md)，本轮 S3-04/S3-05 见 [传播与清理实现记录](docs/engineering/INIT-03-S3-04-S3-05-传播与清理实现记录.md)，S3-06 见 [认证集成与前端租户切换实现记录](docs/engineering/INIT-03-S3-06-认证集成与前端租户切换实现记录.md) 与 [评审记录](docs/engineering/INIT-03-S3-06-评审记录.md)。
+
+INIT-01 初始化历史见 [INIT-01-仓库初始化记录](docs/engineering/INIT-01-仓库初始化记录.md)。DB V1.3 已归集到 `database/baseline/` 并在本机空库执行；当前已验证网关、认证、系统、平台四个服务及前端的本地 Docker 运行链路，九服务端到端运行尚未完成验证。本地 Docker Desktop 运行栈见 [deploy/local/README.md](deploy/local/README.md)。

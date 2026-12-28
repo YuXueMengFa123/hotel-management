@@ -1,0 +1,12 @@
+spring:
+  data:
+    redis:
+      host: hotel-redis
+      port: 6379
+      password:
+
+tenant:
+  default-id: 1
+  default-hotel-id: 1
+  codes:
+    pilot: 1
