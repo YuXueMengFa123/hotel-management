@@ -5,6 +5,11 @@ spring:
       port: 6379
       password:
 
+hotel:
+  audit:
+    enabled: true
+    url: http://hotel-ops:9309/internal/audit/events
+
 tenant:
   default-id: 1
   default-hotel-id: 1

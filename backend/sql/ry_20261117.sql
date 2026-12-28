@@ -260,6 +260,7 @@ insert into sys_menu values('1057', '生成删除', '115', '3', '#', '', '', '',
 insert into sys_menu values('1058', '导入代码', '115', '2', '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:import',            '#', 'admin', sysdate(), '', null, '');
 insert into sys_menu values('1059', '预览代码', '115', '4', '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:preview',           '#', 'admin', sysdate(), '', null, '');
 insert into sys_menu values('1060', '生成代码', '115', '5', '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:code',              '#', 'admin', sysdate(), '', null, '');
+insert into sys_menu values('1061', '平台跨租户查询', '1', '10', '#', '', '', '', 1, 0, 'F', '0', '0', 'hotel:platform:cross-tenant', '#', 'admin', sysdate(), '', null, '仅授予平台管理员的跨租户只读查询权限');
 
 
 -- ----------------------------

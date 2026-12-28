@@ -2,6 +2,7 @@ package com.ruoyi.hotel.platform.controller;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -70,6 +71,27 @@ public class InternalAuthorizationController
         try
         {
             return R.ok(authorizationService.updateMembershipStatus(tenantId, membershipId, status,
+                    claims.traceId(), claims.userId()));
+        }
+        catch (ServiceException e)
+        {
+            return R.fail(e.getCode() == null ? HttpStatus.BAD_REQUEST : e.getCode(), e.getMessage());
+        }
+    }
+
+    @PostMapping("/tenant/{tenantId}/membership/{membershipId}/role")
+    public R<String> grantMembershipRole(@PathVariable("tenantId") Long tenantId,
+            @PathVariable("membershipId") Long membershipId, @RequestParam("roleId") Long roleId,
+            @RequestHeader(value = SecurityConstants.HOTEL_CONTEXT, required = false) String hotelContext)
+    {
+        HotelContextClaims claims = verifyService(hotelContext);
+        if (claims == null)
+        {
+            return R.fail(HttpStatus.FORBIDDEN, "仅允许服务身份调用");
+        }
+        try
+        {
+            return R.ok(authorizationService.grantMembershipRole(tenantId, membershipId, roleId,
                     claims.traceId(), claims.userId()));
         }
         catch (ServiceException e)

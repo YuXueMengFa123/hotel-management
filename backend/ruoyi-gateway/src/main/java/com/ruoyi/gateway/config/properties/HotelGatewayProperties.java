@@ -1,6 +1,8 @@
 package com.ruoyi.gateway.config.properties;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
@@ -26,6 +28,11 @@ public class HotelGatewayProperties
      * 按目标服务名映射 clientSource。
      */
     private Map<String, String> clientSources = new LinkedHashMap<>();
+
+    /**
+     * 仅这些平台路径允许在用户拥有跨租户权限时签发 PLATFORM 上下文。
+     */
+    private List<String> platformPaths = new ArrayList<>();
 
     public String getClientSource()
     {
@@ -55,6 +62,16 @@ public class HotelGatewayProperties
     public void setClientSources(Map<String, String> clientSources)
     {
         this.clientSources = clientSources == null ? new LinkedHashMap<>() : clientSources;
+    }
+
+    public List<String> getPlatformPaths()
+    {
+        return platformPaths;
+    }
+
+    public void setPlatformPaths(List<String> platformPaths)
+    {
+        this.platformPaths = platformPaths == null ? new ArrayList<>() : platformPaths;
     }
 
     public String resolveClientSource(String audience)

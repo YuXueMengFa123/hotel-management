@@ -15,8 +15,8 @@ import com.ruoyi.hotel.platform.repository.PlatformMembershipRepository;
 import com.ruoyi.hotel.platform.repository.PlatformOutboxRepository;
 
 /**
- * 平台侧的租户授权状态变更。状态写库、授权版本递增和本地 Outbox 写在同一操作中；
- * 版本键缺失时失败关闭，不产生“数据库已改但旧 Token 仍有效”的结果。
+ * 平台侧的租户授权状态变更。状态写库、授权版本递增、本地 Outbox 与审计写在同一操作中；
+ * 版本键缺失或审计失败时失败关闭，不产生“数据库已改但旧 Token 仍有效”的结果。
  */
 @Service
 public class PlatformAuthorizationService
@@ -24,6 +24,7 @@ public class PlatformAuthorizationService
     public static final String TENANT_STATUS_CHANGED = "TENANT_STATUS_CHANGED";
     public static final String MEMBERSHIP_STATUS_CHANGED = "MEMBERSHIP_STATUS_CHANGED";
     public static final String MEMBERSHIP_ROLE_REVOKED = "MEMBERSHIP_ROLE_REVOKED";
+    public static final String MEMBERSHIP_ROLE_GRANTED = "MEMBERSHIP_ROLE_GRANTED";
     public static final String SOURCE_SERVICE = "hotel-platform";
     public static final int EVENT_VERSION = 1;
 
@@ -31,15 +32,17 @@ public class PlatformAuthorizationService
     private final PlatformOutboxRepository outboxRepository;
     private final TenantAuthzVersionService versionService;
     private final ObjectMapper objectMapper;
+    private final PlatformAuditService auditService;
 
     public PlatformAuthorizationService(PlatformMembershipRepository membershipRepository,
             PlatformOutboxRepository outboxRepository, TenantAuthzVersionService versionService,
-            ObjectMapper objectMapper)
+            ObjectMapper objectMapper, PlatformAuditService auditService)
     {
         this.membershipRepository = membershipRepository;
         this.outboxRepository = outboxRepository;
         this.versionService = versionService;
         this.objectMapper = objectMapper;
+        this.auditService = auditService;
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -47,17 +50,27 @@ public class PlatformAuthorizationService
     {
         requireId(tenantId, "tenantId");
         requireStatus(status);
+        String resolvedTraceId = resolveTraceId(traceId);
+        String previousStatus = membershipRepository.findTenantStatus(tenantId);
         if (membershipRepository.updateTenantStatus(tenantId, status) != 1)
         {
+            auditFailure(tenantId, operatorId, TENANT_STATUS_CHANGED, "STATUS_CHANGE",
+                    String.valueOf(tenantId), resolvedTraceId, "租户不存在");
             throw new ServiceException("租户不存在", HttpStatus.NOT_FOUND);
         }
         long tenantVersion = versionService.incrementTenantVersion(tenantId);
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("tenantId", tenantId);
+        data.put("previousStatus", previousStatus);
         data.put("status", status);
         data.put("tenantVersion", tenantVersion);
-        return appendOutbox(tenantId, TENANT_STATUS_CHANGED, "TENANT", String.valueOf(tenantId), traceId,
-                operatorId, data);
+        String eventId = appendOutbox(tenantId, TENANT_STATUS_CHANGED, "TENANT", String.valueOf(tenantId),
+                resolvedTraceId, operatorId, data);
+        Map<String, Object> detail = new LinkedHashMap<>(data);
+        detail.put("eventId", eventId);
+        auditSuccess(tenantId, operatorId, TENANT_STATUS_CHANGED, "STATUS_CHANGE", String.valueOf(tenantId),
+                resolvedTraceId, detail);
+        return eventId;
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -67,18 +80,28 @@ public class PlatformAuthorizationService
         requireId(tenantId, "tenantId");
         requireId(membershipId, "membershipId");
         requireStatus(status);
+        String resolvedTraceId = resolveTraceId(traceId);
+        String previousStatus = membershipRepository.findMembershipStatus(tenantId, membershipId);
         if (membershipRepository.updateMembershipStatus(tenantId, membershipId, status) != 1)
         {
+            auditFailure(tenantId, operatorId, MEMBERSHIP_STATUS_CHANGED, "STATUS_CHANGE",
+                    String.valueOf(membershipId), resolvedTraceId, "成员关系不存在");
             throw new ServiceException("成员关系不存在", HttpStatus.NOT_FOUND);
         }
         long membershipVersion = versionService.incrementMembershipVersion(tenantId, membershipId);
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("tenantId", tenantId);
         data.put("membershipId", membershipId);
+        data.put("previousStatus", previousStatus);
         data.put("status", status);
         data.put("membershipVersion", membershipVersion);
-        return appendOutbox(tenantId, MEMBERSHIP_STATUS_CHANGED, "MEMBERSHIP", String.valueOf(membershipId),
-                traceId, operatorId, data);
+        String eventId = appendOutbox(tenantId, MEMBERSHIP_STATUS_CHANGED, "MEMBERSHIP",
+                String.valueOf(membershipId), resolvedTraceId, operatorId, data);
+        Map<String, Object> detail = new LinkedHashMap<>(data);
+        detail.put("eventId", eventId);
+        auditSuccess(tenantId, operatorId, MEMBERSHIP_STATUS_CHANGED, "STATUS_CHANGE",
+                String.valueOf(membershipId), resolvedTraceId, detail);
+        return eventId;
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -88,8 +111,11 @@ public class PlatformAuthorizationService
         requireId(tenantId, "tenantId");
         requireId(membershipId, "membershipId");
         requireId(roleId, "roleId");
+        String resolvedTraceId = resolveTraceId(traceId);
         if (membershipRepository.revokeMembershipRole(tenantId, membershipId, roleId) != 1)
         {
+            auditFailure(tenantId, operatorId, MEMBERSHIP_ROLE_REVOKED, "REVOKE",
+                    String.valueOf(membershipId), resolvedTraceId, "成员角色关联不存在");
             throw new ServiceException("成员角色关联不存在", HttpStatus.NOT_FOUND);
         }
         long membershipVersion = versionService.incrementMembershipVersion(tenantId, membershipId);
@@ -97,9 +123,60 @@ public class PlatformAuthorizationService
         data.put("tenantId", tenantId);
         data.put("membershipId", membershipId);
         data.put("roleId", roleId);
+        data.put("previousGranted", true);
+        data.put("granted", false);
         data.put("membershipVersion", membershipVersion);
-        return appendOutbox(tenantId, MEMBERSHIP_ROLE_REVOKED, "MEMBERSHIP", String.valueOf(membershipId),
-                traceId, operatorId, data);
+        String eventId = appendOutbox(tenantId, MEMBERSHIP_ROLE_REVOKED, "MEMBERSHIP",
+                String.valueOf(membershipId), resolvedTraceId, operatorId, data);
+        Map<String, Object> detail = new LinkedHashMap<>(data);
+        detail.put("eventId", eventId);
+        auditSuccess(tenantId, operatorId, MEMBERSHIP_ROLE_REVOKED, "REVOKE",
+                String.valueOf(membershipId), resolvedTraceId, detail);
+        return eventId;
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public String grantMembershipRole(Long tenantId, Long membershipId, Long roleId, String traceId,
+            Long operatorId)
+    {
+        requireId(tenantId, "tenantId");
+        requireId(membershipId, "membershipId");
+        requireId(roleId, "roleId");
+        String resolvedTraceId = resolveTraceId(traceId);
+        if (!membershipRepository.membershipExists(tenantId, membershipId))
+        {
+            auditFailure(tenantId, operatorId, MEMBERSHIP_ROLE_GRANTED, "GRANT",
+                    String.valueOf(membershipId), resolvedTraceId, "成员关系不存在");
+            throw new ServiceException("成员关系不存在", HttpStatus.NOT_FOUND);
+        }
+        if (!membershipRepository.activeRoleExists(tenantId, roleId))
+        {
+            auditFailure(tenantId, operatorId, MEMBERSHIP_ROLE_GRANTED, "GRANT",
+                    String.valueOf(membershipId), resolvedTraceId, "角色不存在或未启用");
+            throw new ServiceException("角色不存在或未启用", HttpStatus.NOT_FOUND);
+        }
+        if (membershipRepository.membershipRoleExists(tenantId, membershipId, roleId)
+                || membershipRepository.grantMembershipRole(tenantId, membershipId, roleId) != 1)
+        {
+            auditFailure(tenantId, operatorId, MEMBERSHIP_ROLE_GRANTED, "GRANT",
+                    String.valueOf(membershipId), resolvedTraceId, "角色已授予或授予冲突");
+            throw new ServiceException("角色已授予或授予冲突", HttpStatus.CONFLICT);
+        }
+        long membershipVersion = versionService.incrementMembershipVersion(tenantId, membershipId);
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("tenantId", tenantId);
+        data.put("membershipId", membershipId);
+        data.put("roleId", roleId);
+        data.put("previousGranted", false);
+        data.put("granted", true);
+        data.put("membershipVersion", membershipVersion);
+        String eventId = appendOutbox(tenantId, MEMBERSHIP_ROLE_GRANTED, "MEMBERSHIP",
+                String.valueOf(membershipId), resolvedTraceId, operatorId, data);
+        Map<String, Object> detail = new LinkedHashMap<>(data);
+        detail.put("eventId", eventId);
+        auditSuccess(tenantId, operatorId, MEMBERSHIP_ROLE_GRANTED, "GRANT",
+                String.valueOf(membershipId), resolvedTraceId, detail);
+        return eventId;
     }
 
     private String appendOutbox(Long tenantId, String eventType, String aggregateType, String aggregateId,
@@ -126,6 +203,32 @@ public class PlatformAuthorizationService
         outboxRepository.insert(outboxId, tenantId, operatorId, resolvedTraceId, eventId, aggregateType,
                 aggregateId, eventType, payload, occurredAt);
         return eventId;
+    }
+
+    private void auditSuccess(Long tenantId, Long operatorId, String businessType, String action,
+            String businessId, String traceId, Map<String, Object> detail)
+    {
+        audit(tenantId, operatorId, businessType, action, businessId, "SUCCESS", traceId, detail);
+    }
+
+    private void auditFailure(Long tenantId, Long operatorId, String businessType, String action,
+            String businessId, String traceId, String reason)
+    {
+        Map<String, Object> detail = new LinkedHashMap<>();
+        detail.put("reason", reason);
+        audit(tenantId, operatorId, businessType, action, businessId, "FAILURE", traceId, detail);
+    }
+
+    private void audit(Long tenantId, Long operatorId, String businessType, String action, String businessId,
+            String resultStatus, String traceId, Map<String, Object> detail)
+    {
+        auditService.record(tenantId, operatorId, operatorId == null ? "SERVICE" : "USER", businessType,
+                action, businessId, resultStatus, traceId, detail);
+    }
+
+    private static String resolveTraceId(String traceId)
+    {
+        return traceId == null || traceId.isBlank() ? "event-" + UUID.randomUUID() : traceId;
     }
 
     private static void requireStatus(String status)

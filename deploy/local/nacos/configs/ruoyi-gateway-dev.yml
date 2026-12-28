@@ -69,6 +69,22 @@ spring:
               filters:
                 - StripPrefix=1
 
+            # 酒店平台级跨租户只读入口
+            - id: hotel-platform-admin
+              uri: lb://hotel-platform
+              predicates:
+                - Path=/platform/tenants/**
+              filters:
+                - StripPrefix=0
+
+hotel:
+  gateway:
+    platform-paths:
+      - /platform/tenants/**
+  audit:
+    enabled: true
+    url: http://hotel-ops:9309/internal/audit/events
+
 # 安全配置
 security:
   # 验证码

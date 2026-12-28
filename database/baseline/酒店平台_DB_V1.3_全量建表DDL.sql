@@ -1784,7 +1784,7 @@ USE `hotel_ops`;
 -- Table: ht_business_audit_log
 CREATE TABLE ht_business_audit_log (
     id BIGINT NOT NULL COMMENT '主键ID，使用雪花算法或统一ID服务生成',
-    tenant_id BIGINT NOT NULL COMMENT '所属租户ID，用于租户数据隔离',
+    tenant_id BIGINT COMMENT '所属租户ID，用于租户数据隔离；认证前/平台级事件可为空，原因写入 detail_json',
     merchant_id BIGINT COMMENT '所属商户ID，用于商户数据隔离',
     store_id BIGINT COMMENT '所属门店ID，用于门店维度查询和权限校验',
     operator_id BIGINT COMMENT '操作人用户ID',

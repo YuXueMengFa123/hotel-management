@@ -21,6 +21,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import com.ruoyi.auth.form.LoginBody;
 import com.ruoyi.auth.form.TenantSwitchBody;
+import com.ruoyi.auth.service.AuthAuditService;
 import com.ruoyi.auth.service.SysLoginService;
 import com.ruoyi.auth.service.TenantSessionService;
 import com.ruoyi.common.core.domain.R;
@@ -40,6 +41,9 @@ class TokenControllerTest
 
     @Mock
     private TenantSessionService tenantSessionService;
+
+    @Mock
+    private AuthAuditService authAuditService;
 
     @InjectMocks
     private TokenController controller;
@@ -84,6 +88,25 @@ class TokenControllerTest
         assertEquals(200L, data.get("membership_id"));
         assertEquals("tenant-100", data.get("tenant_name"));
         assertEquals(user.getAvailableTenants(), data.get("available_tenants"));
+        verify(authAuditService).recordLoginSuccess(user);
+    }
+
+    @Test
+    void loginAuditFailureDeletesIssuedToken()
+    {
+        LoginBody form = new LoginBody();
+        form.setUsername("alice");
+        form.setPassword("secret");
+        when(sysLoginService.login("alice", "secret", null, null)).thenReturn(user);
+        Map<String, Object> token = new LinkedHashMap<>();
+        token.put("access_token", "token-1");
+        when(tokenService.createToken(user)).thenReturn(token);
+        doThrow(new ServiceException("审计写入失败", 503)).when(authAuditService)
+                .recordLoginSuccess(user);
+
+        assertThrows(ServiceException.class, () -> controller.login(form));
+
+        verify(tokenService).delLoginUser("token-1");
     }
 
     @Test
@@ -112,6 +135,33 @@ class TokenControllerTest
         assertEquals(101L, data.get("tenant_id"));
         assertEquals(201L, data.get("membership_id"));
         verify(tokenService).delLoginUser("old-token");
+        verify(authAuditService).recordSwitchSuccess(100L, 200L, user);
+    }
+
+    @Test
+    void switchAuditFailureDeletesNewTokenAndKeepsOldToken()
+    {
+        TenantSwitchBody form = new TenantSwitchBody();
+        form.setTenantId(101L);
+        form.setMembershipId(201L);
+        HttpServletRequest request = org.mockito.Mockito.mock(HttpServletRequest.class);
+        when(request.getHeader("Authorization")).thenReturn("Bearer old-token");
+        when(tokenService.getLoginUser(request)).thenReturn(user);
+        org.mockito.Mockito.doAnswer(invocation -> {
+            user.setTenantId(101L);
+            user.setMembershipId(201L);
+            return null;
+        }).when(tenantSessionService).switchTenant(user, 101L, 201L);
+        Map<String, Object> token = new LinkedHashMap<>();
+        token.put("access_token", "new-token");
+        when(tokenService.createToken(user)).thenReturn(token);
+        doThrow(new ServiceException("审计写入失败", 503)).when(authAuditService)
+                .recordSwitchSuccess(100L, 200L, user);
+
+        assertThrows(ServiceException.class, () -> controller.switchTenant(form, request));
+
+        verify(tokenService).delLoginUser("new-token");
+        verify(tokenService, never()).delLoginUser("old-token");
     }
 
     @Test
@@ -143,5 +193,6 @@ class TokenControllerTest
 
         verify(tokenService, never()).delLoginUser("old-token");
         verify(tokenService, never()).createToken(user);
+        verify(authAuditService).recordSwitchFailure(user, 101L, 201L, "目标租户或成员关系无效");
     }
 }

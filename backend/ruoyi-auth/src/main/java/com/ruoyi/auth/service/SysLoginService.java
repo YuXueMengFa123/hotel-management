@@ -42,6 +42,9 @@ public class SysLoginService
     @Autowired
     private TenantSessionService tenantSessionService;
 
+    @Autowired
+    private AuthAuditService authAuditService;
+
     /**
      * 登录（兼容既有调用）
      */
@@ -51,9 +54,28 @@ public class SysLoginService
     }
 
     /**
-     * 登录，并解析可选的租户选择器。
+     * 登录，并解析可选的租户选择器。任何拒绝都同步写审计，审计写入失败同样拒绝。
      */
     public LoginUser login(String username, String password, Long tenantId, Long membershipId)
+    {
+        try
+        {
+            return doLogin(username, password, tenantId, membershipId);
+        }
+        catch (ServiceException e)
+        {
+            authAuditService.recordLoginFailure(username, tenantId, membershipId, e.getMessage());
+            throw e;
+        }
+        catch (RuntimeException e)
+        {
+            String message = StringUtils.isBlank(e.getMessage()) ? "登录处理异常" : e.getMessage();
+            authAuditService.recordLoginFailure(username, tenantId, membershipId, message);
+            throw e;
+        }
+    }
+
+    private LoginUser doLogin(String username, String password, Long tenantId, Long membershipId)
     {
         // 用户名或密码为空 错误
         if (StringUtils.isAnyBlank(username, password))

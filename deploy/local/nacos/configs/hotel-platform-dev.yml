@@ -31,7 +31,12 @@ hotel:
       hotel-platform:
         - TENANT_STATUS_CHANGED
         - MEMBERSHIP_STATUS_CHANGED
+        - MEMBERSHIP_ROLE_GRANTED
         - MEMBERSHIP_ROLE_REVOKED
+
+  audit:
+    enabled: true
+    url: http://hotel-ops:9309/internal/audit/events
 
 rocketmq:
   name-server: hotel-rocketmq-namesrv:9876

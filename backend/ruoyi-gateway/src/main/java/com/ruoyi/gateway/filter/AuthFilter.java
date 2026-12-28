@@ -1,11 +1,14 @@
 package com.ruoyi.gateway.filter;
 
 import java.time.Instant;
+import java.util.LinkedHashMap;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.cloud.gateway.route.Route;
@@ -15,9 +18,12 @@ import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import com.ruoyi.common.core.constant.CacheConstants;
+import com.ruoyi.common.core.constant.Constants;
 import com.ruoyi.common.core.constant.HttpStatus;
 import com.ruoyi.common.core.constant.SecurityConstants;
 import com.ruoyi.common.core.constant.TokenConstants;
+import com.ruoyi.common.core.audit.AuditEvent;
+import com.ruoyi.common.core.audit.HotelAuditClient;
 import com.ruoyi.common.core.tenant.HotelContextClaims;
 import com.ruoyi.common.core.tenant.HotelContextSigner;
 import com.ruoyi.common.core.tenant.PrincipalType;
@@ -52,16 +58,26 @@ public class AuthFilter implements GlobalFilter, Ordered
     private final TenantAuthzVersionService versionService;
     private final ObjectProvider<HotelContextSigner> signerProvider;
     private final HotelGatewayProperties gatewayProperties;
+    private final ObjectProvider<HotelAuditClient> auditProvider;
 
     public AuthFilter(IgnoreWhiteProperties ignoreWhite, RedisService redisService,
             TenantAuthzVersionService versionService, ObjectProvider<HotelContextSigner> signerProvider,
             HotelGatewayProperties gatewayProperties)
+    {
+        this(ignoreWhite, redisService, versionService, signerProvider, gatewayProperties, null);
+    }
+
+    @Autowired
+    public AuthFilter(IgnoreWhiteProperties ignoreWhite, RedisService redisService,
+            TenantAuthzVersionService versionService, ObjectProvider<HotelContextSigner> signerProvider,
+            HotelGatewayProperties gatewayProperties, ObjectProvider<HotelAuditClient> auditProvider)
     {
         this.ignoreWhite = ignoreWhite;
         this.redisService = redisService;
         this.versionService = versionService;
         this.signerProvider = signerProvider;
         this.gatewayProperties = gatewayProperties;
+        this.auditProvider = auditProvider;
     }
 
     @Override
@@ -144,7 +160,15 @@ public class AuthFilter implements GlobalFilter, Ordered
         }
 
         String audience = resolveAudience(sanitizedExchange);
-        if (isHotelAudience(audience))
+        if (isPlatformRoute(url))
+        {
+            Mono<Void> rejected = attachPlatformContext(sanitizedExchange, request, mutate, loginUser, audience);
+            if (rejected != null)
+            {
+                return rejected;
+            }
+        }
+        else if (isHotelAudience(audience))
         {
             Mono<Void> rejected = attachHotelContext(sanitizedExchange, request, mutate, loginUser, audience);
             if (rejected != null)
@@ -160,6 +184,104 @@ public class AuthFilter implements GlobalFilter, Ordered
         // 内部请求来源参数清除；HotelHeaderSanitizer 已在前面移除，这里只做防御。
         removeHeader(mutate, SecurityConstants.FROM_SOURCE);
         return chain.filter(sanitizedExchange.mutate().request(mutate.build()).build());
+    }
+
+    /**
+     * 平台级跨租户路由：只有拥有系统权限的用户才签发 PLATFORM 上下文；拒绝事件必须同步写审计，审计失败返回 503。
+     */
+    private Mono<Void> attachPlatformContext(ServerWebExchange exchange, ServerHttpRequest request,
+            ServerHttpRequest.Builder mutate, LoginUser loginUser, String audience)
+    {
+        if (!"hotel-platform".equals(audience))
+        {
+            return auditAndForbidden(exchange, loginUser, request.getURI().getPath(),
+                    "平台级路由目标不正确", "audience=hotel-platform");
+        }
+        if (!hasPermission(loginUser, SecurityConstants.PLATFORM_CROSS_TENANT_PERMISSION))
+        {
+            return auditAndForbidden(exchange, loginUser, request.getURI().getPath(),
+                    "缺少平台级跨租户权限", SecurityConstants.PLATFORM_CROSS_TENANT_PERMISSION);
+        }
+        HotelContextSigner signer = signerProvider.getIfAvailable();
+        if (signer == null)
+        {
+            log.error("[鉴权异常处理]平台内部上下文签发器未配置");
+            return serviceUnavailableResponse(exchange, "酒店内部上下文签发器未配置");
+        }
+        long issuedAt = Instant.now().getEpochSecond();
+        long ttl = gatewayProperties.getContextTtlSeconds() > 0
+                ? gatewayProperties.getContextTtlSeconds() : DEFAULT_CONTEXT_TTL_SECONDS;
+        HotelContextClaims contextClaims = HotelContextClaims.builder()
+                .version(1)
+                .issuer(signer.getIssuer())
+                .audience(audience)
+                .origin(signer.getIssuer())
+                .principalType(PrincipalType.PLATFORM)
+                .userId(loginUser.getUserid())
+                .traceId(IdUtils.fastUUID())
+                .clientSource(gatewayProperties.resolveClientSource(audience))
+                .issuedAt(issuedAt)
+                .expiresAt(issuedAt + ttl)
+                .build();
+        String contextToken;
+        try
+        {
+            contextToken = signer.sign(contextClaims);
+        }
+        catch (RuntimeException e)
+        {
+            log.error("[鉴权异常处理]平台内部上下文签发失败", e);
+            return serviceUnavailableResponse(exchange, "酒店内部上下文签发失败");
+        }
+        mutate.header(SecurityConstants.HOTEL_CONTEXT, contextToken);
+        return null;
+    }
+
+    private Mono<Void> auditAndForbidden(ServerWebExchange exchange, LoginUser loginUser, String path,
+            String reason, String requiredPermission)
+    {
+        try
+        {
+            HotelAuditClient auditClient = auditProvider == null ? null : auditProvider.getIfAvailable();
+            if (auditClient == null)
+            {
+                throw new IllegalStateException("审计写入客户端未配置");
+            }
+            AuditEvent event = new AuditEvent();
+            event.setOperatorId(loginUser.getUserid());
+            event.setOperatorType("USER");
+            event.setBusinessType("ACCESS_DENIED");
+            event.setAction("ACCESS");
+            event.setBusinessId(path);
+            event.setResultStatus("DENIED");
+            event.setRequestId(StringUtils.isEmpty(exchange.getRequest().getId()) ? IdUtils.fastUUID()
+                    : exchange.getRequest().getId());
+            Map<String, Object> detail = new LinkedHashMap<>();
+            detail.put("tenantIdReason", "平台级跨租户访问不绑定单一租户");
+            detail.put("targetPath", path);
+            detail.put("requiredPermission", requiredPermission);
+            detail.put("reason", reason);
+            event.setDetail(detail);
+            auditClient.record(event);
+        }
+        catch (RuntimeException e)
+        {
+            log.error("[鉴权异常处理]平台越权审计写入失败", e);
+            return serviceUnavailableResponse(exchange, "审计写入失败");
+        }
+        return forbiddenResponse(exchange, reason);
+    }
+
+    private boolean isPlatformRoute(String url)
+    {
+        return StringUtils.matches(url, gatewayProperties.getPlatformPaths());
+    }
+
+    private boolean hasPermission(LoginUser loginUser, String permission)
+    {
+        return loginUser.getPermissions() != null
+                && (loginUser.getPermissions().contains(permission)
+                        || loginUser.getPermissions().contains(Constants.ALL_PERMISSION));
     }
 
     /**
