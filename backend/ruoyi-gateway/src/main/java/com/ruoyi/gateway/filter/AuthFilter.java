@@ -1,10 +1,15 @@
 package com.ruoyi.gateway.filter;
 
+import java.time.Instant;
+import java.util.Locale;
+import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
+import org.springframework.cloud.gateway.route.Route;
+import org.springframework.cloud.gateway.support.ServerWebExchangeUtils;
 import org.springframework.core.Ordered;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.stereotype.Component;
@@ -13,17 +18,26 @@ import com.ruoyi.common.core.constant.CacheConstants;
 import com.ruoyi.common.core.constant.HttpStatus;
 import com.ruoyi.common.core.constant.SecurityConstants;
 import com.ruoyi.common.core.constant.TokenConstants;
+import com.ruoyi.common.core.tenant.HotelContextClaims;
+import com.ruoyi.common.core.tenant.HotelContextSigner;
+import com.ruoyi.common.core.tenant.PrincipalType;
+import com.ruoyi.common.core.tenant.TenantScope;
 import com.ruoyi.common.core.utils.JwtUtils;
 import com.ruoyi.common.core.utils.ServletUtils;
 import com.ruoyi.common.core.utils.StringUtils;
+import com.ruoyi.common.core.utils.uuid.IdUtils;
 import com.ruoyi.common.redis.service.RedisService;
+import com.ruoyi.common.redis.service.TenantAuthzVersionService;
+import com.ruoyi.gateway.config.properties.HotelGatewayProperties;
 import com.ruoyi.gateway.config.properties.IgnoreWhiteProperties;
+import com.ruoyi.system.api.model.LoginUser;
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import reactor.core.publisher.Mono;
 
 /**
  * 网关鉴权
- * 
+ *
  * @author ruoyi
  */
 @Component
@@ -31,56 +45,269 @@ public class AuthFilter implements GlobalFilter, Ordered
 {
     private static final Logger log = LoggerFactory.getLogger(AuthFilter.class);
 
-    // 排除过滤的 uri 地址，nacos自行添加
-    @Autowired
-    private IgnoreWhiteProperties ignoreWhite;
+    private static final long DEFAULT_CONTEXT_TTL_SECONDS = 120L;
 
-    @Autowired
-    private RedisService redisService;
+    private final IgnoreWhiteProperties ignoreWhite;
+    private final RedisService redisService;
+    private final TenantAuthzVersionService versionService;
+    private final ObjectProvider<HotelContextSigner> signerProvider;
+    private final HotelGatewayProperties gatewayProperties;
 
+    public AuthFilter(IgnoreWhiteProperties ignoreWhite, RedisService redisService,
+            TenantAuthzVersionService versionService, ObjectProvider<HotelContextSigner> signerProvider,
+            HotelGatewayProperties gatewayProperties)
+    {
+        this.ignoreWhite = ignoreWhite;
+        this.redisService = redisService;
+        this.versionService = versionService;
+        this.signerProvider = signerProvider;
+        this.gatewayProperties = gatewayProperties;
+    }
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain)
     {
-        ServerHttpRequest request = exchange.getRequest();
+        // AuthFilter 本身也做一次离线清理，防止后续增加过滤器顺序变化时漏清。
+        ServerHttpRequest request = HotelHeaderSanitizer.sanitize(exchange.getRequest());
+        ServerWebExchange sanitizedExchange = exchange.mutate().request(request).build();
         ServerHttpRequest.Builder mutate = request.mutate();
 
         String url = request.getURI().getPath();
-        // 跳过不需要验证的路径
+        // 跳过不需要验证的路径；白名单路径也已经完成不可信身份头清理。
         if (StringUtils.matches(url, ignoreWhite.getWhites()))
         {
-            return chain.filter(exchange);
+            return chain.filter(sanitizedExchange);
         }
         String token = getToken(request);
         if (StringUtils.isEmpty(token))
         {
-            return unauthorizedResponse(exchange, "令牌不能为空");
+            return unauthorizedResponse(sanitizedExchange, "令牌不能为空");
         }
-        Claims claims = JwtUtils.parseToken(token);
+        Claims claims;
+        try
+        {
+            claims = JwtUtils.parseToken(token);
+        }
+        catch (JwtException | IllegalArgumentException | IllegalStateException e)
+        {
+            return unauthorizedResponse(sanitizedExchange, "令牌验证失败");
+        }
         if (claims == null)
         {
-            return unauthorizedResponse(exchange, "令牌已过期或验证不正确！");
+            return unauthorizedResponse(sanitizedExchange, "令牌已过期或验证不正确！");
         }
         String userkey = JwtUtils.getUserKey(claims);
-        boolean islogin = redisService.hasKey(getTokenKey(userkey));
+        if (StringUtils.isEmpty(userkey))
+        {
+            return unauthorizedResponse(sanitizedExchange, "令牌验证失败");
+        }
+
+        boolean islogin;
+        try
+        {
+            islogin = redisService.hasKey(getTokenKey(userkey));
+        }
+        catch (RuntimeException e)
+        {
+            log.error("[鉴权异常处理]读取登录缓存失败", e);
+            return serviceUnavailableResponse(sanitizedExchange, "登录状态校验失败");
+        }
         if (!islogin)
         {
-            return unauthorizedResponse(exchange, "登录状态已过期");
+            return unauthorizedResponse(sanitizedExchange, "登录状态已过期");
         }
+
+        LoginUser loginUser;
+        try
+        {
+            loginUser = redisService.getCacheObject(getTokenKey(userkey));
+        }
+        catch (RuntimeException e)
+        {
+            log.error("[鉴权异常处理]读取登录用户失败", e);
+            return serviceUnavailableResponse(sanitizedExchange, "登录状态校验失败");
+        }
+        if (loginUser == null)
+        {
+            return unauthorizedResponse(sanitizedExchange, "登录状态已过期");
+        }
+
         String userid = JwtUtils.getUserId(claims);
         String username = JwtUtils.getUserName(claims);
         if (StringUtils.isEmpty(userid) || StringUtils.isEmpty(username))
         {
-            return unauthorizedResponse(exchange, "令牌验证失败");
+            return unauthorizedResponse(sanitizedExchange, "令牌验证失败");
+        }
+        if (!identityMatches(claims, loginUser))
+        {
+            return unauthorizedResponse(sanitizedExchange, "令牌与登录用户不一致");
+        }
+
+        String audience = resolveAudience(sanitizedExchange);
+        if (isHotelAudience(audience))
+        {
+            Mono<Void> rejected = attachHotelContext(sanitizedExchange, request, mutate, loginUser, audience);
+            if (rejected != null)
+            {
+                return rejected;
+            }
         }
 
         // 设置用户信息到请求
         addHeader(mutate, SecurityConstants.USER_KEY, userkey);
         addHeader(mutate, SecurityConstants.DETAILS_USER_ID, userid);
         addHeader(mutate, SecurityConstants.DETAILS_USERNAME, username);
-        // 内部请求来源参数清除
+        // 内部请求来源参数清除；HotelHeaderSanitizer 已在前面移除，这里只做防御。
         removeHeader(mutate, SecurityConstants.FROM_SOURCE);
-        return chain.filter(exchange.mutate().request(mutate.build()).build());
+        return chain.filter(sanitizedExchange.mutate().request(mutate.build()).build());
+    }
+
+    /**
+     * 酒店路由签发上下文；返回非 null 表示请求应被终止。任何无法完成版本校验或签发的情况都失败关闭。
+     */
+    private Mono<Void> attachHotelContext(ServerWebExchange exchange, ServerHttpRequest request,
+            ServerHttpRequest.Builder mutate, LoginUser loginUser, String audience)
+    {
+        if (loginUser.getTenantId() == null || loginUser.getMembershipId() == null)
+        {
+            return forbiddenResponse(exchange, "当前登录状态未选择租户");
+        }
+
+        Long currentTenantVersion;
+        Long currentMembershipVersion;
+        try
+        {
+            currentTenantVersion = versionService.getTenantVersion(loginUser.getTenantId());
+            currentMembershipVersion = versionService.getMembershipVersion(loginUser.getTenantId(),
+                    loginUser.getMembershipId());
+        }
+        catch (RuntimeException e)
+        {
+            log.error("[鉴权异常处理]读取租户授权版本失败", e);
+            return serviceUnavailableResponse(exchange, "租户授权版本校验失败");
+        }
+
+        if (loginUser.getTenantVersion() == null || loginUser.getMembershipVersion() == null
+                || !Objects.equals(currentTenantVersion, loginUser.getTenantVersion())
+                || !Objects.equals(currentMembershipVersion, loginUser.getMembershipVersion()))
+        {
+            return unauthorizedResponse(exchange, "租户授权状态已变化，请重新登录或切换租户");
+        }
+
+        HotelContextSigner signer = signerProvider.getIfAvailable();
+        if (signer == null)
+        {
+            log.error("[鉴权异常处理]酒店内部上下文签发器未配置");
+            return serviceUnavailableResponse(exchange, "酒店内部上下文签发器未配置");
+        }
+
+        String clientSource = gatewayProperties.resolveClientSource(audience);
+        long issuedAt = Instant.now().getEpochSecond();
+        long ttl = gatewayProperties.getContextTtlSeconds() > 0
+                ? gatewayProperties.getContextTtlSeconds() : DEFAULT_CONTEXT_TTL_SECONDS;
+        TenantScope scope = null;
+        if (StringUtils.isNotEmpty(loginUser.getScopeType()))
+        {
+            scope = new TenantScope(loginUser.getScopeType(), loginUser.getScopeMerchantIds(),
+                    loginUser.getScopeStoreIds());
+        }
+        HotelContextClaims contextClaims = HotelContextClaims.builder()
+                .version(1)
+                .issuer(signer.getIssuer())
+                .audience(audience)
+                .origin(signer.getIssuer())
+                .principalType(PrincipalType.USER)
+                .tenantId(loginUser.getTenantId())
+                .membershipId(loginUser.getMembershipId())
+                .userId(loginUser.getUserid())
+                .traceId(IdUtils.fastUUID())
+                .scope(scope)
+                .clientSource(clientSource)
+                .issuedAt(issuedAt)
+                .expiresAt(issuedAt + ttl)
+                .build();
+        String contextToken;
+        try
+        {
+            contextToken = signer.sign(contextClaims);
+        }
+        catch (RuntimeException e)
+        {
+            log.error("[鉴权异常处理]酒店内部上下文签发失败", e);
+            return serviceUnavailableResponse(exchange, "酒店内部上下文签发失败");
+        }
+        mutate.header(SecurityConstants.HOTEL_CONTEXT, contextToken);
+        return null;
+    }
+
+    private boolean identityMatches(Claims claims, LoginUser loginUser)
+    {
+        return Objects.equals(claimLong(claims, SecurityConstants.DETAILS_USER_ID), loginUser.getUserid())
+                && Objects.equals(claimString(claims, SecurityConstants.DETAILS_USERNAME),
+                        loginUser.getUsername())
+                && Objects.equals(claimLong(claims, SecurityConstants.TENANT_ID), loginUser.getTenantId())
+                && Objects.equals(claimLong(claims, SecurityConstants.MEMBERSHIP_ID),
+                        loginUser.getMembershipId())
+                && Objects.equals(claimLong(claims, SecurityConstants.TENANT_VERSION),
+                        loginUser.getTenantVersion())
+                && Objects.equals(claimLong(claims, SecurityConstants.MEMBERSHIP_VERSION),
+                        loginUser.getMembershipVersion());
+    }
+
+    private String claimString(Claims claims, String name)
+    {
+        Object value = claims.get(name);
+        return value == null ? null : String.valueOf(value);
+    }
+
+    private Long claimLong(Claims claims, String name)
+    {
+        Object value = claims.get(name);
+        if (value == null)
+        {
+            return null;
+        }
+        if (value instanceof Number number)
+        {
+            return number.longValue();
+        }
+        try
+        {
+            return Long.parseLong(String.valueOf(value));
+        }
+        catch (NumberFormatException e)
+        {
+            return null;
+        }
+    }
+
+    private String resolveAudience(ServerWebExchange exchange)
+    {
+        Route route = exchange.getAttribute(ServerWebExchangeUtils.GATEWAY_ROUTE_ATTR);
+        if (route == null)
+        {
+            return null;
+        }
+        Object metadataAudience = route.getMetadata() == null ? null : route.getMetadata().get("audience");
+        if (metadataAudience != null && hasText(String.valueOf(metadataAudience)))
+        {
+            return String.valueOf(metadataAudience);
+        }
+        if (route.getUri() != null && hasText(route.getUri().getHost()))
+        {
+            return route.getUri().getHost();
+        }
+        return route.getId();
+    }
+
+    private boolean isHotelAudience(String audience)
+    {
+        return audience != null && audience.toLowerCase(Locale.ROOT).startsWith("hotel-");
+    }
+
+    private boolean hasText(String value)
+    {
+        return value != null && !value.isBlank();
     }
 
     private void addHeader(ServerHttpRequest.Builder mutate, String name, Object value)
@@ -103,6 +330,18 @@ public class AuthFilter implements GlobalFilter, Ordered
     {
         log.error("[鉴权异常处理]请求路径:{},错误信息:{}", exchange.getRequest().getPath(), msg);
         return ServletUtils.webFluxResponseWriter(exchange.getResponse(), msg, HttpStatus.UNAUTHORIZED);
+    }
+
+    private Mono<Void> forbiddenResponse(ServerWebExchange exchange, String msg)
+    {
+        log.error("[鉴权异常处理]请求路径:{},错误信息:{}", exchange.getRequest().getPath(), msg);
+        return ServletUtils.webFluxResponseWriter(exchange.getResponse(), msg, HttpStatus.FORBIDDEN);
+    }
+
+    private Mono<Void> serviceUnavailableResponse(ServerWebExchange exchange, String msg)
+    {
+        log.error("[鉴权异常处理]请求路径:{},错误信息:{}", exchange.getRequest().getPath(), msg);
+        return ServletUtils.webFluxResponseWriter(exchange.getResponse(), msg, HttpStatus.SERVICE_UNAVAILABLE);
     }
 
     /**

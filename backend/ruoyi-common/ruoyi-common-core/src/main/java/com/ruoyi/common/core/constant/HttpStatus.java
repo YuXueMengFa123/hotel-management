@@ -83,6 +83,11 @@ public class HttpStatus
     public static final int ERROR = 500;
 
     /**
+     * 服务不可用
+     */
+    public static final int SERVICE_UNAVAILABLE = 503;
+
+    /**
      * 接口未实现
      */
     public static final int NOT_IMPLEMENTED = 501;

@@ -46,4 +46,29 @@ public class SecurityConstants
      * 角色权限
      */
     public static final String ROLE_PERMISSION = "role_permission";
+
+    /**
+     * 当前租户ID
+     */
+    public static final String TENANT_ID = "tenant_id";
+
+    /**
+     * 当前租户成员关系ID
+     */
+    public static final String MEMBERSHIP_ID = "membership_id";
+
+    /**
+     * 租户上下文版本
+     */
+    public static final String TENANT_VERSION = "tenant_ver";
+
+    /**
+     * 成员关系上下文版本
+     */
+    public static final String MEMBERSHIP_VERSION = "membership_ver";
+
+    /**
+     * 内部租户上下文头
+     */
+    public static final String HOTEL_CONTEXT = "X-Hotel-Context";
 }

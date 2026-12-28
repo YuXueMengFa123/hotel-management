@@ -39,10 +39,21 @@ public class SysLoginService
     @Autowired
     private RedisService redisService;
 
+    @Autowired
+    private TenantSessionService tenantSessionService;
+
     /**
-     * 登录
+     * 登录（兼容既有调用）
      */
     public LoginUser login(String username, String password)
+    {
+        return login(username, password, null, null);
+    }
+
+    /**
+     * 登录，并解析可选的租户选择器。
+     */
+    public LoginUser login(String username, String password, Long tenantId, Long membershipId)
     {
         // 用户名或密码为空 错误
         if (StringUtils.isAnyBlank(username, password))
@@ -81,6 +92,8 @@ public class SysLoginService
 
         LoginUser userInfo = userResult.getData();
         SysUser user = userResult.getData().getSysUser();
+        userInfo.setUserid(user.getUserId());
+        userInfo.setUsername(user.getUserName());
         if (UserStatus.DELETED.getCode().equals(user.getDelFlag()))
         {
             recordLogService.recordLogininfor(username, Constants.LOGIN_FAIL, "对不起，您的账号已被删除");
@@ -92,6 +105,15 @@ public class SysLoginService
             throw new ServiceException("对不起，您的账号：" + username + " 已停用");
         }
         passwordService.validate(user, password);
+        try
+        {
+            userInfo = tenantSessionService.applyLoginSelection(userInfo, tenantId, membershipId);
+        }
+        catch (ServiceException e)
+        {
+            recordLogService.recordLogininfor(username, Constants.LOGIN_FAIL, e.getMessage());
+            throw e;
+        }
         recordLogService.recordLogininfor(username, Constants.LOGIN_SUCCESS, "登录成功");
         recordLoginInfo(user.getUserId());
         return userInfo;

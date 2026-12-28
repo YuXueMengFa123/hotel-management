@@ -61,6 +61,22 @@ public class TokenService
         claimsMap.put(SecurityConstants.USER_KEY, token);
         claimsMap.put(SecurityConstants.DETAILS_USER_ID, userId);
         claimsMap.put(SecurityConstants.DETAILS_USERNAME, userName);
+        if (loginUser.getTenantId() != null)
+        {
+            claimsMap.put(SecurityConstants.TENANT_ID, loginUser.getTenantId());
+        }
+        if (loginUser.getMembershipId() != null)
+        {
+            claimsMap.put(SecurityConstants.MEMBERSHIP_ID, loginUser.getMembershipId());
+        }
+        if (loginUser.getTenantVersion() != null)
+        {
+            claimsMap.put(SecurityConstants.TENANT_VERSION, loginUser.getTenantVersion());
+        }
+        if (loginUser.getMembershipVersion() != null)
+        {
+            claimsMap.put(SecurityConstants.MEMBERSHIP_VERSION, loginUser.getMembershipVersion());
+        }
 
         // 接口返回信息
         Map<String, Object> rspMap = new HashMap<String, Object>();
