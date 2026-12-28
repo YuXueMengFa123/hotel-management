@@ -77,7 +77,7 @@ services:
     restart: unless-stopped
     environment:
       MODE: standalone
-      NACOS_DEPLOYMENT_TYPE: server
+      NACOS_DEPLOYMENT_TYPE: merged
       NACOS_AUTH_ENABLE: "false"
       NACOS_AUTH_TOKEN: ${NACOS_AUTH_TOKEN}
       NACOS_AUTH_IDENTITY_KEY: ${NACOS_AUTH_IDENTITY_KEY}
@@ -89,6 +89,7 @@ services:
     ports:
       - "127.0.0.1:8848:8848"
       - "127.0.0.1:9848:9848"
+      - "127.0.0.1:8849:8080"
     volumes:
       - ./nacos/application.properties:/home/nacos/conf/application.properties:ro
       - hotel-nacos-logs:/home/nacos/logs
@@ -137,7 +138,7 @@ services:
     volumes:
       - ../../backend/ruoyi-auth/target/ruoyi-auth.jar:/app/app.jar:ro
     ports:
-      - "127.0.0.1:9200:9200"
+      - "127.0.0.1:19200:9200"
     depends_on:
       hotel-nacos:
         condition: service_healthy
@@ -178,7 +179,7 @@ services:
     volumes:
       - ../../backend/ruoyi-modules/ruoyi-system/target/ruoyi-modules-system.jar:/app/app.jar:ro
     ports:
-      - "127.0.0.1:9201:9201"
+      - "127.0.0.1:19201:9201"
     depends_on:
       hotel-nacos:
         condition: service_healthy
@@ -265,7 +266,7 @@ services:
     volumes:
       - ../../backend/ruoyi-gateway/target/ruoyi-gateway.jar:/app/app.jar:ro
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:18080:8080"
     depends_on:
       hotel-nacos:
         condition: service_healthy
@@ -299,7 +300,7 @@ services:
     container_name: hotel-ui
     restart: unless-stopped
     ports:
-      - "127.0.0.1:80:80"
+      - "127.0.0.1:8081:80"
     depends_on:
       hotel-gateway:
         condition: service_healthy

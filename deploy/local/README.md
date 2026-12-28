@@ -47,8 +47,8 @@
 
 4. `deploy/local/init/mysql/` 下有首次初始化文件：
 
-   - `01-ry-config-schema.sql`：Nacos `ry-config` 库结构；
-   - `02-ry-cloud-data.sql`：`ry-cloud` 系统库及本地种子数据（已排除其他项目的 `gm_*` 表和视图）；
+   - `01-ry-config.sql`：由仓库 `backend/sql/ry_config_20260818.sql` 原样复制，初始化 Nacos `ry-config` 库；
+   - `02-ry-cloud.sql`：建库语句 + 仓库 `backend/sql/ry_20261117.sql` + 仓库 `backend/sql/quartz.sql`，仅包含本项目系统表和基础数据（`ry_seata_20210128.sql` 当前无 Seata 服务，未使用）；
    - `03-hotel-data.sql`：DB V1.3 酒店库及本地合成测试数据。
 
 这些 SQL 只在 MySQL 数据卷为空时执行；已有数据卷不会重复导入。
@@ -98,14 +98,15 @@ docker compose -f deploy/local/docker-compose.yml --env-file deploy/local/.env u
 |---|---|---|
 | MySQL | `127.0.0.1:13308` → 容器 `3306` | 本机 `MySQL80`/端口 3308 仍可能被宿主服务占用，所以使用 13308 |
 | Redis | `127.0.0.1:16379` → 容器 `6379` | 本机 Redis 服务仍占用 6379，所以使用 16379 |
-| Nacos API | `http://127.0.0.1:8848/nacos`、gRPC `9848` | 本地关闭鉴权、关闭 Console，仅 API |
-| 网关 | `http://127.0.0.1:8080` | 统一入口 |
-| 认证服务 | `http://127.0.0.1:9200` | 直连验证用 |
-| 系统服务 | `http://127.0.0.1:9201` | 直连验证用 |
+| Nacos Server API | `http://127.0.0.1:8848/nacos`、gRPC `9848` | 本地关闭鉴权；Server API 使用 8848 端口 |
+| Nacos Console | `http://127.0.0.1:8849/` | Nacos 3.x 控制台独立端口；默认无 `/nacos` 前缀 |
+| 网关 | `http://127.0.0.1:18080` | 酒店栈统一入口；避免与 `gm-app` 的 `8080` 冲突 |
+| 认证服务 | `http://127.0.0.1:19200` | 直连验证用；避免与 `gm-app` 的 `9200` 冲突 |
+| 系统服务 | `http://127.0.0.1:19201` | 直连验证用；避免与 `gm-app` 的 `9201` 冲突 |
 | 平台服务 | `http://127.0.0.1:9301` | 直连验证用 |
-| 前端 | `http://127.0.0.1`（端口 80） | Nginx 托管生产构建；`/prod-api/` 反向代理到网关 |
+| 前端 | `http://127.0.0.1:8081` | Nginx 托管生产构建；`/prod-api/` 反向代理到网关；避免与 `gm-app` 的 `80` 和 `8080` 冲突 |
 
-所有宿主端口只绑定 `127.0.0.1`。Nacos 健康检查使用 `http://127.0.0.1:8848/nacos/v1/ns/operator/metrics`；Nacos 3.0.2 的 `/nacos/v1/console/health/readiness` 在关闭 Console 后会返回 404。
+所有宿主端口只绑定 `127.0.0.1`。Nacos 健康检查使用 `http://127.0.0.1:8848/nacos/v1/ns/operator/metrics`。Nacos 3.x 的控制台与 Server API 使用不同端口；本地控制台映射到宿主 `8849`（容器内 `8080`），不要访问 `http://127.0.0.1:8848/nacos` 作为控制台地址。
 
 `hotel-platform` 的 Nacos 地址通过 `NACOS_SERVER_ADDR=hotel-nacos:8848` 注入；gateway/auth/system 通过 `-Dspring.cloud.nacos.config.server-addr`、`-Dspring.cloud.nacos.discovery.server-addr` 注入。应用容器内访问中间件一律使用 `hotel-mysql`、`hotel-redis`、`hotel-nacos` 服务名，不依赖宿主端口。
 
@@ -117,23 +118,23 @@ Nacos 配置由 `hotel-config-init` 发布到 `public` 命名空间，内容位�
 
 ```powershell
 # 1) 无租户上下文登录
-$login = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/auth/login `
+$login = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:18080/auth/login `
   -ContentType 'application/json' `
   -Body (@{ username = 'admin'; password = '<本地种子密码>' } | ConvertTo-Json)
 
 # 2) 指定租户/成员登录（示例为本地合成数据 1001/2001）
-$tenantLogin = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/auth/login `
+$tenantLogin = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:18080/auth/login `
   -ContentType 'application/json' `
   -Body (@{ username = 'admin'; password = '<本地种子密码>'; tenantId = 1001; membershipId = 2001 } | ConvertTo-Json)
 
 $tenantLogin.data.access_token
 ```
 
-前端可从 `http://127.0.0.1/` 访问；静态资源与登录页由 Nginx 提供，页面内 `/prod-api/` 请求经 Nginx 转发到 `hotel-gateway:8080`。可先打开页面确认 `index.html` 与静态资源返回 200，再用登录接口确认反向代理：
+前端可从 `http://127.0.0.1:8081/` 访问；静态资源与登录页由 Nginx 提供，页面内 `/prod-api/` 请求经 Nginx 转发到 `hotel-gateway:8080`。可先打开页面确认 `index.html` 与静态资源返回 200，再用登录接口确认反向代理：
 
 ```powershell
 # 经 Nginx 代理登录
-$uiLogin = Invoke-RestMethod -Method Post -Uri http://127.0.0.1/prod-api/auth/login `
+$uiLogin = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8081/prod-api/auth/login `
   -ContentType 'application/json' `
   -Body (@{ username = 'admin'; password = '<本地种子密码>'; tenantId = 1001; membershipId = 2001 } | ConvertTo-Json)
 $uiLogin.code
@@ -153,7 +154,7 @@ $uiLogin.code
 ## 本机限制与注意事项
 
 - 宿主 Windows 服务 `MySQL80`（3306）和 `Redis`（6379）在本会话中无法停止（当前会话不是提升权限会话），所以 Docker 栈将 MySQL/Redis 暴露到 13308/16379。应用容器之间通过 Docker 网络使用 3306/6379，不依赖宿主这两个服务。
-- 本机旧宿主 Java 进程和旧 Nacos 进程已停止；端口 8080/9200/9201/9301/8848 现在由 Docker 发布。
-- Nacos Console 在当前配置中关闭；如果需要控制台，应另行配置独立 Console 端口/部署类型，不要直接启用默认 Console，否则可能再次绑定 8848 并与 Server API 冲突。
+- 本机旧宿主 Java 进程和旧 Nacos 进程已停止；酒店栈发布到宿主 `8081`（前端）、`18080`（网关）、`19200`（认证）、`19201`（系统）、`9301`（平台）、`8848/8849/9848`（Nacos）；`80`、`8080`、`9200`、`9201` 留给 `gm-app`，两套栈可同时运行。
+- Nacos Console 已与 Server 合并启动：Server 使用 `8848`，Console 使用容器内 `8080` 并映射到宿主 `8849`。
 - 本机初始数据包含合成租户/成员/角色；不是生产数据。迁移或提交前必须继续使用 `.gitignore` 逻辑，不得把 `.env`、`init/mysql/*.sql`、私钥或真实凭据纳入版本库。
 - 目前只启动了 INIT-03 验证链路的四个后端应用和前端；其他 RuoYi 服务（gen/job/file/monitor 等）不在本 Compose 中，九服务完整端到端运行仍未覆盖。

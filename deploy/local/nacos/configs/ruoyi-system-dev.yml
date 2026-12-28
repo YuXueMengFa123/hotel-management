@@ -52,7 +52,7 @@ mybatis:
 
 # springdoc配置
 springdoc:
-  gatewayUrl: http://localhost:8080/${spring.application.name}
+  gatewayUrl: http://localhost:18080/${spring.application.name}
   api-docs:
     # 是否开启接口文档
     enabled: true
