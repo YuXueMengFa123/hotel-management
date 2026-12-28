@@ -54,9 +54,29 @@ class TenantSessionServiceTest
         assertEquals(1L, user.getMembershipVersion());
         assertEquals("tenant-100", user.getTenantName());
         assertEquals("ALL_MERCHANT", user.getScopeType());
-        assertEquals(Set.of("TENANT_ADMIN"), user.getRoles());
-        assertEquals(Set.of("hotel:order:list"), user.getPermissions());
+        assertEquals(Set.of("TENANT_ADMIN"), user.getTenantRoles());
+        assertEquals(Set.of("hotel:order:list"), user.getTenantPermissions());
         assertEquals(1, user.getAvailableTenants().size());
+    }
+
+    @Test
+    void keepsSystemRbacWhenSelectingTenant()
+    {
+        TenantMembership membership = membership(100L, 200L, 1L, 1L);
+        when(membershipClient.listUserMemberships(7L)).thenReturn(List.of(membership));
+        when(versionService.getTenantVersion(100L)).thenReturn(1L);
+        when(versionService.getMembershipVersion(100L, 200L)).thenReturn(1L);
+
+        LoginUser user = new LoginUser();
+        user.setUserid(7L);
+        user.setRoles(Set.of("system-admin"));
+        user.setPermissions(Set.of("system:user:list"));
+        service.applyLoginSelection(user, 100L, 200L);
+
+        assertEquals(Set.of("system-admin"), user.getRoles());
+        assertEquals(Set.of("system:user:list"), user.getPermissions());
+        assertEquals(Set.of("TENANT_ADMIN"), user.getTenantRoles());
+        assertEquals(Set.of("hotel:order:list"), user.getTenantPermissions());
     }
 
     @Test
@@ -94,6 +114,8 @@ class TenantSessionServiceTest
         user.setUserid(7L);
         user.setRoles(Set.of("system-admin"));
         user.setPermissions(Set.of("system:user:list"));
+        user.setTenantRoles(Set.of("STALE_TENANT_ROLE"));
+        user.setTenantPermissions(Set.of("hotel:stale:list"));
         service.applyLoginSelection(user, null, null);
 
         assertNull(user.getTenantId());
@@ -101,6 +123,8 @@ class TenantSessionServiceTest
         assertEquals(2, user.getAvailableTenants().size());
         assertEquals(Set.of("system-admin"), user.getRoles());
         assertEquals(Set.of("system:user:list"), user.getPermissions());
+        assertTrue(user.getTenantRoles().isEmpty());
+        assertTrue(user.getTenantPermissions().isEmpty());
     }
 
     @Test
@@ -196,8 +220,8 @@ class TenantSessionServiceTest
         assertEquals(2L, user.getTenantVersion());
         assertEquals(3L, user.getMembershipVersion());
         assertEquals("tenant-101", user.getTenantName());
-        assertEquals(Set.of("TENANT_ADMIN"), user.getRoles());
-        assertEquals(Set.of("hotel:order:list"), user.getPermissions());
+        assertEquals(Set.of("TENANT_ADMIN"), user.getTenantRoles());
+        assertEquals(Set.of("hotel:order:list"), user.getTenantPermissions());
         assertTrue(user.getScopeMerchantIds().isEmpty());
     }
 

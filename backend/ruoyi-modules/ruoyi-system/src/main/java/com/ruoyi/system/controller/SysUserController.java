@@ -189,6 +189,15 @@ public class SysUserController extends BaseController
         ajax.put("user", user);
         ajax.put("roles", roles);
         ajax.put("permissions", permissions);
+        ajax.put("tenantId", loginUser.getTenantId());
+        ajax.put("membershipId", loginUser.getMembershipId());
+        ajax.put("tenantName", loginUser.getTenantName());
+        ajax.put("scopeType", loginUser.getScopeType());
+        ajax.put("scopeMerchantIds", loginUser.getScopeMerchantIds());
+        ajax.put("scopeStoreIds", loginUser.getScopeStoreIds());
+        ajax.put("availableTenants", loginUser.getAvailableTenants());
+        ajax.put("tenantRoles", loginUser.getTenantRoles());
+        ajax.put("tenantPermissions", loginUser.getTenantPermissions());
         ajax.put("pwdChrtype", getSysAccountChrtype());
         ajax.put("isDefaultModifyPwd", initPasswordIsModify(user.getPwdUpdateDate()));
         ajax.put("isPasswordExpired", passwordIsExpiration(user.getPwdUpdateDate()));

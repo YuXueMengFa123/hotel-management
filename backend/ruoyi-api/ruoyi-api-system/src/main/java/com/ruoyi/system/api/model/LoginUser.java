@@ -90,6 +90,16 @@ public class LoginUser implements Serializable
     private List<TenantMembership> availableTenants;
 
     /**
+     * 当前租户角色（来自 Membership，不等同于若依系统角色）
+     */
+    private Set<String> tenantRoles;
+
+    /**
+     * 当前租户权限（来自 Membership，不等同于若依系统权限）
+     */
+    private Set<String> tenantPermissions;
+
+    /**
      * 权限列表
      */
     private Set<String> permissions;
@@ -252,6 +262,26 @@ public class LoginUser implements Serializable
     public void setAvailableTenants(List<TenantMembership> availableTenants)
     {
         this.availableTenants = availableTenants;
+    }
+
+    public Set<String> getTenantRoles()
+    {
+        return tenantRoles;
+    }
+
+    public void setTenantRoles(Set<String> tenantRoles)
+    {
+        this.tenantRoles = tenantRoles;
+    }
+
+    public Set<String> getTenantPermissions()
+    {
+        return tenantPermissions;
+    }
+
+    public void setTenantPermissions(Set<String> tenantPermissions)
+    {
+        this.tenantPermissions = tenantPermissions;
     }
 
     public Set<String> getPermissions()

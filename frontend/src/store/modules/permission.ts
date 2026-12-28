@@ -1,12 +1,25 @@
 import auth from '@/plugins/auth'
 import router, { constantRoutes, dynamicRoutes } from '@/router'
 import { getRouters } from '@/api/menu'
+import { isHttp } from '@/utils/validate'
 import Layout from '@/layout/index.vue'
 import ParentView from '@/components/ParentView/index.vue'
 import InnerLink from '@/layout/components/InnerLink/index.vue'
 
 // 匹配views里面所有的.vue文件
 const modules = import.meta.glob('./../../views/**/*.vue')
+
+// 由本 store 注册到 router 的动态路由，用于切换租户/退出后彻底移除
+const routeRemovers: Array<() => void> = []
+
+function clearRegisteredRoutes() {
+  while (routeRemovers.length > 0) {
+    const remove = routeRemovers.pop()
+    if (remove) {
+      remove()
+    }
+  }
+}
 
 const usePermissionStore = defineStore(
   'permission',
@@ -32,10 +45,28 @@ const usePermissionStore = defineStore(
       setSidebarRouters(routes: any[]) {
         this.sidebarRouters = routes
       },
+      // 注册路由守卫生成的可访问路由，并记录移除函数
+      addAccessRoutes(routes: any[]) {
+        routes.forEach((route: any) => {
+          if (!isHttp(route.path)) {
+            routeRemovers.push(router.addRoute(route))
+          }
+        })
+      },
+      // 清除上一个租户/用户的动态路由与权限路由状态
+      resetRoutes() {
+        clearRegisteredRoutes()
+        this.routes = []
+        this.addRoutes = []
+        this.defaultRoutes = []
+        this.topbarRouters = []
+        this.sidebarRouters = []
+      },
       generateRoutes(roles?: any[]): Promise<any[]> {
         return new Promise(resolve => {
           // 向后端请求路由数据
           getRouters().then(res => {
+            clearRegisteredRoutes()
             const sdata = JSON.parse(JSON.stringify(res.data))
             const rdata = JSON.parse(JSON.stringify(res.data))
             const defaultData = JSON.parse(JSON.stringify(res.data))
@@ -43,7 +74,7 @@ const usePermissionStore = defineStore(
             const rewriteRoutes = filterAsyncRouter(rdata, false, true)
             const defaultRoutes = filterAsyncRouter(defaultData)
             const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
-            asyncRoutes.forEach(route => { router.addRoute(route) })
+            asyncRoutes.forEach(route => { routeRemovers.push(router.addRoute(route)) })
             this.setRoutes(rewriteRoutes)
             this.setSidebarRouters(constantRoutes.concat(sidebarRoutes))
             this.setDefaultRoutes(sidebarRoutes)

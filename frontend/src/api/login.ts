@@ -1,8 +1,20 @@
 import request from '@/utils/request'
-import type { SysRegister, LoginInfoResult, UserInfoResult, CaptchaInfoResult, AjaxResult } from '@/types'
+import type { SysRegister, LoginInfoResult, UserInfoResult, CaptchaInfoResult, AjaxResult, TenantSwitchForm } from '@/types'
 
 // 登录方法
-export function login(username: string, password: string, code: string, uuid: string): Promise<LoginInfoResult> {
+export function login(
+  username: string,
+  password: string,
+  code: string,
+  uuid: string,
+  tenantId?: number | string,
+  membershipId?: number | string
+): Promise<LoginInfoResult> {
+  const data: Record<string, unknown> = { username, password, code, uuid }
+  if (tenantId !== undefined && membershipId !== undefined) {
+    data.tenantId = tenantId
+    data.membershipId = membershipId
+  }
   return request({
     url: '/auth/login',
     headers: {
@@ -10,7 +22,19 @@ export function login(username: string, password: string, code: string, uuid: st
       repeatSubmit: false
     },
     method: 'post',
-    data: { username, password, code, uuid }
+    data
+  })
+}
+
+// 切换当前租户（服务端重新校验成员关系并签发新令牌）
+export function switchTenant(data: TenantSwitchForm): Promise<LoginInfoResult> {
+  return request({
+    url: '/auth/tenant/switch',
+    headers: {
+      repeatSubmit: false
+    },
+    method: 'post',
+    data
   })
 }
 

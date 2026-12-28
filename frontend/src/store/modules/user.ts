@@ -1,10 +1,11 @@
 import router from '@/router'
 import cache from '@/plugins/cache'
 import { ElMessageBox } from 'element-plus'
-import { login, logout, getInfo } from '@/api/login'
+import { login, logout, getInfo, switchTenant as switchTenantApi } from '@/api/login'
 import { getToken, setToken, removeToken } from '@/utils/auth'
 import { isEmpty } from "@/utils/validate"
 import useLockStore from '@/store/modules/lock'
+import type { LoginForm, LoginTokenInfo, TenantMembership } from '@/types'
 import defAva from '@/assets/images/profile.jpg'
 
 interface UserState {
@@ -15,6 +16,12 @@ interface UserState {
   avatar: string
   roles: string[]
   permissions: string[]
+  tenantId: number | string | null
+  membershipId: number | string | null
+  tenantName: string
+  availableTenants: TenantMembership[]
+  tenantRoles: string[]
+  tenantPermissions: string[]
 }
 
 const useUserStore = defineStore(
@@ -27,25 +34,62 @@ const useUserStore = defineStore(
       nickName: '',
       avatar: '',
       roles: [],
-      permissions: []
+      permissions: [],
+      tenantId: null,
+      membershipId: null,
+      tenantName: '',
+      availableTenants: [],
+      tenantRoles: [],
+      tenantPermissions: []
     }),
     actions: {
+      // 保存服务端签发的令牌与租户上下文；租户授权只以服务端返回为准
+      applyTokenInfo(data: LoginTokenInfo | undefined): void {
+        if (!data || !data.access_token) {
+          throw new Error('登录响应缺少访问令牌')
+        }
+        setToken(data.access_token)
+        this.token = data.access_token
+        this.tenantId = data.tenant_id ?? null
+        this.membershipId = data.membership_id ?? null
+        this.tenantName = data.tenant_name ?? ''
+        this.availableTenants = data.available_tenants ?? []
+      },
       // 登录
-      login(userInfo: { username: string; password: string; code: string; uuid: string }) {
+      login(userInfo: LoginForm) {
         const username = userInfo.username.trim()
         const password = userInfo.password
         const code = userInfo.code
         const uuid = userInfo.uuid
         return new Promise<void>((resolve, reject) => {
-          login(username, password, code, uuid).then(res => {
-            let data = res.data
-            setToken(data.access_token)
-            this.token = data.access_token
-            useLockStore().unlockScreen()
-            resolve()
-          }).catch(error => {
+          login(username, password, code, uuid, userInfo.tenantId, userInfo.membershipId).then(res => {
+            try {
+              this.applyTokenInfo(res.data)
+              this.roles = []
+              this.permissions = []
+              this.tenantRoles = []
+              this.tenantPermissions = []
+              useLockStore().unlockScreen()
+              resolve()
+            } catch (error) {
+              reject(error)
+            }
+          }).catch((error: any) => {
             reject(error)
           })
+        })
+      },
+      // 切换当前租户：只替换令牌，随后由路由守卫重新拉取用户信息与路由
+      switchTenant(tenantId: number | string, membershipId: number | string) {
+        return switchTenantApi({ tenantId, membershipId }).then(res => {
+          this.applyTokenInfo(res.data)
+          this.roles = []
+          this.permissions = []
+          this.tenantRoles = []
+          this.tenantPermissions = []
+          cache.session.remove('sessionObj')
+          cache.session.remove('pwrChrtype')
+          return res
         })
       },
       // 获取用户信息
@@ -56,10 +100,17 @@ const useUserStore = defineStore(
             const avatar = (isEmpty(user.avatar)) ? defAva : user.avatar
             if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
               this.roles = res.roles
-              this.permissions = res.permissions
+              this.permissions = res.permissions || []
             } else {
               this.roles = ['ROLE_DEFAULT']
+              this.permissions = res.permissions || []
             }
+            this.tenantId = res.tenantId ?? null
+            this.membershipId = res.membershipId ?? null
+            this.tenantName = res.tenantName ?? ''
+            this.availableTenants = res.availableTenants ?? []
+            this.tenantRoles = res.tenantRoles ?? []
+            this.tenantPermissions = res.tenantPermissions ?? []
             this.id = user.userId || ''
             this.name = user.userName || ''
             this.nickName = user.nickName || ''
@@ -90,6 +141,12 @@ const useUserStore = defineStore(
             this.token = ''
             this.roles = []
             this.permissions = []
+            this.tenantId = null
+            this.membershipId = null
+            this.tenantName = ''
+            this.availableTenants = []
+            this.tenantRoles = []
+            this.tenantPermissions = []
             removeToken()
             resolve()
           }).catch((error: any) => {

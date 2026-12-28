@@ -10,10 +10,8 @@ ENV NPM_CONFIG_REGISTRY=${NPM_REGISTRY} \
     NPM_CONFIG_AUDIT=false \
     NPM_CONFIG_FUND=false
 
-# package-lock.json is currently ignored by the frontend .gitignore, so use
-# npm install. Keep this stage self-contained for local Docker builds.
-COPY package.json ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci
 
 COPY . .
 RUN npm run build:prod

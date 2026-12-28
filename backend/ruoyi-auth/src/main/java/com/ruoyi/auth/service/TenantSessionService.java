@@ -242,8 +242,8 @@ public class TenantSessionService
         loginUser.setScopeType(membership.getDataScopeType());
         loginUser.setScopeMerchantIds(copyIds(membership.getMerchantIds()));
         loginUser.setScopeStoreIds(copyIds(membership.getStoreIds()));
-        loginUser.setRoles(Set.copyOf(membership.getRoles()));
-        loginUser.setPermissions(membership.getPermissions() == null ? Set.of()
+        loginUser.setTenantRoles(Set.copyOf(membership.getRoles()));
+        loginUser.setTenantPermissions(membership.getPermissions() == null ? Set.of()
                 : Set.copyOf(membership.getPermissions()));
     }
 
@@ -257,6 +257,8 @@ public class TenantSessionService
         loginUser.setScopeType(null);
         loginUser.setScopeMerchantIds(null);
         loginUser.setScopeStoreIds(null);
+        loginUser.setTenantRoles(Set.of());
+        loginUser.setTenantPermissions(Set.of());
     }
 
     private Set<Long> copyIds(Set<Long> ids)
