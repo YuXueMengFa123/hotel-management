@@ -12,11 +12,28 @@ import org.springframework.stereotype.Repository;
 import com.ruoyi.system.api.model.TenantMembership;
 
 /**
- * 平台成员关系只读仓储，按 DB V1.3 的 ht_tenant* 表读取有效数据。
+ * 平台成员关系仓储，按 DB V1.3 的 ht_tenant* 表读取有效数据并执行受控状态变更。
  */
 @Repository
 public class PlatformMembershipRepository
 {
+    private static final String TENANT_STATUS_SQL = """
+            UPDATE ht_tenant
+            SET tenant_status = ?
+            WHERE id = ?
+            """;
+
+    private static final String MEMBERSHIP_STATUS_SQL = """
+            UPDATE ht_tenant_membership
+            SET membership_status = ?
+            WHERE id = ? AND tenant_id = ?
+            """;
+
+    private static final String REVOKE_MEMBERSHIP_ROLE_SQL = """
+            DELETE FROM ht_tenant_membership_role
+            WHERE membership_id = ? AND role_id = ? AND tenant_id = ?
+            """;
+
     private static final String MEMBERSHIP_SQL = """
             SELECT m.id, m.tenant_id, t.tenant_no, t.tenant_name, t.tenant_type, t.tenant_status,
                    m.membership_status, m.is_owner, t.expire_time
@@ -58,6 +75,21 @@ public class PlatformMembershipRepository
             fillRolesAndPermissions(membership);
         }
         return memberships;
+    }
+
+    public int updateTenantStatus(Long tenantId, String status)
+    {
+        return jdbcTemplate.update(TENANT_STATUS_SQL, status, tenantId);
+    }
+
+    public int updateMembershipStatus(Long tenantId, Long membershipId, String status)
+    {
+        return jdbcTemplate.update(MEMBERSHIP_STATUS_SQL, status, membershipId, tenantId);
+    }
+
+    public int revokeMembershipRole(Long tenantId, Long membershipId, Long roleId)
+    {
+        return jdbcTemplate.update(REVOKE_MEMBERSHIP_ROLE_SQL, membershipId, roleId, tenantId);
     }
 
     private void fillRolesAndPermissions(TenantMembership membership)

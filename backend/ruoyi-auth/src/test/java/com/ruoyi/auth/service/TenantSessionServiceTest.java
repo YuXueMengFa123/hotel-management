@@ -104,6 +104,25 @@ class TenantSessionServiceTest
     }
 
     @Test
+    void leavesUserWithoutMembershipWithoutCurrentTenant()
+    {
+        when(membershipClient.listUserMemberships(7L)).thenReturn(List.of());
+
+        LoginUser user = new LoginUser();
+        user.setUserid(7L);
+        user.setRoles(Set.of("system-admin"));
+        user.setPermissions(Set.of("system:user:list"));
+        service.applyLoginSelection(user, null, null);
+
+        assertNull(user.getTenantId());
+        assertNull(user.getMembershipId());
+        assertTrue(user.getAvailableTenants().isEmpty());
+        assertEquals(Set.of("system-admin"), user.getRoles());
+        assertEquals(Set.of("system:user:list"), user.getPermissions());
+        verifyNoInteractions(versionService);
+    }
+
+    @Test
     void rejectsExplicitSelectionThatIsNotAvailable()
     {
         when(membershipClient.listUserMemberships(7L)).thenReturn(List.of());

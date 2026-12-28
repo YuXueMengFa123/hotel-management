@@ -1,7 +1,9 @@
 package com.ruoyi.common.redis.service;
 
+import java.util.List;
 import java.util.Objects;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Component;
 import com.ruoyi.common.core.tenant.TenantAuthzVersionKeys;
 
@@ -11,6 +13,12 @@ import com.ruoyi.common.core.tenant.TenantAuthzVersionKeys;
 @Component
 public class TenantAuthzVersionService
 {
+    private static final String INCREMENT_IF_EXISTS =
+            "if redis.call('exists', KEYS[1]) == 0 then return -1 end return redis.call('incr', KEYS[1])";
+
+    private static final DefaultRedisScript<Long> INCREMENT_SCRIPT =
+            new DefaultRedisScript<>(INCREMENT_IF_EXISTS, Long.class);
+
     private final StringRedisTemplate stringRedisTemplate;
 
     public TenantAuthzVersionService(StringRedisTemplate stringRedisTemplate)
@@ -68,10 +76,10 @@ public class TenantAuthzVersionService
 
     private long increment(String key)
     {
-        Long value = stringRedisTemplate.opsForValue().increment(key);
-        if (value == null)
+        Long value = stringRedisTemplate.execute(INCREMENT_SCRIPT, List.of(key));
+        if (value == null || value < 0)
         {
-            throw new IllegalStateException("Failed to increment tenant authz version for key " + key);
+            throw new IllegalStateException("Tenant authz version key is missing for " + key);
         }
         return value;
     }

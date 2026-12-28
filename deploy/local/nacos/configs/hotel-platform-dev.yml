@@ -21,3 +21,19 @@ hotel:
       - key-id: gateway-t3
         issuer: ruoyi-gateway
         public-key: MCowBQYDK2VwAyEAhDbSBwoENX3zq6TdPYD9zTNwSugNskrsgFTMIcYF/Cw=
+      - key-id: platform-t3
+        issuer: hotel-platform
+        public-key: MCowBQYDK2VwAyEA1jD8glNbogGqDNUjtkRTpSdSMi/nXEopiYNBnadoTvI=
+  event:
+    allowed-sources:
+      - hotel-platform
+    allowed-event-types:
+      hotel-platform:
+        - TENANT_STATUS_CHANGED
+        - MEMBERSHIP_STATUS_CHANGED
+        - MEMBERSHIP_ROLE_REVOKED
+
+rocketmq:
+  name-server: hotel-rocketmq-namesrv:9876
+  producer:
+    group: hotel-platform-producer

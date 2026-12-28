@@ -1,7 +1,7 @@
 name: hotel-dev
 
 # Local Docker Personal stack for the hotel platform.
-# - Middleware: MySQL 8, Redis 7, Nacos 3.0.2
+# - Middleware: MySQL 8, Redis 7, Nacos 3.0.2, RocketMQ 5
 # - Applications: gateway, auth, system, hotel-platform
 # - Frontend: hotel-ui (built from ../../frontend, served by Nginx)
 # - Host ports are bound to loopback only, matching deploy/local/.env access.
@@ -70,6 +70,36 @@ services:
     depends_on:
       hotel-redis:
         condition: service_healthy
+
+  hotel-rocketmq-namesrv:
+    image: apache/rocketmq:5.3.1
+    container_name: hotel-rocketmq-namesrv
+    restart: unless-stopped
+    # The image runs as uid 3000 while Docker named volumes are root-owned.
+    # Local stack runs as root so the broker can write its store and logs.
+    user: "0:0"
+    command: ["sh", "mqnamesrv"]
+    ports:
+      - "127.0.0.1:19876:9876"
+    volumes:
+      - hotel-rocketmq-namesrv-logs:/home/rocketmq/logs
+
+  hotel-rocketmq-broker:
+    image: apache/rocketmq:5.3.1
+    container_name: hotel-rocketmq-broker
+    restart: unless-stopped
+    user: "0:0"
+    command: ["sh", "mqbroker", "-n", "hotel-rocketmq-namesrv:9876", "-c",
+      "/home/rocketmq/rocketmq-5.3.1/conf/broker.conf"]
+    ports:
+      - "127.0.0.1:10911:10911"
+      - "127.0.0.1:10909:10909"
+    volumes:
+      - ./rocketmq/broker.conf:/home/rocketmq/rocketmq-5.3.1/conf/broker.conf:ro
+      - hotel-rocketmq-store:/home/rocketmq/store
+      - hotel-rocketmq-broker-logs:/home/rocketmq/logs
+    depends_on:
+      - hotel-rocketmq-namesrv
 
   hotel-nacos:
     image: nacos/nacos-server:v3.0.2
@@ -207,6 +237,7 @@ services:
       SPRING_PROFILES_ACTIVE: dev
       NACOS_SERVER_ADDR: hotel-nacos:8848
       GM_DB_PASSWORD: ${GM_DB_PASSWORD}
+      PLATFORM_PRIVATE_KEY: ${PLATFORM_PRIVATE_KEY}
     command:
       - java
       - -Dfile.encoding=UTF-8
@@ -218,6 +249,9 @@ services:
       - -Dspring.datasource.username=root
       - -Dspring.datasource.password=${GM_DB_PASSWORD}
       - -Dsecurity.jwt.secret=${JWT_SECRET}
+      - -Dhotel.context.issuer=hotel-platform
+      - -Dhotel.context.key-id=platform-t3
+      - -Dhotel.context.private-key=${PLATFORM_PRIVATE_KEY}
       - -jar
       - /app/app.jar
     volumes:
@@ -235,6 +269,10 @@ services:
         condition: service_completed_successfully
       hotel-mysql:
         condition: service_healthy
+      hotel-rocketmq-namesrv:
+        condition: service_started
+      hotel-rocketmq-broker:
+        condition: service_started
     healthcheck:
       test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9301'"]
       interval: 10s
@@ -315,3 +353,6 @@ volumes:
   hotel-mysql-data:
   hotel-redis-data:
   hotel-nacos-logs:
+  hotel-rocketmq-store:
+  hotel-rocketmq-broker-logs:
+  hotel-rocketmq-namesrv-logs:
