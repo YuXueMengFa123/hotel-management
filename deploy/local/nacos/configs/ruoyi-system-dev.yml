@@ -4,7 +4,7 @@ spring:
     redis:
       host: hotel-redis
       port: 6379
-      password: 
+      password:
   datasource:
     druid:
       stat-view-servlet:
@@ -38,10 +38,10 @@ spring:
             password: ${GM_DB_PASSWORD}
           # 从库数据源
           # slave:
-            # username: 
-            # password: 
-            # url: 
-            # driver-class-name: 
+            # username:
+            # password:
+            # url:
+            # driver-class-name:
 
 # mybatis配置
 mybatis:
