@@ -1,0 +1,7 @@
+# Local secrets and generated database dumps.
+.env
+init/*
+!init/.gitkeep
+
+# Runtime logs if mounted/bound later.
+logs/
