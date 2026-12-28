@@ -1,3 +1,5 @@
 com.ruoyi.common.core.utils.SpringUtils
 com.ruoyi.common.core.config.JwtSecurityAutoConfiguration
 com.ruoyi.common.core.config.HotelContextSecurityAutoConfiguration
+com.ruoyi.common.core.config.HotelContextFeignAutoConfiguration
+com.ruoyi.common.core.config.HotelContextDownstreamAutoConfiguration

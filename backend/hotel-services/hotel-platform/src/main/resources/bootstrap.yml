@@ -18,3 +18,8 @@ spring:
     file-extension: yml
     import:
       - nacos:${spring.application.name}-${spring.profiles.active}.${spring.config.file-extension}
+
+hotel:
+  context:
+    downstream:
+      enabled: true

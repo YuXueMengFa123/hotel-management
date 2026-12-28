@@ -20,6 +20,8 @@ public class HotelContextProperties
 
     private List<TrustedKey> trustedKeys = new ArrayList<>();
 
+    private Downstream downstream = new Downstream();
+
     public String getIssuer()
     {
         return issuer;
@@ -68,6 +70,47 @@ public class HotelContextProperties
     public void setTrustedKeys(List<TrustedKey> trustedKeys)
     {
         this.trustedKeys = trustedKeys == null ? new ArrayList<>() : trustedKeys;
+    }
+
+    public Downstream getDownstream()
+    {
+        return downstream;
+    }
+
+    public void setDownstream(Downstream downstream)
+    {
+        this.downstream = downstream == null ? new Downstream() : downstream;
+    }
+
+    /**
+     * 酒店服务下游入口的统一上下文验签过滤配置。
+     */
+    public static class Downstream
+    {
+        private boolean enabled;
+
+        private List<String> publicPaths = new ArrayList<>(
+                List.of("/actuator/**", "/health", "/error", "/favicon.ico"));
+
+        public boolean isEnabled()
+        {
+            return enabled;
+        }
+
+        public void setEnabled(boolean enabled)
+        {
+            this.enabled = enabled;
+        }
+
+        public List<String> getPublicPaths()
+        {
+            return publicPaths;
+        }
+
+        public void setPublicPaths(List<String> publicPaths)
+        {
+            this.publicPaths = publicPaths == null ? new ArrayList<>() : publicPaths;
+        }
     }
 
     public static class TrustedKey

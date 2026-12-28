@@ -8,20 +8,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.exception.ServiceException;
-import com.ruoyi.common.core.tenant.HotelContextClaims;
 import com.ruoyi.common.core.tenant.HotelContextSigner;
 import com.ruoyi.common.core.tenant.PrincipalType;
+import com.ruoyi.common.core.tenant.TenantContext;
+import com.ruoyi.common.core.tenant.TenantContextHolder;
 import com.ruoyi.system.api.RemoteMembershipService;
 import com.ruoyi.system.api.model.TenantMembership;
 
 /**
- * 调用平台成员关系服务的内部客户端。每次请求独立签发 SERVICE JWS。
+ * 调用平台成员关系服务的内部客户端。每次请求以显式 SERVICE 上下文交给 Feign 拦截器重签。
  */
 @Component
 public class TenantMembershipClient
 {
-    private static final String AUDIENCE = "hotel-platform";
-
     private final RemoteMembershipService remoteMembershipService;
 
     private final HotelContextSigner signer;
@@ -51,22 +50,13 @@ public class TenantMembershipClient
         }
 
         long now = Instant.now().getEpochSecond();
-        HotelContextClaims claims = HotelContextClaims.builder()
-                .issuer(signer.getIssuer())
-                .audience(AUDIENCE)
-                .origin("ruoyi-auth")
-                .principalType(PrincipalType.SERVICE)
-                .traceId(UUID.randomUUID().toString())
-                .clientSource("ruoyi-auth")
-                .issuedAt(now)
-                .expiresAt(now + 60)
-                .build();
-
-        String hotelContext = signer.sign(claims);
+        TenantContext serviceContext = new TenantContext(PrincipalType.SERVICE, null, null, null,
+                UUID.randomUUID().toString(), null, "ruoyi-auth", signer.getIssuer(), now + 60);
         R<List<TenantMembership>> result;
         try
         {
-            result = remoteMembershipService.listUserMemberships(userId, hotelContext);
+            result = TenantContextHolder.callWith(serviceContext,
+                    () -> remoteMembershipService.listUserMemberships(userId));
         }
         catch (RuntimeException e)
         {

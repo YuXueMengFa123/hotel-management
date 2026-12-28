@@ -106,6 +106,8 @@ class HotelContextTokenTest
         assertEquals(2001L, tenantContext.membershipId());
         assertEquals(3001L, tenantContext.userId());
         assertEquals("trace-1", tenantContext.traceId());
+        assertEquals("ruoyi-gateway", tenantContext.origin());
+        assertEquals(NOW + 120, tenantContext.expiresAt());
     }
 
     @Test

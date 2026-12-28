@@ -24,7 +24,7 @@ public class RemoteMembershipFallbackFactory implements FallbackFactory<RemoteMe
         return new RemoteMembershipService()
         {
             @Override
-            public R<List<TenantMembership>> listUserMemberships(Long userId, String hotelContext)
+            public R<List<TenantMembership>> listUserMemberships(Long userId)
             {
                 return R.fail("查询租户成员关系失败:" + throwable.getMessage());
             }

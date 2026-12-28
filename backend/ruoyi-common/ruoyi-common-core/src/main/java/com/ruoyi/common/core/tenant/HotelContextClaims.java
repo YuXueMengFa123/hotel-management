@@ -14,7 +14,8 @@ public record HotelContextClaims(int version, String issuer, String audience, St
 
     public TenantContext toTenantContext()
     {
-        return new TenantContext(principalType, tenantId, membershipId, userId, traceId, scope, clientSource);
+        return new TenantContext(principalType, tenantId, membershipId, userId, traceId, scope, clientSource,
+                origin, expiresAt);
     }
 
     public static final class Builder
