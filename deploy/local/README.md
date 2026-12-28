@@ -4,6 +4,7 @@
 
 - 中间件：MySQL 8、Redis 7、Nacos 3.0.2
 - 应用：`ruoyi-gateway`、`ruoyi-auth`、`ruoyi-system`、`hotel-platform`
+- 前端：`frontend/`（Node 22 构建，Nginx 提供静态页面并代理 `/prod-api/` 到网关）
 - Compose 项目名：`hotel-dev`；容器名统一以 `hotel-` 开头，不修改本机已有的 `gm-dev` 栈
 
 这是本地开发/验证环境，不是生产部署方案。密钥、数据库初始化数据、Nacos 本地鉴权值均不提交。
@@ -12,7 +13,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| [docker-compose.yml](docker-compose.yml) | 中间件与四个应用的编排 |
+| [docker-compose.yml](docker-compose.yml) | 中间件、四个后端应用与前端容器的编排 |
 | [.env.example](.env.example) | 本地变量模板；复制为 `.env` 后填写 |
 | [nacos/application.properties](nacos/application.properties) | Nacos 3.0.2 单机 + MySQL 配置 |
 | [nacos/configs](nacos/configs) | 发布到 Nacos `public` 命名空间的 5 份 dev 配置 |
@@ -24,7 +25,7 @@
 ## 前置条件
 
 1. Docker Desktop 已启动，当前上下文为 Docker Personal 的 Linux 容器。
-2. 四个应用 jar 已构建并可读：
+2. 四个后端应用 jar 已构建并可读：
 
    ```text
    backend/ruoyi-gateway/target/ruoyi-gateway.jar
@@ -33,7 +34,7 @@
    backend/hotel-services/hotel-platform/target/hotel-platform-1.0.0-SNAPSHOT.jar
    ```
 
-   Compose 不负责编译；它只把上述 jar 以只读方式挂载进容器。代码变更后需重新 `package`，再重建对应容器。
+   后端 Compose 不负责编译；它只把上述 jar 以只读方式挂载进容器。代码变更后需重新 `package`，再重建对应容器。前端由 Compose 在构建 `hotel-ui` 镜像时执行 `npm install` 和 `npm run build:prod`，源码变更后需重新构建该镜像。前端当前没有锁文件，Dockerfile 使用 `npm install`；S3-06 固定包管理器和锁文件后再切换为 `npm ci`。
 
 3. 已准备 `deploy/local/.env`（从 `.env.example` 复制并填写）：
 
@@ -67,7 +68,7 @@ docker ps --filter name=hotel- --format "table {{.Names}}\t{{.Status}}\t{{.Ports
 docker compose -f deploy/local/docker-compose.yml --env-file deploy/local/.env ps
 ```
 
-正常应看到 MySQL、Redis、Nacos、gateway、auth、system、platform 均为 healthy；`hotel-config-init` 和 `hotel-redis-init` 为 Exited (0)。
+正常应看到 MySQL、Redis、Nacos、gateway、auth、system、platform、ui 均为 healthy；`hotel-config-init` 和 `hotel-redis-init` 为 Exited (0)。首次构建前端镜像需要下载 npm 依赖，耗时取决于网络。
 
 停止但保留数据卷：
 
@@ -102,6 +103,7 @@ docker compose -f deploy/local/docker-compose.yml --env-file deploy/local/.env u
 | 认证服务 | `http://127.0.0.1:9200` | 直连验证用 |
 | 系统服务 | `http://127.0.0.1:9201` | 直连验证用 |
 | 平台服务 | `http://127.0.0.1:9301` | 直连验证用 |
+| 前端 | `http://127.0.0.1`（端口 80） | Nginx 托管生产构建；`/prod-api/` 反向代理到网关 |
 
 所有宿主端口只绑定 `127.0.0.1`。Nacos 健康检查使用 `http://127.0.0.1:8848/nacos/v1/ns/operator/metrics`；Nacos 3.0.2 的 `/nacos/v1/console/health/readiness` 在关闭 Console 后会返回 404。
 
@@ -127,9 +129,19 @@ $tenantLogin = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/auth/lo
 $tenantLogin.data.access_token
 ```
 
+前端可从 `http://127.0.0.1/` 访问；静态资源与登录页由 Nginx 提供，页面内 `/prod-api/` 请求经 Nginx 转发到 `hotel-gateway:8080`。可先打开页面确认 `index.html` 与静态资源返回 200，再用登录接口确认反向代理：
+
+```powershell
+# 经 Nginx 代理登录
+$uiLogin = Invoke-RestMethod -Method Post -Uri http://127.0.0.1/prod-api/auth/login `
+  -ContentType 'application/json' `
+  -Body (@{ username = 'admin'; password = '<本地种子密码>'; tenantId = 1001; membershipId = 2001 } | ConvertTo-Json)
+$uiLogin.code
+```
+
 当前已验证：
 
-- 四个应用与三个中间件全部在 Docker 中运行且健康；
+- 四个后端应用、前端与三个中间件全部在 Docker 中运行且健康；
 - 无租户登录返回可用租户列表，多成员不预选；
 - 指定 `1001/2001` 登录成功；`1003/2003` 被拒绝（用户不属于该成员关系）；
 - 切换 `1001/2001 → 1002/2002` 成功，旧 Token 再访问被拒绝，业务码 `401 登录状态已过期`；
@@ -144,4 +156,4 @@ $tenantLogin.data.access_token
 - 本机旧宿主 Java 进程和旧 Nacos 进程已停止；端口 8080/9200/9201/9301/8848 现在由 Docker 发布。
 - Nacos Console 在当前配置中关闭；如果需要控制台，应另行配置独立 Console 端口/部署类型，不要直接启用默认 Console，否则可能再次绑定 8848 并与 Server API 冲突。
 - 本机初始数据包含合成租户/成员/角色；不是生产数据。迁移或提交前必须继续使用 `.gitignore` 逻辑，不得把 `.env`、`init/mysql/*.sql`、私钥或真实凭据纳入版本库。
-- 目前只启动了 INIT-03 验证链路的四个应用，其他 RuoYi 服务（gen/job/file/monitor 等）和前端不在本 Compose 中；九服务完整端到端运行仍未覆盖。
+- 目前只启动了 INIT-03 验证链路的四个后端应用和前端；其他 RuoYi 服务（gen/job/file/monitor 等）不在本 Compose 中，九服务完整端到端运行仍未覆盖。

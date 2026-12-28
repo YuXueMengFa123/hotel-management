@@ -3,6 +3,7 @@ name: hotel-dev
 # Local Docker Personal stack for the hotel platform.
 # - Middleware: MySQL 8, Redis 7, Nacos 3.0.2
 # - Applications: gateway, auth, system, hotel-platform
+# - Frontend: hotel-ui (built from ../../frontend, served by Nginx)
 # - Host ports are bound to loopback only, matching deploy/local/.env access.
 # - The gm-dev stack uses different project/container names and is not touched.
 
@@ -286,6 +287,28 @@ services:
       timeout: 5s
       retries: 18
       start_period: 90s
+
+  hotel-ui:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+      args:
+        NODE_IMAGE: docker.m.daocloud.io/library/node:22-bookworm-slim
+        NGINX_IMAGE: docker.m.daocloud.io/library/nginx:alpine
+    image: hotel-ui:local
+    container_name: hotel-ui
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:80:80"
+    depends_on:
+      hotel-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
 
 volumes:
   hotel-mysql-data:
