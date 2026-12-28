@@ -1,9 +1,14 @@
 package com.ruoyi.common.core.tenant;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
@@ -64,5 +69,29 @@ class TenantContextHolderTest
 
         org.junit.jupiter.api.Assertions.assertEquals("trace-service", result);
         assertSame(previous, TenantContextHolder.get());
+    }
+
+    @Test
+    void pooledThreadsDoNotLeakContextBetweenTasks() throws Exception
+    {
+        ExecutorService pool = Executors.newSingleThreadExecutor();
+        try
+        {
+            TenantContext first = new TenantContext(PrincipalType.USER, 1001L, 2001L, 3001L,
+                    "trace-pooled", null, "ADMIN_WEB", "ruoyi-gateway", 999L);
+
+            pool.submit(() -> TenantContextHolder.runWith(first,
+                    () -> assertSame(first, TenantContextHolder.get()))).get(5, TimeUnit.SECONDS);
+            assertNull(pool.submit(TenantContextHolder::get).get(5, TimeUnit.SECONDS));
+
+            Future<String> result = pool.submit(() -> TenantContextHolder.callWith(first,
+                    () -> TenantContextHolder.require().traceId()));
+            assertEquals("trace-pooled", result.get(5, TimeUnit.SECONDS));
+            assertNull(pool.submit(TenantContextHolder::get).get(5, TimeUnit.SECONDS));
+        }
+        finally
+        {
+            pool.shutdownNow();
+        }
     }
 }
