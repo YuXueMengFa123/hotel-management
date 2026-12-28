@@ -1,5 +1,8 @@
 package com.ruoyi.auth.controller;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -8,8 +11,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import com.ruoyi.auth.form.LoginBody;
 import com.ruoyi.auth.form.RegisterBody;
+import com.ruoyi.auth.form.TenantSwitchBody;
 import com.ruoyi.auth.form.UnLockBody;
 import com.ruoyi.auth.service.SysLoginService;
+import com.ruoyi.auth.service.TenantSessionService;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.utils.JwtUtils;
 import com.ruoyi.common.core.utils.StringUtils;
@@ -32,13 +37,49 @@ public class TokenController
     @Autowired
     private SysLoginService sysLoginService;
 
+    @Autowired
+    private TenantSessionService tenantSessionService;
+
     @PostMapping("login")
     public R<?> login(@RequestBody LoginBody form)
     {
-        // 用户登录
-        LoginUser userInfo = sysLoginService.login(form.getUsername(), form.getPassword());
+        // 用户登录并解析租户选择
+        LoginUser userInfo = sysLoginService.login(form.getUsername(), form.getPassword(),
+                form.getTenantId(), form.getMembershipId());
         // 获取登录token
-        return R.ok(tokenService.createToken(userInfo));
+        return R.ok(tokenResult(userInfo));
+    }
+
+    /**
+     * 主动切换当前租户。成功后旧 token 立即失效。
+     */
+    @PostMapping("tenant/switch")
+    public R<?> switchTenant(@RequestBody TenantSwitchBody form, HttpServletRequest request)
+    {
+        LoginUser loginUser = tokenService.getLoginUser(request);
+        if (StringUtils.isNull(loginUser))
+        {
+            return R.fail(401, "登录状态已过期");
+        }
+        String oldToken = loginUser.getToken();
+        tenantSessionService.switchTenant(loginUser, form.getTenantId(), form.getMembershipId());
+        Map<String, Object> result = tokenResult(loginUser);
+        if (StringUtils.isNotEmpty(oldToken))
+        {
+            tokenService.delLoginUser(oldToken);
+        }
+        return R.ok(result);
+    }
+
+    private Map<String, Object> tokenResult(LoginUser loginUser)
+    {
+        Map<String, Object> result = new LinkedHashMap<>(tokenService.createToken(loginUser));
+        result.put("tenant_id", loginUser.getTenantId());
+        result.put("membership_id", loginUser.getMembershipId());
+        result.put("tenant_name", loginUser.getTenantName());
+        result.put("available_tenants",
+                loginUser.getAvailableTenants() == null ? List.of() : loginUser.getAvailableTenants());
+        return result;
     }
 
     @DeleteMapping("logout")

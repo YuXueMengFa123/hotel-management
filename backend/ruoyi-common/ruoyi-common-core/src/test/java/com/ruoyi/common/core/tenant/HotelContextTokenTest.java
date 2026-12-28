@@ -52,6 +52,27 @@ class HotelContextTokenTest
     }
 
     @Test
+    void parsesPemKeysAndEnforcesAllowedIssuers() throws Exception
+    {
+        KeyPair keyPair = newKeyPair();
+        HotelContextSigner signer = new HotelContextSigner("ruoyi-gateway", "gw-1", keyPair.getPrivate());
+        String token = signer.sign(userClaims().build());
+        String publicPem = "-----BEGIN PUBLIC KEY-----\n"
+                + Base64.getMimeEncoder(64, "\n".getBytes(StandardCharsets.US_ASCII))
+                        .encodeToString(keyPair.getPublic().getEncoded())
+                + "\n-----END PUBLIC KEY-----";
+        HotelContextKeyRegistry registry = new HotelContextKeyRegistry(List.of(
+                new HotelContextKey("gw-1", "ruoyi-gateway", HotelContextKeyFactory.publicKey(publicPem))));
+
+        HotelContextClaims verified = new HotelContextVerifier(registry, List.of("ruoyi-gateway"))
+                .verify(token, "hotel-order");
+        assertEquals(PrincipalType.USER, verified.principalType());
+
+        HotelContextVerifier restricted = new HotelContextVerifier(registry, List.of("another-issuer"));
+        assertThrows(HotelContextVerificationException.class, () -> restricted.verify(token, "hotel-order"));
+    }
+
+    @Test
     void signsAndVerifiesUserContext() throws Exception
     {
         KeyPair keyPair = newKeyPair();

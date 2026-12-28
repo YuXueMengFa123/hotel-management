@@ -5,7 +5,6 @@ import java.security.MessageDigest;
 import java.util.Map;
 import javax.crypto.SecretKey;
 import com.ruoyi.common.core.constant.SecurityConstants;
-import com.ruoyi.common.core.constant.TokenConstants;
 import com.ruoyi.common.core.text.Convert;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -18,9 +17,44 @@ import io.jsonwebtoken.security.Keys;
  */
 public class JwtUtils
 {
-    public static String secret = TokenConstants.SECRET;
+    /**
+     * JWT HMAC 签名密钥，只能通过环境级配置初始化。
+     */
+    private static volatile SecretKey signingKey;
 
-    private static final SecretKey KEY = Keys.hmacShaKeyFor(digest(secret));
+    /**
+     * 从配置的秘钥派生签名密钥
+     */
+    public static synchronized void configure(String value)
+    {
+        if (value == null || value.isBlank())
+        {
+            throw new IllegalArgumentException("JWT signing secret is not configured (security.jwt.secret)");
+        }
+        if (value.length() < 32)
+        {
+            throw new IllegalArgumentException("JWT signing secret must be at least 32 characters");
+        }
+        signingKey = Keys.hmacShaKeyFor(digest(value));
+    }
+
+    private static SecretKey signingKey()
+    {
+        SecretKey key = signingKey;
+        if (key == null)
+        {
+            throw new IllegalStateException("JWT signing secret is not configured (security.jwt.secret)");
+        }
+        return key;
+    }
+
+    /**
+     * 仅供单元测试清理静态配置使用。
+     */
+    static synchronized void clearConfigurationForTests()
+    {
+        signingKey = null;
+    }
 
     /**
      * 从配置的秘钥派生签名密钥
@@ -45,7 +79,7 @@ public class JwtUtils
      */
     public static String createToken(Map<String, Object> claims)
     {
-        String token = Jwts.builder().claims(claims).signWith(KEY, Jwts.SIG.HS512).compact();
+        String token = Jwts.builder().claims(claims).signWith(signingKey(), Jwts.SIG.HS512).compact();
         return token;
     }
 
@@ -57,7 +91,7 @@ public class JwtUtils
      */
     public static Claims parseToken(String token)
     {
-        return Jwts.parser().verifyWith(KEY).build().parseSignedClaims(token).getPayload();
+        return Jwts.parser().verifyWith(signingKey()).build().parseSignedClaims(token).getPayload();
     }
 
     /**

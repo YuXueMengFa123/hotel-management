@@ -12,6 +12,7 @@ import com.ruoyi.common.redis.service.RedisService;
 import com.ruoyi.system.api.domain.SysUser;
 import com.ruoyi.system.api.model.LoginUser;
 import io.jsonwebtoken.Claims;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -26,6 +27,12 @@ class TokenServiceTenantClaimsTest
 
     @InjectMocks
     private TokenService tokenService;
+
+    @BeforeAll
+    static void configureJwtSecret()
+    {
+        JwtUtils.configure("unit-test-jwt-secret-that-is-long-enough-123456");
+    }
 
     @Test
     void includesTenantContextAndNoPermissionsInJwt()

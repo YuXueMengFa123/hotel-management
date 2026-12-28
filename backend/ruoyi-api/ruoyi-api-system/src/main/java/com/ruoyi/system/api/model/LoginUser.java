@@ -1,6 +1,7 @@
 package com.ruoyi.system.api.model;
 
 import java.io.Serializable;
+import java.util.List;
 import java.util.Set;
 import com.ruoyi.system.api.domain.SysUser;
 
@@ -62,6 +63,31 @@ public class LoginUser implements Serializable
      * 成员关系上下文版本
      */
     private Long membershipVersion;
+
+    /**
+     * 当前租户名称
+     */
+    private String tenantName;
+
+    /**
+     * 当前租户的数据范围类型
+     */
+    private String scopeType;
+
+    /**
+     * 当前租户授权的商户ID
+     */
+    private Set<Long> scopeMerchantIds;
+
+    /**
+     * 当前租户授权的门店ID
+     */
+    private Set<Long> scopeStoreIds;
+
+    /**
+     * 用户可选择的租户成员关系列表
+     */
+    private List<TenantMembership> availableTenants;
 
     /**
      * 权限列表
@@ -176,6 +202,56 @@ public class LoginUser implements Serializable
     public void setMembershipVersion(Long membershipVersion)
     {
         this.membershipVersion = membershipVersion;
+    }
+
+    public String getTenantName()
+    {
+        return tenantName;
+    }
+
+    public void setTenantName(String tenantName)
+    {
+        this.tenantName = tenantName;
+    }
+
+    public String getScopeType()
+    {
+        return scopeType;
+    }
+
+    public void setScopeType(String scopeType)
+    {
+        this.scopeType = scopeType;
+    }
+
+    public Set<Long> getScopeMerchantIds()
+    {
+        return scopeMerchantIds;
+    }
+
+    public void setScopeMerchantIds(Set<Long> scopeMerchantIds)
+    {
+        this.scopeMerchantIds = scopeMerchantIds;
+    }
+
+    public Set<Long> getScopeStoreIds()
+    {
+        return scopeStoreIds;
+    }
+
+    public void setScopeStoreIds(Set<Long> scopeStoreIds)
+    {
+        this.scopeStoreIds = scopeStoreIds;
+    }
+
+    public List<TenantMembership> getAvailableTenants()
+    {
+        return availableTenants;
+    }
+
+    public void setAvailableTenants(List<TenantMembership> availableTenants)
+    {
+        this.availableTenants = availableTenants;
     }
 
     public Set<String> getPermissions()

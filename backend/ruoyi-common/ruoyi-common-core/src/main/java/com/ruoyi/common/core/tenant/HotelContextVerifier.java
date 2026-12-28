@@ -22,10 +22,18 @@ public final class HotelContextVerifier
     private static final long CLOCK_SKEW_SECONDS = 30L;
 
     private final HotelContextKeyRegistry registry;
+    private final Set<String> allowedIssuers;
 
     public HotelContextVerifier(HotelContextKeyRegistry registry)
     {
+        this(registry, Set.of());
+    }
+
+    public HotelContextVerifier(HotelContextKeyRegistry registry, Collection<String> allowedIssuers)
+    {
         this.registry = Objects.requireNonNull(registry, "registry");
+        this.allowedIssuers = allowedIssuers == null ? Set.of()
+                : Set.copyOf(allowedIssuers.stream().filter(Objects::nonNull).toList());
     }
 
     public HotelContextClaims verify(String token, String expectedAudience)
@@ -65,6 +73,10 @@ public final class HotelContextVerifier
         if (!Objects.equals(claims.getIssuer(), key.issuer()))
         {
             throw new HotelContextVerificationException("Hotel context issuer does not match key");
+        }
+        if (!allowedIssuers.isEmpty() && !allowedIssuers.contains(claims.getIssuer()))
+        {
+            throw new HotelContextVerificationException("Hotel context issuer is not allowed");
         }
         Set<String> audience = claims.getAudience();
         if (audience == null || !audience.contains(expectedAudience))

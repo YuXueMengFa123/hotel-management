@@ -17,6 +17,16 @@ public class LoginBody
      */
     private String password;
 
+    /**
+     * 登录时显式选择的租户ID
+     */
+    private Long tenantId;
+
+    /**
+     * 登录时显式选择的成员关系ID
+     */
+    private Long membershipId;
+
     public String getUsername()
     {
         return username;
@@ -35,5 +45,25 @@ public class LoginBody
     public void setPassword(String password)
     {
         this.password = password;
+    }
+
+    public Long getTenantId()
+    {
+        return tenantId;
+    }
+
+    public void setTenantId(Long tenantId)
+    {
+        this.tenantId = tenantId;
+    }
+
+    public Long getMembershipId()
+    {
+        return membershipId;
+    }
+
+    public void setMembershipId(Long membershipId)
+    {
+        this.membershipId = membershipId;
     }
 }

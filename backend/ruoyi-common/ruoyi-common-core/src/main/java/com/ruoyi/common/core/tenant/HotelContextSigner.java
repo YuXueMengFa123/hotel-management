@@ -28,6 +28,16 @@ public final class HotelContextSigner
         this.privateKey = Objects.requireNonNull(privateKey, "privateKey");
     }
 
+    public String getIssuer()
+    {
+        return issuer;
+    }
+
+    public String getKeyId()
+    {
+        return keyId;
+    }
+
     public String sign(HotelContextClaims claims)
     {
         Objects.requireNonNull(claims, "claims");
