@@ -34,7 +34,7 @@
    backend/hotel-services/hotel-platform/target/hotel-platform-1.0.0-SNAPSHOT.jar
    ```
 
-   后端 Compose 不负责编译；它只把上述 jar 以只读方式挂载进容器。代码变更后需重新 `package`，再重建对应容器。前端由 Compose 在构建 `hotel-ui` 镜像时执行 `npm install` 和 `npm run build:prod`，源码变更后需重新构建该镜像。前端当前没有锁文件，Dockerfile 使用 `npm install`；S3-06 固定包管理器和锁文件后再切换为 `npm ci`。
+   后端 Compose 不负责编译；它只把上述 jar 以只读方式挂载进容器。代码变更后需重新 `package`，再重建对应容器。前端由 Compose 在构建 `hotel-ui` 镜像时执行 `npm ci` 和 `npm run build:prod`，源码变更后需重新构建该镜像。S3-06 已固定 npm 并提交 `frontend/package-lock.json`（含 Linux 可选依赖）；`frontend/.gitignore` 不再忽略该文件，Dockerfile 使用 `npm ci`。
 
 3. 已准备 `deploy/local/.env`（从 `.env.example` 复制并填写）：
 
@@ -43,7 +43,7 @@
    - `NACOS_AUTH_TOKEN`：Nacos 镜像要求提供的 base64 token（即使本地关闭鉴权也需要）；
    - `NACOS_AUTH_IDENTITY_KEY` / `NACOS_AUTH_IDENTITY_VALUE`；
    - `JWT_SECRET`：用户 JWT 签名密钥；
-   - `AUTH_PRIVATE_KEY` / `GATEWAY_PRIVATE_KEY`：base64 PKCS#8 Ed25519 私钥，其公钥必须与 [nacos/configs/hotel-platform-dev.yml](nacos/configs/hotel-platform-dev.yml) 中 `trusted-keys` 一致。
+   - `AUTH_PRIVATE_KEY` / `GATEWAY_PRIVATE_KEY` / `PLATFORM_PRIVATE_KEY`：base64 PKCS#8 Ed25519 私钥；认证、网关、平台签发的内部上下文/事件公钥必须与 [nacos/configs/hotel-platform-dev.yml](nacos/configs/hotel-platform-dev.yml) 中 `trusted-keys` 一致（平台私钥用于事件签发，公钥也须注册到可信键列表）。
 
 4. `deploy/local/init/mysql/` 下有首次初始化文件：
 
