@@ -61,7 +61,7 @@ public class TokenController
         {
             return R.fail(401, "登录状态已过期");
         }
-        String oldToken = loginUser.getToken();
+        String oldToken = SecurityUtils.getToken(request);
         tenantSessionService.switchTenant(loginUser, form.getTenantId(), form.getMembershipId());
         Map<String, Object> result = tokenResult(loginUser);
         if (StringUtils.isNotEmpty(oldToken))

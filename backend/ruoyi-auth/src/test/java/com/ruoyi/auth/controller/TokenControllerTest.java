@@ -89,11 +89,11 @@ class TokenControllerTest
     @Test
     void switchTenantCreatesNewTokenAndDeletesOldToken()
     {
-        user.setToken("old-token");
         TenantSwitchBody form = new TenantSwitchBody();
         form.setTenantId(101L);
         form.setMembershipId(201L);
         HttpServletRequest request = org.mockito.Mockito.mock(HttpServletRequest.class);
+        when(request.getHeader("Authorization")).thenReturn("Bearer old-token");
         when(tokenService.getLoginUser(request)).thenReturn(user);
         org.mockito.Mockito.doAnswer(invocation -> {
             user.setTenantId(101L);
@@ -130,11 +130,11 @@ class TokenControllerTest
     @Test
     void switchTenantFailureKeepsOldToken()
     {
-        user.setToken("old-token");
         TenantSwitchBody form = new TenantSwitchBody();
         form.setTenantId(101L);
         form.setMembershipId(201L);
         HttpServletRequest request = org.mockito.Mockito.mock(HttpServletRequest.class);
+        when(request.getHeader("Authorization")).thenReturn("Bearer old-token");
         when(tokenService.getLoginUser(request)).thenReturn(user);
         doThrow(new ServiceException("目标租户或成员关系无效", 403))
                 .when(tenantSessionService).switchTenant(eq(user), eq(101L), eq(201L));
