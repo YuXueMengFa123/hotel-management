@@ -18,6 +18,7 @@ import com.ruoyi.common.core.exception.ServiceException;
 import com.ruoyi.common.redis.service.TenantAuthzVersionService;
 import com.ruoyi.system.api.domain.SysUser;
 import com.ruoyi.system.api.model.LoginUser;
+import com.ruoyi.system.api.model.MerchantScopeData;
 import com.ruoyi.system.api.model.TenantMembership;
 
 class TenantSessionServiceTest
@@ -26,6 +27,8 @@ class TenantSessionServiceTest
 
     private TenantAuthzVersionService versionService;
 
+    private TenantMerchantScopeClient scopeClient;
+
     private TenantSessionService service;
 
     @BeforeEach
@@ -33,7 +36,8 @@ class TenantSessionServiceTest
     {
         membershipClient = mock(TenantMembershipClient.class);
         versionService = mock(TenantAuthzVersionService.class);
-        service = new TenantSessionService(membershipClient, versionService);
+        scopeClient = mock(TenantMerchantScopeClient.class);
+        service = new TenantSessionService(membershipClient, versionService, scopeClient);
     }
 
     @Test
@@ -57,6 +61,9 @@ class TenantSessionServiceTest
         assertEquals(Set.of("TENANT_ADMIN"), user.getTenantRoles());
         assertEquals(Set.of("hotel:order:list"), user.getTenantPermissions());
         assertEquals(1, user.getAvailableTenants().size());
+        assertTrue(user.getScopeMerchantIds().isEmpty());
+        assertTrue(user.getScopeStoreIds().isEmpty());
+        verifyNoInteractions(scopeClient);
     }
 
     @Test
@@ -200,6 +207,85 @@ class TenantSessionServiceTest
         assertEquals(401, exception.getCode());
         assertEquals(100L, user.getTenantId());
         verifyNoInteractions(membershipClient);
+    }
+
+    @Test
+    void assignedMerchantScopeComesFromMerchantService()
+    {
+        TenantMembership membership = membership(100L, 200L, 1L, 1L);
+        membership.setDataScopeType("ASSIGNED_MERCHANT");
+        when(membershipClient.listUserMemberships(7L)).thenReturn(List.of(membership));
+        when(versionService.getTenantVersion(100L)).thenReturn(1L);
+        when(versionService.getMembershipVersion(100L, 200L)).thenReturn(1L);
+        MerchantScopeData scope = scope(Set.of(11L, 12L), Set.of(12L), Set.of(501L));
+        when(scopeClient.getUserScope(100L, 200L, 7L)).thenReturn(scope);
+
+        LoginUser user = new LoginUser();
+        user.setUserid(7L);
+        service.applyLoginSelection(user, 100L, 200L);
+
+        assertEquals("ASSIGNED_MERCHANT", user.getScopeType());
+        assertEquals(Set.of(11L, 12L), user.getScopeMerchantIds());
+        assertTrue(user.getScopeStoreIds().isEmpty());
+        verify(scopeClient).getUserScope(100L, 200L, 7L);
+    }
+
+    @Test
+    void assignedStoreScopeUsesStoreMerchantsAndStores()
+    {
+        TenantMembership membership = membership(100L, 200L, 1L, 1L);
+        membership.setDataScopeType("ASSIGNED_STORE");
+        when(membershipClient.listUserMemberships(7L)).thenReturn(List.of(membership));
+        when(versionService.getTenantVersion(100L)).thenReturn(1L);
+        when(versionService.getMembershipVersion(100L, 200L)).thenReturn(1L);
+        MerchantScopeData scope = scope(Set.of(11L, 12L), Set.of(12L), Set.of(501L, 502L));
+        when(scopeClient.getUserScope(100L, 200L, 7L)).thenReturn(scope);
+
+        LoginUser user = new LoginUser();
+        user.setUserid(7L);
+        service.applyLoginSelection(user, 100L, 200L);
+
+        assertEquals("ASSIGNED_STORE", user.getScopeType());
+        assertEquals(Set.of(12L), user.getScopeMerchantIds());
+        assertEquals(Set.of(501L, 502L), user.getScopeStoreIds());
+        verify(scopeClient).getUserScope(100L, 200L, 7L);
+    }
+
+    @Test
+    void scopeLookupFailureDoesNotMutateCurrentTenant()
+    {
+        LoginUser user = currentUser(100L, 200L, 1L, 1L);
+        user.setScopeType("ALL_MERCHANT");
+        user.setScopeMerchantIds(Set.of(11L));
+        user.setScopeStoreIds(Set.of(501L));
+        TenantMembership target = membership(101L, 201L, 2L, 3L);
+        target.setDataScopeType("ASSIGNED_STORE");
+        when(versionService.getTenantVersion(100L)).thenReturn(1L);
+        when(versionService.getMembershipVersion(100L, 200L)).thenReturn(1L);
+        when(versionService.getTenantVersion(101L)).thenReturn(2L);
+        when(versionService.getMembershipVersion(101L, 201L)).thenReturn(3L);
+        when(membershipClient.listUserMemberships(7L)).thenReturn(List.of(target));
+        when(scopeClient.getUserScope(101L, 201L, 7L))
+                .thenThrow(new ServiceException("查询商户数据范围失败", 503));
+
+        ServiceException exception = assertThrows(ServiceException.class,
+                () -> service.switchTenant(user, 101L, 201L));
+
+        assertEquals(503, exception.getCode());
+        assertEquals(100L, user.getTenantId());
+        assertEquals(200L, user.getMembershipId());
+        assertEquals("ALL_MERCHANT", user.getScopeType());
+        assertEquals(Set.of(11L), user.getScopeMerchantIds());
+        assertEquals(Set.of(501L), user.getScopeStoreIds());
+    }
+
+    private MerchantScopeData scope(Set<Long> merchantIds, Set<Long> storeMerchantIds, Set<Long> storeIds)
+    {
+        MerchantScopeData scope = new MerchantScopeData();
+        scope.setMerchantIds(merchantIds);
+        scope.setStoreMerchantIds(storeMerchantIds);
+        scope.setStoreIds(storeIds);
+        return scope;
     }
 
     @Test

@@ -1,0 +1,8 @@
+login: code=200 tenant=1001 membership=2001 token_present=True
+login JWT payload: {"tenant_id":1001,"user_id":1,"membership_id":2001,"tenant_ver":7,"user_key":"5923c150-2379-4d1a-87e7-cc36f8fd9ab8","membership_ver":4,"username":"admin"}
+login JWT contains roles/permissions fields: False
+switch 1001/2001 -> 1002/2002: code=200 tenant=1002 membership=2002 new_token_present=True
+old token getInfo: code=401
+new token getInfo: code=200 tenant=1002 membership=2002 scopeType=ASSIGNED_MERCHANT merchants=5003
+invalid switch 9999/9999: code=403 msg=目标租户或成员关系无效
+token after rejected switch still valid: code=200 tenant=1001 membership=2001

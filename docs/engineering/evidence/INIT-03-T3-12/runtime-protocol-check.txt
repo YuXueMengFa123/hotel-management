@@ -1,0 +1,8 @@
+authenticated tenant A token: login code=200 tenant=1001 membership=2001
+gateway forged headers -> /hotel-platform/tenant/role/3001: code=200 data.id=3001 data.tenantId=1001
+gateway forged headers -> /hotel-platform/tenant/role/3002: code=404 msg=角色不存在 (404 expected for tenant 1001)
+direct platform without context: http=401 body={"code":401,"msg":"缺少租户上下文"}
+direct merchant without context: http=401 body={"code":401,"msg":"缺少租户上下文"}
+direct ops without context: http=200 body={"code":403,"msg":"仅允许服务身份调用","data":null}
+direct merchant with forged context headers: http=401 body={"code":401,"msg":"租户上下文无效"}
+Feign auth->merchant scope lookup (login 1002/2002): code=200 scopeType=ASSIGNED_MERCHANT merchants=5003

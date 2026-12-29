@@ -1,0 +1,54 @@
+INIT-03 S3-09 CI 运行证据
+run_id: 52440475219
+head_sha: f58e9205a7c356c97f55d8ebf30085c963351a03
+event: push
+status: completed
+conclusion: success
+html_url: https://github.com/YuXueMengFa123/hotel-management/actions/runs/52440475219
+created_at: 12/29/2026 03:22:56
+updated_at: 12/29/2026 03:27:32
+job: backend-ci status=completed conclusion=success started=2026/12/29 星期二 3:23:03 completed=2026/12/29 星期二 3:27:31
+  step 1: Set up job => completed/success
+  step 2: Checkout => completed/success
+  step 3: Setup Java 17 => completed/success
+  step 4: Static whitespace check (git diff --check) => completed/success
+  step 5: Maven validate (T3-01) => completed/success
+  step 6: Maven clean package (T3-01) => completed/success
+  step 7: Maven test (T3-01) => completed/success
+  step 8: Verify nine service jars => completed/success
+  step 9: Upload build logs and service artifacts => completed/success
+  step 17: Post Setup Java 17 => completed/success
+  step 18: Post Checkout => completed/success
+  step 19: Complete job => completed/success
+
+CI job log summary (Maven):
+2026-12-29T03:26:53.6406595Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.176 s -- in com.ruoyi.common.core.tenant.HotelContextFilterTest
+2026-12-29T03:26:53.6456429Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.ruoyi.common.core.tenant.TenantTableCatalogTest
+2026-12-29T03:26:53.7519478Z [INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 s -- in com.ruoyi.common.core.tenant.TenantSqlGuardTest
+2026-12-29T03:26:53.7576500Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.ruoyi.common.core.tenant.TenantAuthzVersionKeysTest
+2026-12-29T03:26:53.7896756Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.ruoyi.common.core.tenant.TenantJdbcTemplateTest
+2026-12-29T03:26:53.8297064Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in com.ruoyi.common.core.event.HotelEventTokenTest
+2026-12-29T03:26:53.8475449Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.ruoyi.common.core.utils.JwtSecurityTest
+2026-12-29T03:26:53.8618065Z [INFO] Tests run: 76, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T03:26:55.4454829Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.977 s -- in com.ruoyi.common.redis.service.TenantAuthzVersionServiceTest
+2026-12-29T03:26:55.4770033Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T03:26:57.1140546Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.101 s -- in com.ruoyi.common.security.service.TokenServiceTenantClaimsTest
+2026-12-29T03:26:57.1326265Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T03:26:58.8026791Z [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.932 s -- in com.ruoyi.auth.service.TenantSessionServiceTest
+2026-12-29T03:26:58.9465720Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.136 s -- in com.ruoyi.auth.service.TenantMembershipClientTest
+2026-12-29T03:26:59.0036579Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in com.ruoyi.auth.service.TenantMerchantScopeClientTest
+2026-12-29T03:26:59.4874752Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.484 s -- in com.ruoyi.auth.controller.TokenControllerTest
+2026-12-29T03:26:59.5262683Z [INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T03:27:02.3759524Z [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.145 s -- in com.ruoyi.gateway.filter.AuthFilterTest
+2026-12-29T03:27:02.3847824Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.ruoyi.gateway.filter.HotelHeaderSanitizerTest
+2026-12-29T03:27:02.4183542Z [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T03:27:05.8876697Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.147 s -- in com.ruoyi.hotel.platform.service.PlatformAuthorizationServiceTest
+2026-12-29T03:27:05.9213207Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.ruoyi.hotel.platform.service.PlatformMembershipServiceTest
+2026-12-29T03:27:06.1895664Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.267 s -- in com.ruoyi.hotel.platform.outbox.PlatformAuthorizationEventHandlerTest
+2026-12-29T03:27:06.2716580Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in com.ruoyi.hotel.platform.controller.InternalMembershipControllerTest
+2026-12-29T03:27:06.3003313Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.ruoyi.hotel.platform.controller.InternalAuthorizationControllerTest
+2026-12-29T03:27:06.3351222Z [INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T03:27:07.1132030Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.142 s -- in com.ruoyi.hotel.merchant.repository.MerchantScopeRepositoryTest
+2026-12-29T03:27:07.8128369Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.691 s -- in com.ruoyi.hotel.merchant.controller.MerchantScopeControllerTest
+2026-12-29T03:27:07.8311622Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+2026-12-29T03:27:07.9667097Z [INFO] BUILD SUCCESS

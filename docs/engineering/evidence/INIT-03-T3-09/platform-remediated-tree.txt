@@ -1,0 +1,137 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] ruoyi                                                              [pom]
+[INFO] ruoyi-common                                                       [pom]
+[INFO] ruoyi-common-core                                                  [jar]
+[INFO] ruoyi-api                                                          [pom]
+[INFO] ruoyi-api-system                                                   [jar]
+[INFO] ruoyi-common-redis                                                 [jar]
+[INFO] hotel-services                                                     [pom]
+[INFO] hotel-platform                                                     [jar]
+[INFO]
+[INFO] --------------------------< com.ruoyi:ruoyi >---------------------------
+[INFO] Building ruoyi 3.6.9                                               [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ ruoyi ---
+[INFO]
+[INFO] -----------------------< com.ruoyi:ruoyi-common >-----------------------
+[INFO] Building ruoyi-common 3.6.9                                        [2/8]
+[INFO]   from ruoyi-common\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ ruoyi-common ---
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-common-core >---------------------
+[INFO] Building ruoyi-common-core 3.6.9                                   [3/8]
+[INFO]   from ruoyi-common\ruoyi-common-core\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ ruoyi-common-core ---
+[INFO]
+[INFO] ------------------------< com.ruoyi:ruoyi-api >-------------------------
+[INFO] Building ruoyi-api 3.6.9                                           [4/8]
+[INFO]   from ruoyi-api\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ ruoyi-api ---
+[INFO]
+[INFO] ---------------------< com.ruoyi:ruoyi-api-system >---------------------
+[INFO] Building ruoyi-api-system 3.6.9                                    [5/8]
+[INFO]   from ruoyi-api\ruoyi-api-system\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ ruoyi-api-system ---
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-common-redis >--------------------
+[INFO] Building ruoyi-common-redis 3.6.9                                  [6/8]
+[INFO]   from ruoyi-common\ruoyi-common-redis\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ ruoyi-common-redis ---
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-services >----------------------
+[INFO] Building hotel-services 1.0.0-SNAPSHOT                             [7/8]
+[INFO]   from hotel-services\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ hotel-services ---
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-platform >----------------------
+[INFO] Building hotel-platform 1.0.0-SNAPSHOT                             [8/8]
+[INFO]   from hotel-services\hotel-platform\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-stub/1.75.0/grpc-stub-1.75.0.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-stub/1.75.0/grpc-stub-1.75.0.pom (2.0 kB at 4.1 kB/s)
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-api/1.75.0/grpc-api-1.75.0.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-api/1.75.0/grpc-api-1.75.0.pom (1.8 kB at 45 kB/s)
+[INFO] Artifact com.google.errorprone:error_prone_annotations:pom:2.30.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Artifact com.google.errorprone:error_prone_annotations:pom:2.30.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.pom (0 B at 0 B/s)
+[INFO] Artifact com.google.errorprone:error_prone_parent:pom:2.30.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Artifact com.google.errorprone:error_prone_parent:pom:2.30.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/com/google/errorprone/error_prone_parent/2.30.0/error_prone_parent-2.30.0.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/com/google/errorprone/error_prone_parent/2.30.0/error_prone_parent-2.30.0.pom (0 B at 0 B/s)
+[INFO] Artifact org.codehaus.mojo:animal-sniffer-annotations:pom:1.24 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Artifact org.codehaus.mojo:animal-sniffer-annotations:pom:1.24 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/org/codehaus/mojo/animal-sniffer-annotations/1.24/animal-sniffer-annotations-1.24.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/org/codehaus/mojo/animal-sniffer-annotations/1.24/animal-sniffer-annotations-1.24.pom (0 B at 0 B/s)
+[INFO] Artifact org.codehaus.mojo:animal-sniffer-parent:pom:1.24 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Artifact org.codehaus.mojo:animal-sniffer-parent:pom:1.24 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/org/codehaus/mojo/animal-sniffer-parent/1.24/animal-sniffer-parent-1.24.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/org/codehaus/mojo/animal-sniffer-parent/1.24/animal-sniffer-parent-1.24.pom (0 B at 0 B/s)
+[INFO] Artifact org.codehaus.mojo:mojo-parent:pom:84 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Artifact org.codehaus.mojo:mojo-parent:pom:84 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/org/codehaus/mojo/mojo-parent/84/mojo-parent-84.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/org/codehaus/mojo/mojo-parent/84/mojo-parent-84.pom (0 B at 0 B/s)
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-netty-shaded/1.75.0/grpc-netty-shaded-1.75.0.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-netty-shaded/1.75.0/grpc-netty-shaded-1.75.0.pom (2.5 kB at 65 kB/s)
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-util/1.75.0/grpc-util-1.75.0.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-util/1.75.0/grpc-util-1.75.0.pom (2.0 kB at 48 kB/s)
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-core/1.75.0/grpc-core-1.75.0.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-core/1.75.0/grpc-core-1.75.0.pom (2.7 kB at 73 kB/s)
+[INFO] Artifact io.perfmark:perfmark-api:pom:0.27.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Artifact io.perfmark:perfmark-api:pom:0.27.0 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [public (https://maven.aliyun.com/repository/public, default, releases+snapshots), central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/io/perfmark/perfmark-api/0.27.0/perfmark-api-0.27.0.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/io/perfmark/perfmark-api/0.27.0/perfmark-api-0.27.0.pom (0 B at 0 B/s)
+[INFO] Downloading from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-context/1.75.0/grpc-context-1.75.0.pom
+[INFO] Downloaded from public: https://maven.aliyun.com/repository/public/io/grpc/grpc-context/1.75.0/grpc-context-1.75.0.pom (1.9 kB at 51 kB/s)
+[WARNING] 1 problem was encountered while building the effective model for org.javassist:javassist:jar:3.21.0-GA during dependency collection step for project (use -X to see details)
+[INFO]
+[INFO] --- dependency:3.7.0:tree (default-cli) @ hotel-platform ---
+[INFO] com.ruoyi:hotel-platform:jar:1.0.0-SNAPSHOT
+[INFO] +- org.apache.rocketmq:rocketmq-spring-boot-starter:jar:2.3.5:compile
+[INFO] |  \- org.apache.rocketmq:rocketmq-spring-boot:jar:2.3.5:compile
+[INFO] |     \- org.apache.rocketmq:rocketmq-client:jar:5.3.1:compile
+[INFO] |        \- org.apache.rocketmq:rocketmq-remoting:jar:5.3.1:compile
+[INFO] |           \- org.apache.rocketmq:rocketmq-common:jar:5.3.1:compile
+[INFO] |              +- commons-validator:commons-validator:jar:1.7:compile
+[INFO] |              +- io.grpc:grpc-stub:jar:1.75.0:compile
+[INFO] |              |  \- io.grpc:grpc-api:jar:1.75.0:compile
+[INFO] |              \- io.grpc:grpc-netty-shaded:jar:1.75.0:compile
+[INFO] |                 +- io.grpc:grpc-util:jar:1.75.0:runtime
+[INFO] |                 \- io.grpc:grpc-core:jar:1.75.0:compile
+[INFO] |                    \- io.grpc:grpc-context:jar:1.75.0:runtime
+[INFO] +- at.yawk.lz4:lz4-java:jar:1.17.1:compile
+[INFO] \- commons-beanutils:commons-beanutils:jar:1.11.0:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO]
+[INFO] ruoyi 3.6.9 ........................................ SUCCESS [  2.368 s]
+[INFO] ruoyi-common 3.6.9 ................................. SUCCESS [  0.106 s]
+[INFO] ruoyi-common-core 3.6.9 ............................ SUCCESS [  1.698 s]
+[INFO] ruoyi-api 3.6.9 .................................... SUCCESS [  0.025 s]
+[INFO] ruoyi-api-system 3.6.9 ............................. SUCCESS [  0.059 s]
+[INFO] ruoyi-common-redis 3.6.9 ........................... SUCCESS [  0.180 s]
+[INFO] hotel-services 1.0.0-SNAPSHOT ...................... SUCCESS [  0.072 s]
+[INFO] hotel-platform 1.0.0-SNAPSHOT ...................... SUCCESS [  2.307 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.089 s
+[INFO] Finished at: 2026-12-29T11:06:59+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://hotel-mysql:3306/hotel_merchant?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8
+    username: root
+    password: ${GM_DB_PASSWORD}
+
+hotel:
+  context:
+    allowed-issuers:
+      - ruoyi-auth
+    trusted-keys:
+      - key-id: auth-t3
+        issuer: ruoyi-auth
+        public-key: MCowBQYDK2VwAyEA9hsyxRm7Jx8qrWmOQqBWieVugO8QYz5ld1CYTF9AVeQ=

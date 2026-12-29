@@ -13,9 +13,11 @@ import com.ruoyi.auth.form.LoginBody;
 import com.ruoyi.auth.form.RegisterBody;
 import com.ruoyi.auth.form.TenantSwitchBody;
 import com.ruoyi.auth.form.UnLockBody;
+import com.ruoyi.auth.service.AuthAuditService;
 import com.ruoyi.auth.service.SysLoginService;
 import com.ruoyi.auth.service.TenantSessionService;
 import com.ruoyi.common.core.domain.R;
+import com.ruoyi.common.core.exception.ServiceException;
 import com.ruoyi.common.core.utils.JwtUtils;
 import com.ruoyi.common.core.utils.StringUtils;
 import com.ruoyi.common.security.auth.AuthUtil;
@@ -40,6 +42,9 @@ public class TokenController
     @Autowired
     private TenantSessionService tenantSessionService;
 
+    @Autowired
+    private AuthAuditService authAuditService;
+
     @PostMapping("login")
     public R<?> login(@RequestBody LoginBody form)
     {
@@ -47,7 +52,18 @@ public class TokenController
         LoginUser userInfo = sysLoginService.login(form.getUsername(), form.getPassword(),
                 form.getTenantId(), form.getMembershipId());
         // 获取登录token
-        return R.ok(tokenResult(userInfo));
+        Map<String, Object> result = tokenResult(userInfo);
+        try
+        {
+            authAuditService.recordLoginSuccess(userInfo);
+        }
+        catch (RuntimeException e)
+        {
+            // 审计失败即拒绝本次登录，不能留下已签发的会话
+            tokenService.delLoginUser(String.valueOf(result.get("access_token")));
+            throw e;
+        }
+        return R.ok(result);
     }
 
     /**
@@ -62,8 +78,36 @@ public class TokenController
             return R.fail(401, "登录状态已过期");
         }
         String oldToken = SecurityUtils.getToken(request);
-        tenantSessionService.switchTenant(loginUser, form.getTenantId(), form.getMembershipId());
+        Long previousTenantId = loginUser.getTenantId();
+        Long previousMembershipId = loginUser.getMembershipId();
+        try
+        {
+            tenantSessionService.switchTenant(loginUser, form.getTenantId(), form.getMembershipId());
+        }
+        catch (ServiceException e)
+        {
+            authAuditService.recordSwitchFailure(loginUser, form.getTenantId(), form.getMembershipId(),
+                    e.getMessage());
+            throw e;
+        }
+        catch (RuntimeException e)
+        {
+            String message = StringUtils.isBlank(e.getMessage()) ? "切换租户处理异常" : e.getMessage();
+            authAuditService.recordSwitchFailure(loginUser, form.getTenantId(), form.getMembershipId(),
+                    message);
+            throw e;
+        }
         Map<String, Object> result = tokenResult(loginUser);
+        try
+        {
+            authAuditService.recordSwitchSuccess(previousTenantId, previousMembershipId, loginUser);
+        }
+        catch (RuntimeException e)
+        {
+            // 审计失败即拒绝本次切换，保留旧会话并撤销刚签发的令牌
+            tokenService.delLoginUser(String.valueOf(result.get("access_token")));
+            throw e;
+        }
         if (StringUtils.isNotEmpty(oldToken))
         {
             tokenService.delLoginUser(oldToken);

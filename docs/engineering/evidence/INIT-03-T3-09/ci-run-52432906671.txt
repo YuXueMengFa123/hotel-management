@@ -1,0 +1,25 @@
+workflow_run_id=52432906671
+workflow_name=backend-ci
+event=push
+head_branch=feature/INIT-03-data-isolation
+head_sha=20adac8cdcb44aeb9f2a227b4ce95fa1ccd0e553
+status=completed
+conclusion=success
+created_at=12/29/2026 02:25:14
+updated_at=12/29/2026 02:29:35
+html_url=https://github.com/YuXueMengFa123/hotel-management/actions/runs/52432906671
+
+jobs:
+  job=backend-ci status=completed conclusion=success started_at=12/29/2026 02:25:44 completed_at=12/29/2026 02:29:34
+    step=Set up job conclusion=success
+    step=Checkout conclusion=success
+    step=Setup Java 17 conclusion=success
+    step=Static whitespace check (git diff --check) conclusion=success
+    step=Maven validate (T3-01) conclusion=success
+    step=Maven clean package (T3-01) conclusion=success
+    step=Maven test (T3-01) conclusion=success
+    step=Verify nine service jars conclusion=success
+    step=Upload build logs and service artifacts conclusion=success
+    step=Post Setup Java 17 conclusion=success
+    step=Post Checkout conclusion=success
+    step=Complete job conclusion=success

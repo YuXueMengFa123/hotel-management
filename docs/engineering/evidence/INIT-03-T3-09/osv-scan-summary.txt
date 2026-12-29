@@ -1,0 +1,25 @@
+OSV dependency vulnerability scan (S3-09 post dependency remediation)
+baseline_commit=e056b33 (pre-S3-07/08 branch base; includes S3-06 RocketMQ changes)
+scan_date=2026-12-29
+method=dependency:list unique group:artifact:version excluding com.ruoyi; POST https://api.osv.dev/v1/querybatch; GET /v1/vulns/{id}; severity from database_specific.severity (GitHub advisory)
+baseline_packages=349
+current_packages=346
+baseline_vuln_hit_rows=94 baseline_unique_vulns=86
+current_vuln_hit_rows=80 current_unique_vulns=72
+new_vulns=0 removed_or_fixed=14
+new_high=0 new_critical=0 new_high_critical=0
+
+NEW VULNERABILITIES:
+
+CURRENT SEVERITY BY UNIQUE VULN (including baseline-existing):
+CRITICAL=14
+HIGH=29
+MODERATE=29
+
+REMOVED/FIXED:
+GHSA-343h-94h5-c4wr, GHSA-4gg5-vx3j-xwc7, GHSA-4v53-57pg-c464, GHSA-6cx8-rjf8-pr8g, GHSA-735f-pc8j-v9w8, GHSA-cmp6-m4wj-q63q, GHSA-g5ww-5jh7-63cx, GHSA-gm45-99xc-r7wv, GHSA-h4h5-3hr4-j3g2, GHSA-mcr4-qmvw-px4g, GHSA-prj3-ccx8-p6x4, GHSA-vqf4-7m7x-wgfc, GHSA-wxr5-93ph-8wr9, GHSA-xx22-p4ch-683r
+
+NOTES:
+- Baseline re-run uses e056b33 (branch base before S3-07/08) rather than INIT-02-baseline, per S3-10 review finding #7.
+- Both baseline and current queries were executed against OSV API on the same run; cached details are refreshed as needed.
+- B3-009 gate on this snapshot: new HIGH/CRITICAL must be 0; baseline-existing CRITICAL/HIGH are listed separately and are not counted as new.

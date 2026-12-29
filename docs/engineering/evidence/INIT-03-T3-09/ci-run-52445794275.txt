@@ -1,0 +1,23 @@
+INIT-03 S3-10 review-fix CI 运行证据
+run_id: 52445794275
+head_sha: 1f9d6533e056ede75982a2c46740330456851826
+event: push
+status: completed
+conclusion: success
+html_url: https://github.com/YuXueMengFa123/hotel-management/actions/runs/52445794275
+created_at: 12/29/2026 04:03:56
+updated_at: 12/29/2026 04:05:24
+job: backend-ci status=completed conclusion=success started=12/29/2026 04:04:11 completed=12/29/2026 04:05:24
+  step 1: Set up job => completed/success
+  step 2: Checkout => completed/success
+  step 3: Setup Java 17 => completed/success
+  step 4: Static whitespace check (git diff --check) => completed/success
+  step 5: Maven validate (T3-01) => completed/success
+  step 6: Maven clean package (T3-01) => completed/success
+  step 7: Maven test (T3-01) => completed/success
+  step 8: Verify nine service jars => completed/success
+  step 9: Upload build logs and service artifacts => completed/success
+  step 17: Post Setup Java 17 => completed/success
+  step 18: Post Checkout => completed/success
+  step 19: Complete job => completed/success
+note: details and downloadable logs are on the run page; local final Maven logs are in T3-01 evidence (185 tests, 9 jars).

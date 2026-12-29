@@ -71,4 +71,9 @@ public class SecurityConstants
      * 内部租户上下文头
      */
     public static final String HOTEL_CONTEXT = "X-Hotel-Context";
+
+    /**
+     * 平台级跨租户只读权限
+     */
+    public static final String PLATFORM_CROSS_TENANT_PERMISSION = "hotel:platform:cross-tenant";
 }

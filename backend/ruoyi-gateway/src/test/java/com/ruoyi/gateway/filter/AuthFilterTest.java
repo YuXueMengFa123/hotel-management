@@ -3,8 +3,11 @@ package com.ruoyi.gateway.filter;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.net.URI;
@@ -18,6 +21,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.route.Route;
@@ -27,6 +31,9 @@ import org.springframework.mock.http.server.reactive.MockServerHttpResponse;
 import org.springframework.mock.web.server.MockServerWebExchange;
 import org.springframework.web.server.ServerWebExchange;
 import com.alibaba.fastjson2.JSON;
+import com.ruoyi.common.core.audit.AuditEvent;
+import com.ruoyi.common.core.audit.HotelAuditClient;
+import com.ruoyi.common.core.constant.Constants;
 import com.ruoyi.common.core.constant.SecurityConstants;
 import com.ruoyi.common.core.tenant.HotelContextClaims;
 import com.ruoyi.common.core.tenant.HotelContextKey;
@@ -52,6 +59,8 @@ class AuthFilterTest
     private final HotelGatewayProperties gatewayProperties = new HotelGatewayProperties();
     private ObjectProvider<HotelContextSigner> signerProvider;
     private HotelContextSigner signer;
+    private HotelAuditClient auditClient;
+    private ObjectProvider<HotelAuditClient> auditProvider;
 
     @BeforeAll
     static void generateKeyPair() throws Exception
@@ -71,6 +80,12 @@ class AuthFilterTest
         ObjectProvider<HotelContextSigner> provider = mock(ObjectProvider.class);
         when(provider.getIfAvailable()).thenReturn(signer);
         signerProvider = provider;
+        gatewayProperties.setPlatformPaths(List.of("/platform/tenants/**"));
+        auditClient = mock(HotelAuditClient.class);
+        @SuppressWarnings("unchecked")
+        ObjectProvider<HotelAuditClient> providerAudit = mock(ObjectProvider.class);
+        when(providerAudit.getIfAvailable()).thenReturn(auditClient);
+        auditProvider = providerAudit;
     }
 
     @Test
@@ -211,6 +226,100 @@ class AuthFilterTest
                 .getFirst(SecurityConstants.HOTEL_CONTEXT));
         assertEquals("uk", forwarded.get().getRequest().getHeaders()
                 .getFirst(SecurityConstants.USER_KEY));
+    }
+
+    @Test
+    void issuesPlatformContextForExplicitCrossTenantPermission()
+    {
+        LoginUser loginUser = tenantLoginUser();
+        loginUser.setPermissions(Set.of(SecurityConstants.PLATFORM_CROSS_TENANT_PERMISSION));
+        when(redisService.hasKey(anyString())).thenReturn(true);
+        when(redisService.getCacheObject(anyString())).thenReturn(loginUser);
+        MockServerWebExchange exchange = exchange("/platform/tenants/1001", token(claimValues()),
+                "hotel-platform");
+        AtomicReference<ServerWebExchange> forwarded = new AtomicReference<>();
+        GatewayFilterChain chain = current -> {
+            forwarded.set(current);
+            return Mono.empty();
+        };
+
+        new AuthFilter(ignoreWhite, redisService, versionService, signerProvider, gatewayProperties,
+                auditProvider).filter(exchange, chain).block();
+
+        assertNotNull(forwarded.get());
+        String contextToken = forwarded.get().getRequest().getHeaders()
+                .getFirst(SecurityConstants.HOTEL_CONTEXT);
+        assertNotNull(contextToken);
+        HotelContextVerifier verifier = new HotelContextVerifier(new HotelContextKeyRegistry(
+                List.of(new HotelContextKey("gateway-key", "gateway", keyPair.getPublic()))));
+        HotelContextClaims claims = verifier.verify(contextToken, "hotel-platform");
+        assertEquals(PrincipalType.PLATFORM, claims.principalType());
+        assertEquals(7L, claims.userId());
+        assertNull(claims.tenantId());
+        assertNull(claims.membershipId());
+    }
+
+    @Test
+    void issuesPlatformContextForWildcardSuperAdmin()
+    {
+        LoginUser loginUser = tenantLoginUser();
+        loginUser.setPermissions(Set.of(Constants.ALL_PERMISSION));
+        when(redisService.hasKey(anyString())).thenReturn(true);
+        when(redisService.getCacheObject(anyString())).thenReturn(loginUser);
+        MockServerWebExchange exchange = exchange("/platform/tenants/1001", token(claimValues()),
+                "hotel-platform");
+        AtomicReference<ServerWebExchange> forwarded = new AtomicReference<>();
+        GatewayFilterChain chain = current -> {
+            forwarded.set(current);
+            return Mono.empty();
+        };
+
+        new AuthFilter(ignoreWhite, redisService, versionService, signerProvider, gatewayProperties,
+                auditProvider).filter(exchange, chain).block();
+
+        assertNotNull(forwarded.get());
+        assertNotNull(forwarded.get().getRequest().getHeaders()
+                .getFirst(SecurityConstants.HOTEL_CONTEXT));
+    }
+
+    @Test
+    void platformWithoutPermissionAuditsAndRejects()
+    {
+        LoginUser loginUser = tenantLoginUser();
+        loginUser.setPermissions(Set.of("system:user:list"));
+        when(redisService.hasKey(anyString())).thenReturn(true);
+        when(redisService.getCacheObject(anyString())).thenReturn(loginUser);
+        MockServerWebExchange exchange = exchange("/platform/tenants/1001", token(claimValues()),
+                "hotel-platform");
+
+        new AuthFilter(ignoreWhite, redisService, versionService, signerProvider, gatewayProperties,
+                auditProvider).filter(exchange, mockChain()).block();
+
+        assertEquals(403, bodyCode(exchange));
+        ArgumentCaptor<AuditEvent> captor = ArgumentCaptor.forClass(AuditEvent.class);
+        verify(auditClient).record(captor.capture());
+        AuditEvent event = captor.getValue();
+        assertEquals(7L, event.getOperatorId());
+        assertEquals("ACCESS_DENIED", event.getBusinessType());
+        assertEquals("DENIED", event.getResultStatus());
+        assertNotNull(event.getDetail().get("requiredPermission"));
+    }
+
+    @Test
+    void platformAuditFailureReturns503()
+    {
+        LoginUser loginUser = tenantLoginUser();
+        loginUser.setPermissions(Set.of("system:user:list"));
+        when(redisService.hasKey(anyString())).thenReturn(true);
+        when(redisService.getCacheObject(anyString())).thenReturn(loginUser);
+        doThrow(new IllegalStateException("audit down")).when(auditClient).record(any(AuditEvent.class));
+        MockServerWebExchange exchange = exchange("/platform/tenants/1001", token(claimValues()),
+                "hotel-platform");
+
+        new AuthFilter(ignoreWhite, redisService, versionService, signerProvider, gatewayProperties,
+                auditProvider).filter(exchange, mockChain()).block();
+
+        assertEquals(503, bodyCode(exchange));
     }
 
     private LoginUser tenantLoginUser()

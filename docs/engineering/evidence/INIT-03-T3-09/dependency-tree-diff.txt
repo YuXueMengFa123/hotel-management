@@ -1,0 +1,40 @@
+Dependency list diff: e056b33 (pre-S3-07/08 branch base) -> current working tree (S3-09 post dependency remediation, post review fixes)
+Method: dependency:list -DoutputType=text -DoutputStyle=flat; unique group:artifact:jar:version:scope excluding com.ruoyi (Maven module lines)
+Unique GAV strings: baseline=366 current=363 added=14 removed=17
+
+ADDED:
+  + at.yawk.lz4:lz4-java:1.17.1:compile
+  + com.google.errorprone:error_prone_annotations:2.30.0:compile
+  + commons-beanutils:commons-beanutils:1.11.0:compile
+  + commons-logging:commons-logging:1.3.5:compile
+  + io.grpc:grpc-api:1.75.0:compile
+  + io.grpc:grpc-context:1.75.0:runtime
+  + io.grpc:grpc-core:1.75.0:compile
+  + io.grpc:grpc-netty-shaded:1.75.0:compile
+  + io.grpc:grpc-stub:1.75.0:compile
+  + io.grpc:grpc-util:1.75.0:runtime
+  + io.perfmark:perfmark-api:0.27.0:runtime
+  + org.apache.rocketmq:rocketmq-rocksdb:1.0.2:compile
+  + org.apache.tomcat:annotations-api:6.0.53:compile
+  + org.codehaus.mojo:animal-sniffer-annotations:1.24:compile
+
+REMOVED:
+  - com.google.errorprone:error_prone_annotations:2.14.0:compile
+  - com.google.protobuf:protobuf-java-util:3.20.1:compile
+  - com.google.protobuf:protobuf-java:3.20.1:compile
+  - commons-beanutils:commons-beanutils:1.9.4:compile
+  - commons-cli:commons-cli:1.5.0:compile
+  - commons-logging:commons-logging:1.2:compile
+  - io.grpc:grpc-api:1.53.0:compile
+  - io.grpc:grpc-context:1.53.0:compile
+  - io.grpc:grpc-core:1.53.0:compile
+  - io.grpc:grpc-netty-shaded:1.53.0:compile
+  - io.grpc:grpc-stub:1.53.0:compile
+  - io.perfmark:perfmark-api:0.25.0:runtime
+  - org.apache.rocketmq:rocketmq-acl:5.3.1:compile
+  - org.apache.rocketmq:rocketmq-proto:2.0.3:compile
+  - org.apache.rocketmq:rocketmq-srvutil:5.3.1:compile
+  - org.codehaus.mojo:animal-sniffer-annotations:1.21:runtime
+  - org.lz4:lz4-java:1.8.0:compile
+
+Note: This supersedes the INIT-02-baseline diff (278 -> 363, added 85, removed 0), which also included S3-03..S3-06 additions. The earlier INIT-02 baseline is retained for module/build baseline context only, not for the S3-07/08 dependency security delta.

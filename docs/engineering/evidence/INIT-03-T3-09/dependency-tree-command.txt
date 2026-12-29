@@ -1,0 +1,7 @@
+Command: mvn -B -f backend/pom.xml -DskipTests package dependency:list -DoutputType=text -DoutputStyle=flat
+Baseline command: same on a temporary worktree detached at e056b33 (S3-06 code merged; branch base before S3-07/08)
+Baseline commit: e056b33 (pre-S3-07/08 branch base; includes S3-06 RocketMQ dependencies)
+Method: unique group:artifact:jar:version:scope excluding com.ruoyi; package-name set (group:artifact:version) used for OSV
+Result (post review fixes, post dependency remediation): scope-GAV baseline=366 current=363 added=14 removed=17; package GAV baseline=349 current=346
+Baseline scan exit=0; current scan exit=0
+Historical note: the earlier INIT-02-baseline (395419a) diff (278 -> 363, added 85, removed 0) also counts S3-03..S3-06 additions and is not the S3-07/08 change baseline. B3-009 "新增高危漏洞 0" is evaluated against e056b33 here.

@@ -7,8 +7,11 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import com.ruoyi.hotel.platform.service.TenantSummaryView;
 import com.ruoyi.system.api.model.TenantMembership;
 
 /**
@@ -51,6 +54,39 @@ public class PlatformMembershipRepository
             ORDER BY r.id
             """;
 
+    private static final String TENANT_SUMMARY_SQL = """
+            SELECT id, tenant_no, tenant_name, tenant_type, tenant_status, init_status,
+                   default_merchant_id, expire_time, version
+            FROM ht_tenant
+            WHERE id = ?
+            """;
+
+    private static final String MEMBERSHIP_EXISTS_SQL = """
+            SELECT COUNT(*) FROM ht_tenant_membership WHERE id = ? AND tenant_id = ?
+            """;
+
+    private static final String ACTIVE_ROLE_EXISTS_SQL = """
+            SELECT COUNT(*) FROM ht_tenant_role WHERE id = ? AND tenant_id = ? AND role_status = 1
+            """;
+
+    private static final String TENANT_STATUS_BY_ID_SQL = """
+            SELECT tenant_status FROM ht_tenant WHERE id = ?
+            """;
+
+    private static final String MEMBERSHIP_STATUS_BY_ID_SQL = """
+            SELECT membership_status FROM ht_tenant_membership WHERE id = ? AND tenant_id = ?
+            """;
+
+    private static final String MEMBERSHIP_ROLE_EXISTS_SQL = """
+            SELECT COUNT(*) FROM ht_tenant_membership_role
+            WHERE tenant_id = ? AND membership_id = ? AND role_id = ?
+            """;
+
+    private static final String GRANT_MEMBERSHIP_ROLE_SQL = """
+            INSERT INTO ht_tenant_membership_role (id, tenant_id, membership_id, role_id)
+            VALUES (?, ?, ?, ?)
+            """;
+
     private static final String PERMISSION_SQL = """
             SELECT DISTINCT p.permission_code
             FROM ht_tenant_membership_role mr
@@ -82,6 +118,19 @@ public class PlatformMembershipRepository
         return jdbcTemplate.update(TENANT_STATUS_SQL, status, tenantId);
     }
 
+    public String findTenantStatus(Long tenantId)
+    {
+        List<String> rows = jdbcTemplate.query(TENANT_STATUS_BY_ID_SQL, (rs, rowNum) -> rs.getString(1), tenantId);
+        return rows.isEmpty() ? null : rows.get(0);
+    }
+
+    public String findMembershipStatus(Long tenantId, Long membershipId)
+    {
+        List<String> rows = jdbcTemplate.query(MEMBERSHIP_STATUS_BY_ID_SQL, (rs, rowNum) -> rs.getString(1),
+                membershipId, tenantId);
+        return rows.isEmpty() ? null : rows.get(0);
+    }
+
     public int updateMembershipStatus(Long tenantId, Long membershipId, String status)
     {
         return jdbcTemplate.update(MEMBERSHIP_STATUS_SQL, status, membershipId, tenantId);
@@ -90,6 +139,51 @@ public class PlatformMembershipRepository
     public int revokeMembershipRole(Long tenantId, Long membershipId, Long roleId)
     {
         return jdbcTemplate.update(REVOKE_MEMBERSHIP_ROLE_SQL, membershipId, roleId, tenantId);
+    }
+
+    public TenantSummaryView findTenantSummary(Long tenantId)
+    {
+        List<TenantSummaryView> rows = jdbcTemplate.query(TENANT_SUMMARY_SQL, (rs, rowNum) -> {
+            Date expireTime = rs.getTimestamp("expire_time");
+            return new TenantSummaryView(rs.getLong("id"), rs.getString("tenant_no"),
+                    rs.getString("tenant_name"), rs.getString("tenant_type"), rs.getString("tenant_status"),
+                    rs.getString("init_status"), rs.getObject("default_merchant_id", Long.class), expireTime,
+                    rs.getLong("version"));
+        }, tenantId);
+        return rows.isEmpty() ? null : rows.get(0);
+    }
+
+    public boolean membershipExists(Long tenantId, Long membershipId)
+    {
+        Integer count = jdbcTemplate.queryForObject(MEMBERSHIP_EXISTS_SQL, Integer.class, membershipId,
+                tenantId);
+        return count != null && count > 0;
+    }
+
+    public boolean activeRoleExists(Long tenantId, Long roleId)
+    {
+        Integer count = jdbcTemplate.queryForObject(ACTIVE_ROLE_EXISTS_SQL, Integer.class, roleId, tenantId);
+        return count != null && count > 0;
+    }
+
+    public boolean membershipRoleExists(Long tenantId, Long membershipId, Long roleId)
+    {
+        Integer count = jdbcTemplate.queryForObject(MEMBERSHIP_ROLE_EXISTS_SQL, Integer.class,
+                tenantId, membershipId, roleId);
+        return count != null && count > 0;
+    }
+
+    public int grantMembershipRole(Long tenantId, Long membershipId, Long roleId)
+    {
+        long id = UUID.randomUUID().getMostSignificantBits() & Long.MAX_VALUE;
+        try
+        {
+            return jdbcTemplate.update(GRANT_MEMBERSHIP_ROLE_SQL, id, tenantId, membershipId, roleId);
+        }
+        catch (DuplicateKeyException e)
+        {
+            return 0;
+        }
     }
 
     private void fillRolesAndPermissions(TenantMembership membership)

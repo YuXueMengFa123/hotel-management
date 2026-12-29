@@ -1,0 +1,32 @@
+T3-07 four misuse checks (search scope: hotel services/auth/gateway/core; frontend separately)
+backend/hotel-services : 0 hit(s)
+backend/ruoyi-auth/src/main : 0 hit(s)
+backend/ruoyi-common/ruoyi-common-core/src/main : 0 hit(s)
+backend/ruoyi-gateway/src/main : 0 hit(s)
+frontend/src (upstream system UI use; must not authorize tenant API): 95 hit(s)
+  frontend\src\directive\permission\hasPermi.ts:2: * v-hasPermi 操作权限处理
+  frontend\src\views\monitor\job\index.vue:46: v-hasPermi="['monitor:job:add']"
+  frontend\src\views\monitor\job\index.vue:56: v-hasPermi="['monitor:job:edit']"
+  frontend\src\views\monitor\job\index.vue:66: v-hasPermi="['monitor:job:remove']"
+  frontend\src\views\monitor\job\index.vue:75: v-hasPermi="['monitor:job:export']"
+  frontend\src\views\monitor\job\index.vue:84: v-hasPermi="['monitor:job:query']"
+  frontend\src\views\monitor\job\index.vue:118: <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['monitor:job:edit']"></el-button>
+  frontend\src\views\monitor\job\index.vue:121: <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['monitor:job:remove']"></el-button>
+  frontend\src\views\monitor\job\index.vue:124: <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['monitor:job:changeStatus']"></el-button>
+  frontend\src\views\monitor\job\index.vue:127: <el-button link type="primary" icon="Operation" @click="handleJobLog(scope.row)" v-hasPermi="['monitor:job:query']"></el-button>
+  frontend\src\views\monitor\job\log.vue:67: v-hasPermi="['monitor:job:remove']"
+  frontend\src\views\monitor\job\log.vue:76: v-hasPermi="['monitor:job:remove']"
+  frontend\src\views\monitor\job\log.vue:85: v-hasPermi="['monitor:job:export']"
+  frontend\src\views\monitor\job\log.vue:122: <el-button link type="primary" icon="View" @click="handleView(scope.row)" v-hasPermi="['monitor:job:query']">详细</el-button>
+  frontend\src\views\monitor\online\index.vue:47: <el-button link type="primary" icon="Delete" @click="handleForceLogout(scope.row)" v-hasPermi="['monitor:online:forceLogout']">强退</el-button>
+  frontend\src\views\system\config\index.vue:55: v-hasPermi="['system:config:add']"
+  frontend\src\views\system\config\index.vue:65: v-hasPermi="['system:config:edit']"
+  frontend\src\views\system\config\index.vue:75: v-hasPermi="['system:config:remove']"
+  frontend\src\views\system\config\index.vue:84: v-hasPermi="['system:config:export']"
+  frontend\src\views\system\config\index.vue:93: v-hasPermi="['system:config:remove']"
+  frontend\src\views\system\config\index.vue:118: <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:config:edit']" >修改</el-button>
+  frontend\src\views\system\config\index.vue:119: <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['system:config:remove']">删除</el-button>
+  frontend\src\views\system\dept\index.vue:36: v-hasPermi="['system:dept:add']"
+  frontend\src\views\system\dept\index.vue:45: v-hasPermi="['system:dept:edit']"
+  frontend\src\views\system\dept\index.vue:85: <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:dept:edit']">修改</el-button>
+tenant authorization boundary review: hotel services/auth/gateway tenant decisions use TenantContext / Membership / scope; frontend tenantPermissions excluded from v-hasPermi (S3-06 record).
