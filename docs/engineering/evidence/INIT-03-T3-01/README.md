@@ -27,5 +27,5 @@ clean package 的可执行 JAR 含 `ruoyi-auth`、`ruoyi-gateway`、`ruoyi-modul
 
 ## 限制
 
-- 本地 Maven 运行在 Windows + Java 21.0.7 + Maven 3.9.9；CI（`.github/workflows/backend-ci.yml`）记录见 [T3-09 README](../INIT-03-T3-09/README.md)。S3-09 的 `f58e920` CI 已成功；评审修复后提交的 CI 以 PR #7 Checks 为准。
+- 本地 Maven 运行在 Windows + Java 21.0.7 + Maven 3.9.9；CI（`.github/workflows/backend-ci.yml`）记录见 [T3-09 README](../INIT-03-T3-09/README.md)。S3-09 的 `f58e920` CI 已成功；评审修复提交 `1f9d653`（本地等价 `b502401`）的 push/PR CI `52445794275`/`52445799221` 均成功，后续仅文档收尾提交以 PR #7 Checks 为准。
 - 骨架服务无业务接口与自动化测试；185 个测试覆盖现有上下文/平台/商户/认证/网关/审计与通用模块。
