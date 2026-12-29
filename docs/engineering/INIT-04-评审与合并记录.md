@@ -3,11 +3,11 @@
 - 日期：2026-12-29
 - 分支：`feature/init-04-infrastructure-base`
 - 目标分支：`develop`（基线 `04e1036`）
-- 状态：待提交、待创建 PR、待 CI 与评审
+- 状态：已提交、已创建 PR、代码提交 CI 通过、待独立评审与负责人验收
 
 ## 1. 合并请求
 
-- PR：[待创建后回填编号/链接]
+- PR：[#10](https://github.com/YuXueMengFa123/hotel-management/pull/10)（提交 `b6bbdaf`）
 - 关联任务：INIT-04（S4-01—S4-14 / B4-001—B4-018）
 - 评审通过前不合并；最终由项目负责人确认。
 
@@ -22,6 +22,6 @@
 ## 3. CI 与评审记录
 
 - 本地验证：已完成（见测试与安全报告）。
-- CI：待提交后运行并记录 run 链接/结论。
+- CI：代码提交 `b6bbdaf` 的 pull_request run `52485375936` 与 push run `52485327060` 均 completed / success。后续仅文档更新提交以 PR #10 最新 checks 为准。
 - 独立评审：待评审；已知边界（Nacos 鉴权关闭、六骨架服务 T3-06 后补、DLQ 人工处置）需评审确认。
 - 合并：未合并；待 CI + 独立评审 + 项目负责人确认。
