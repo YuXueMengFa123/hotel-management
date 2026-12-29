@@ -7,7 +7,7 @@
 ## 基线与方法
 
 - 基线：tag `INIT-02-baseline`（`395419a61c477fa1579659b8f856db98edcd7dc6`），临时 worktree `%TEMP%\hotel-init02-baseline`。
-- 当前树：`feature/INIT-03-data-isolation`（`07a78c3` 为已推送的 S3-07 文档提交；S3-08 代码、夹具、证据与本记录尚未提交）。
+- 当前树：`feature/INIT-03-data-isolation`（S3-07 文档提交 `07a78c3`；S3-08 已提交并推送：本地 `60e36e8`/`ab49408`，远端 `1000849`/`ffd6510`，树一致）。本页与 `git-*.txt` 是 S3-08 提交前的扫描快照；S3-08 尚未创建 PR/合并。
 - 依赖对比：分别执行 `mvn -B -f backend/pom.xml dependency:tree -DoutputType=text`，按 `groupId:artifactId:type:version` 去重后求差。
 - 命令/输出：`dependency-tree-command.txt`、`dependency-tree-diff.txt`、`git-status.txt`、`git-diff-stat.txt`、`git-diff-check.txt`、`secret-artifact-scan.txt`。
 
