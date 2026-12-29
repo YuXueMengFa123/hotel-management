@@ -2,12 +2,12 @@
 
 - 执行日期：2026-12-29
 - 依据：INIT-03 任务书 V1.2.1 §7.2.9、§5 PROHIBIT-01/06/10/11、B3-009/B3-010
-- 结论：**本地检查项通过；S3-09 整体门禁仍待提交后 CI、MR 与独立评审闭环。** 三条独立 Maven 命令均通过（32 模块、145 个测试、9 个服务 JAR）；最小依赖治理经用户批准并实施后，OSV 对比快照 **新增 HIGH 0、新增 CRITICAL 0**（2 个新增 MODERATE 已记录）。本记录不自行宣布 S3-09/INIT-03 验收通过。
+- 结论：**本地检查项通过，S3-09 提交 `f58e920` 的 CI `52440475219` 已成功；S3-09 剩余 MR 与独立评审闭环由 S3-10 完成。** 三条独立 Maven 命令均通过（32 模块、145 个测试、9 个服务 JAR）；最小依赖治理经用户批准并实施后，OSV 对比快照 **新增 HIGH 0、新增 CRITICAL 0**（2 个新增 MODERATE 已记录）。本记录不自行宣布 INIT-03 验收通过。
 
 ## 基线与方法
 
 - 基线：tag `INIT-02-baseline`（`395419a61c477fa1579659b8f856db98edcd7dc6`），临时 worktree `%TEMP%\hotel-init02-baseline`。
-- 当前树：`feature/INIT-03-data-isolation`；S3-08 已由项目负责人验收；S3-09 的依赖治理与证据在当前工作区，尚未提交。
+- 当前树：`feature/INIT-03-data-isolation`；S3-08 已由项目负责人验收；S3-09 依赖治理提交 `e37be2d`、证据提交 `f58e920` 已推送并触发 CI（后续 S3-10 文档提交以分支 HEAD 为准）。
 - 依赖对比：baseline/current 分别执行 `mvn -B -f backend/pom.xml -DskipTests package dependency:list -DoutputType=text -DoutputStyle=flat`，按 `group:artifact:jar:version:scope` 去重后求差。旧 `dependency:tree` 的 311→386 口径已作废；治理前 `dependency:list` 口径 280→355 亦已被本次治理后重扫取代。
 - OSV：对 `dependency:list` 中非 `com.ruoyi` 的唯一 `group:artifact:version` 调用 `https://api.osv.dev/v1/querybatch`，再取 `/v1/vulns/{id}`，严重级别使用 `database_specific.severity`（GitHub advisory）。
 - 命令/输出：`dependency-tree-command.txt`、`dependency-tree-diff.txt`、`platform-remediated-tree.txt`、`osv-scan-command.txt`、`osv-scan-summary.txt`、`git-*.txt`、`secret-artifact-scan.txt`。
@@ -26,7 +26,7 @@
 | git diff --check | 提交前暂存区检查 exit 0；最终快照见 `git-diff-check.txt` |
 | 密钥/真实数据扫描 | 最终快照见 `secret-artifact-scan.txt`；历史快照及允许模式说明保留 |
 | 构建产物/二进制 | 最终快照见 `secret-artifact-scan.txt`；tracked 文件无 `.jar/.war/.class/.zip` 等构建产物 |
-| CI | S3-08 远端 HEAD `20adac8` 的 CI `52432906671` success；S3-09 提交后需重新触发并记录 |
+| CI | S3-08 远端 HEAD `20adac8` 的 CI `52432906671` success；**S3-09 提交 `f58e920` 的 CI `52440475219` completed/success（2026-12-29 11:27:32，job `backend-ci`；validate、clean package、test、9 JAR 检查、证据上传均成功）**，见 `ci-run-52440475219.txt` |
 | 分支保护 | `branch-protection-develop.json`（`backend-ci` 必需、admin 强制、单人维护 0 审批限制） |
 
 ### 依赖治理（8 个原新增 HIGH 的处置）
@@ -42,8 +42,8 @@
 
 1. 本次最小治理范围外的 2 个新增 MODERATE 为 `io.opentelemetry:opentelemetry-api:1.49.0`（`GHSA-ccrj-gw8r-854m`、`GHSA-rcgg-9c38-7xpx`，RocketMQ 传递依赖），未升级；应记录在 S3-10 自测报告残余风险中，由后续依赖技术债评估。
 2. 基线既有 CRITICAL 14 / HIGH 29 不属于本次“新增高危”门禁范围；本记录不宣称全仓库漏洞清零。
-3. S3-09 仍需完成：生成提交前最终 `git-status.txt`、`git-diff-stat.txt`、`git-diff-check.txt`、`secret-artifact-scan.txt`；中文提交并推送；触发并记录 S3-09 CI；S3-10 自测报告与说明五要素的 MR、独立评审。提交前不得把尚未发生的 CI/评审写成通过。
-4. 临时 baseline worktree 可在门禁全部结束后清理（`git worktree remove %TEMP%\hotel-init02-baseline`）。
+3. S3-10 仍需完成：按任务书 §9 的自测报告、说明五要素的 MR、PR CI 与独立评审/项目负责人最终验收；本节 Git/密钥/产物快照为 S3-09 提交前快照。提交前不得把尚未发生的 CI/评审写成通过。
+4. 临时 baseline worktree 可在门禁全部结束后清理（`git worktree remove %TEMP%\hotel-init02-baseline`）；目前尚未清理。
 
 ## 证据文件
 
@@ -51,4 +51,4 @@
 - `dependency-tree-command.txt`、`dependency-tree-diff.txt`、`platform-remediated-tree.txt`
 - `osv-scan-command.txt`、`osv-scan-summary.txt`
 - `secret-artifact-scan.txt`（最终快照）
-- `ci-run-52432906671.txt`、`branch-protection-develop.json`
+- `ci-run-52432906671.txt`、`ci-run-52440475219.txt`、`branch-protection-develop.json`
