@@ -2,13 +2,19 @@ package com.ruoyi.common.core.tenant;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import java.util.List;
 import java.util.Map;
 
+import org.apache.ibatis.cache.CacheKey;
+import org.apache.ibatis.executor.Executor;
 import org.apache.ibatis.mapping.BoundSql;
+import org.apache.ibatis.mapping.MappedStatement;
 import org.apache.ibatis.mapping.ParameterMapping;
 import org.apache.ibatis.session.Configuration;
+import org.apache.ibatis.session.RowBounds;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
@@ -66,6 +72,54 @@ class TenantSqlInterceptorTest
         BoundSql boundSql = boundSql(sql, List.of("userName"), Map.of("userName", "admin"));
         assertDoesNotThrow(() -> interceptor.validate(
                 sql, boundSql, configuration, boundSql.getParameterObject(), "test.sys"));
+    }
+
+    @Test
+    void interceptsSixArgumentQueryAndRejectsMissingTenantCondition()
+    {
+        String sql = "SELECT id FROM ht_tenant_role";
+        BoundSql boundSql = boundSql(sql, List.of(), Map.of());
+        Executor executor = executorFor(sql, boundSql);
+        runAs(1001L, () -> assertThrows(TenantIsolationException.class,
+                () -> executor.query(statementFor(boundSql), boundSql.getParameterObject(),
+                        new RowBounds(), null, new CacheKey(), boundSql)));
+    }
+
+    @Test
+    void interceptsCursorQueryAndRejectsForgedTenantParameter()
+    {
+        String sql = "SELECT id FROM ht_tenant_role WHERE tenant_id = ?";
+        BoundSql boundSql = boundSql(sql, List.of("tenantId"), Map.of("tenantId", 2002L));
+        Executor executor = executorFor(sql, boundSql);
+        runAs(1001L, () -> assertThrows(TenantIsolationException.class,
+                () -> executor.queryCursor(statementFor(boundSql), boundSql.getParameterObject(),
+                        new RowBounds())));
+    }
+
+    @Test
+    void acceptsSixArgumentQueryWithMatchingTenantParameter()
+    {
+        String sql = "SELECT id FROM ht_tenant_role WHERE tenant_id = ?";
+        BoundSql boundSql = boundSql(sql, List.of("tenantId"), Map.of("tenantId", 1001L));
+        Executor executor = executorFor(sql, boundSql);
+        runAs(1001L, () -> assertDoesNotThrow(
+                () -> executor.query(statementFor(boundSql), boundSql.getParameterObject(),
+                        new RowBounds(), null, new CacheKey(), boundSql)));
+    }
+
+    private Executor executorFor(String sql, BoundSql boundSql)
+    {
+        Executor target = mock(Executor.class);
+        return (Executor) interceptor.plugin(target);
+    }
+
+    private MappedStatement statementFor(BoundSql boundSql)
+    {
+        MappedStatement statement = mock(MappedStatement.class);
+        when(statement.getConfiguration()).thenReturn(configuration);
+        when(statement.getBoundSql(boundSql.getParameterObject())).thenReturn(boundSql);
+        when(statement.getId()).thenReturn("test.hotel");
+        return statement;
     }
 
     private BoundSql boundSql(String sql, List<String> properties, Object parameter)

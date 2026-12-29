@@ -43,6 +43,12 @@ public final class TenantSqlGuard
         {
             throw rejected("租户 SQL 为空");
         }
+        // MySQL 会执行 /*! ... */ 内的条件，JSqlParser 4.7 却可能把这类块注释忽略。
+        // 拒绝所有注释标记（/*、*/、--、#），避免解析器/数据库语义差异造成绕过。
+        if (sql.contains("/*") || sql.contains("*/") || sql.contains("--") || sql.contains("#"))
+        {
+            throw rejected("租户 SQL 不允许包含注释");
+        }
         final Statement statement;
         try
         {
@@ -167,6 +173,11 @@ public final class TenantSqlGuard
 
     private GuardResult checkInsert(Statement statement, Insert insert, Long tenantId)
     {
+        if ((insert.getDuplicateUpdateSets() != null && !insert.getDuplicateUpdateSets().isEmpty())
+                || insert.isUseDuplicate())
+        {
+            throw new TenantIsolationException("不支持 INSERT ... ON DUPLICATE KEY UPDATE");
+        }
         Table table = insert.getTable();
         validateTable(table);
         if (!TenantTableCatalog.isTenantTable(table.getName()))
@@ -243,6 +254,13 @@ public final class TenantSqlGuard
         if (table == null || table.getName() == null || table.getName().isBlank())
         {
             throw new TenantIsolationException("缺少目标表");
+        }
+        if ((table.getSchemaName() != null && !table.getSchemaName().isBlank())
+                || (table.getDatabase() != null && table.getDatabase().getDatabaseName() != null
+                        && !table.getDatabase().getDatabaseName().isBlank())
+                || table.getName().contains("."))
+        {
+            throw new TenantIsolationException("不允许 schema/database 限定的租户表: " + table.getName());
         }
         if (!TenantTableCatalog.isTenantTable(table.getName()) && !TenantTableCatalog.isGlobalTable(table.getName()))
         {

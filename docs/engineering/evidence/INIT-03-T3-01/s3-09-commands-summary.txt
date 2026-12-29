@@ -1,6 +1,9 @@
-S3-09 T3-01 separate commands (post dependency remediation)
-started_at=2026-12-29T11:15:34.8557930+08:00
-command=validate exit_code=0 started=2026-12-29T11:15:34.8600723+08:00 ended=2026-12-29T11:15:38.0107360+08:00 log=s3-09-validate.log
-command=clean-package exit_code=0 started=2026-12-29T11:15:38.0134930+08:00 ended=2026-12-29T11:17:37.1721940+08:00 log=s3-09-clean-package.log
-command=test exit_code=0 started=2026-12-29T11:17:37.1732135+08:00 ended=2026-12-29T11:18:45.0935808+08:00 log=s3-09-test.log
-finished_at=2026-12-29T11:18:45.0937962+08:00
+S3-09 T3-01 separate commands (post dependency remediation and review fixes)
+recorded_at=2026-12-29T11:58:23+08:00
+command=validate exit_code=0 total_time=0.722s finished_at=2026-12-29T11:55:15+08:00 log=s3-09-validate.log
+command=clean-package exit_code=0 total_time=01:50 min finished_at=2026-12-29T11:57:08+08:00 log=s3-09-clean-package.log
+command=test exit_code=0 total_time=01:12 min finished_at=2026-12-29T11:58:23+08:00 log=s3-09-test.log
+modules=32
+tests=185 failures=0 errors=0 skipped=0
+jars=9
+note=commands executed separately in a managed job; logs are the raw Maven output with trailing whitespace normalized.

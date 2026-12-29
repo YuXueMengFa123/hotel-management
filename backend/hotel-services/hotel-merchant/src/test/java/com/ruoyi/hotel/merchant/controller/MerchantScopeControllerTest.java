@@ -80,4 +80,33 @@ class MerchantScopeControllerTest
         assertEquals(HttpStatus.BAD_REQUEST, result.getCode());
         verifyNoInteractions(repository);
     }
+
+    @Test
+    void rejectsPathUserIdThatDiffersFromServiceContext()
+    {
+        TenantContextHolder.set(new TenantContext(PrincipalType.SERVICE, 100L, 200L, 7L,
+                "trace", null, "ruoyi-auth", "ruoyi-auth", Long.MAX_VALUE));
+        MerchantScopeRepository repository = mock(MerchantScopeRepository.class);
+        MerchantScopeController controller = new MerchantScopeController(repository);
+
+        R<MerchantScopeData> result = controller.getUserScope(8L);
+
+        assertEquals(HttpStatus.FORBIDDEN, result.getCode());
+        verifyNoInteractions(repository);
+    }
+
+    @Test
+    void rejectsServiceContextWithoutMembershipOrUserBinding()
+    {
+        TenantContextHolder.set(new TenantContext(PrincipalType.SERVICE, 100L, null, 7L,
+                "trace", null, "ruoyi-auth", "ruoyi-auth", Long.MAX_VALUE));
+        MerchantScopeRepository repository = mock(MerchantScopeRepository.class);
+        MerchantScopeController controller = new MerchantScopeController(repository);
+        assertEquals(HttpStatus.FORBIDDEN, controller.getUserScope(7L).getCode());
+
+        TenantContextHolder.set(new TenantContext(PrincipalType.SERVICE, 100L, 200L, null,
+                "trace", null, "ruoyi-auth", "ruoyi-auth", Long.MAX_VALUE));
+        assertEquals(HttpStatus.FORBIDDEN, controller.getUserScope(7L).getCode());
+        verifyNoInteractions(repository);
+    }
 }

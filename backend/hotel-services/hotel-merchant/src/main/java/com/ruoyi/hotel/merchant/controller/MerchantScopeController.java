@@ -31,7 +31,7 @@ public class MerchantScopeController
     {
         TenantContext context = TenantContextHolder.get();
         if (context == null || context.principalType() != PrincipalType.SERVICE
-                || context.tenantId() == null)
+                || context.tenantId() == null || context.membershipId() == null || context.userId() == null)
         {
             return R.fail(HttpStatus.FORBIDDEN, "仅允许服务身份在租户上下文内调用");
         }
@@ -39,6 +39,11 @@ public class MerchantScopeController
         {
             return R.fail(HttpStatus.BAD_REQUEST, "用户ID无效");
         }
-        return R.ok(scopeRepository.findUserScope(userId));
+        // 成员有效性由受信任的认证服务在签发上下文前校验；这里强制路径用户与上下文用户一致。
+        if (!context.userId().equals(userId))
+        {
+            return R.fail(HttpStatus.FORBIDDEN, "用户身份与租户上下文不一致");
+        }
+        return R.ok(scopeRepository.findUserScope(context.userId()));
     }
 }

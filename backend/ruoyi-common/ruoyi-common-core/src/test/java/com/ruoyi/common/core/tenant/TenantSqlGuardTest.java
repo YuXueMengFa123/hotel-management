@@ -208,4 +208,44 @@ class TenantSqlGuardTest
                 "WITH role_rows AS (SELECT id FROM ht_tenant_role WHERE tenant_id = ?) "
                         + "SELECT id FROM role_rows", 1001L));
     }
+
+    @Test
+    void rejectsMySqlExecutableCommentBypass()
+    {
+        assertThrows(TenantIsolationException.class, () -> guard.check(
+                "SELECT * FROM ht_merchant_user WHERE tenant_id = ? /*!50000 OR 1=1 */", 1001L));
+        assertThrows(TenantIsolationException.class, () -> guard.check(
+                "SELECT * FROM ht_merchant_user WHERE tenant_id = ? /*! OR 1=1 */", 1001L));
+    }
+
+    @Test
+    void rejectsAnySqlCommentMarker()
+    {
+        assertThrows(TenantIsolationException.class, () -> guard.check(
+                "SELECT id FROM ht_tenant_role WHERE tenant_id = ? -- bypass", 1001L));
+        assertThrows(TenantIsolationException.class, () -> guard.check(
+                "SELECT id FROM ht_tenant_role WHERE tenant_id = ? # bypass", 1001L));
+    }
+
+    @Test
+    void rejectsInsertOnDuplicateKeyUpdate()
+    {
+        assertThrows(TenantIsolationException.class, () -> guard.check(
+                "INSERT INTO ht_tenant_role (id, tenant_id, role_code) VALUES (?, ?, ?) "
+                        + "ON DUPLICATE KEY UPDATE tenant_id = 99", 1001L));
+        assertThrows(TenantIsolationException.class, () -> guard.check(
+                "INSERT INTO ht_tenant_role (id, tenant_id, role_code) VALUES (?, ?, ?) "
+                        + "ON DUPLICATE KEY UPDATE role_code = VALUES(role_code)", 1001L));
+    }
+
+    @Test
+    void rejectsSchemaQualifiedTenantTables()
+    {
+        assertThrows(TenantIsolationException.class, () -> guard.check(
+                "SELECT id FROM hotel_platform.ht_tenant_role WHERE tenant_id = ?", 1001L));
+        assertThrows(TenantIsolationException.class, () -> guard.check(
+                "UPDATE hotel_platform.ht_tenant_role SET role_code = ? WHERE tenant_id = ?", 1001L));
+        assertThrows(TenantIsolationException.class, () -> guard.check(
+                "DELETE FROM hotel_platform.ht_tenant_role WHERE tenant_id = ?", 1001L));
+    }
 }

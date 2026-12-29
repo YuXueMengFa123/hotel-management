@@ -1,6 +1,8 @@
 package com.ruoyi.hotel.merchant.repository;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,6 +42,40 @@ class MerchantScopeRepositoryTest
             assertEquals(100L, args[0]);
             assertEquals(7L, args[1]);
         }
+    }
+
+    @Test
+    void usesCurrentContextTenantAndSuppliedUserForEveryQuery()
+    {
+        TenantContextHolder.set(new TenantContext(PrincipalType.SERVICE, 200L, 300L, 8L,
+                "trace", null, "ruoyi-auth", "ruoyi-auth", Long.MAX_VALUE));
+        StubJdbcTemplate jdbc = new StubJdbcTemplate();
+        MerchantScopeRepository repository = new MerchantScopeRepository(jdbc);
+
+        repository.findUserScope(8L);
+
+        assertEquals(2, jdbc.calls.size());
+        for (Object[] args : jdbc.calls)
+        {
+            assertEquals(200L, args[0]);
+            assertEquals(8L, args[1]);
+        }
+    }
+
+    @Test
+    void rejectsMissingOrTenantlessContextBeforeAnyQuery()
+    {
+        StubJdbcTemplate missingContextJdbc = new StubJdbcTemplate();
+        MerchantScopeRepository missingContextRepository = new MerchantScopeRepository(missingContextJdbc);
+        assertThrows(IllegalStateException.class, () -> missingContextRepository.findUserScope(7L));
+        assertTrue(missingContextJdbc.calls.isEmpty());
+
+        TenantContextHolder.set(new TenantContext(PrincipalType.SERVICE, null, 200L, 7L,
+                "trace", null, "ruoyi-auth", "ruoyi-auth", Long.MAX_VALUE));
+        StubJdbcTemplate tenantlessJdbc = new StubJdbcTemplate();
+        MerchantScopeRepository tenantlessRepository = new MerchantScopeRepository(tenantlessJdbc);
+        assertThrows(IllegalStateException.class, () -> tenantlessRepository.findUserScope(7L));
+        assertTrue(tenantlessJdbc.calls.isEmpty());
     }
 
     private static class StubJdbcTemplate extends JdbcTemplate

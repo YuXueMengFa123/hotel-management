@@ -21,7 +21,7 @@
 - 顺序：MySQL/Redis/Nacos -> RocketMQ namesrv/broker -> 网关/认证/系统 -> 酒店服务；3 个有上下文的 Java 服务经 Docker healthcheck，6 个骨架目前没有 Spring Boot Actuator，仅验证启动日志 `Tomcat started on port 930x`、HTTP 端口接受（无业务接口）和进程终止后端口释放。
 - 系统 Smoke（`system-smoke.txt`）：admin 登录 200；`/system/user/getInfo` 返回 roles/permissions、租户字段与 `availableTenants`（2 项）；`/system/user/getRouters` 200（4 个路由）；`/system/user/list` 200（total=3）。后台系统模块未因租户改造破坏既有管理链路。
 - 环境：Java 21.0.7、Maven 3.9.9、MySQL 8.0.46、Redis 7.4.12、Nacos v3.0.2、RocketMQ 5.3.1（`environment.txt`）；当前 Compose 已纳入 hotel-merchant，12 个 hotel-* 容器运行。
-- 回归：完整测试 145 个通过（见 [T3-01 unit-tests.log](../INIT-03-T3-01/unit-tests.log)）；S3-08 共 12 个新增自动化测试（auth 7 + merchant 5），T3-04/05/06/08 定向复跑共 92 个测试全部通过；共 32 模块 clean package 构建 SUCCESS。
+- 回归：完整测试最新为 185 个通过（见 [T3-01 README](../INIT-03-T3-01/README.md)、`s3-09-test.log`）；S3-08 当时快照为 145 个测试（含新增 auth 7 + merchant 5），T3-04/05/06/08 定向复跑当时 92 个；评审修复后 T3-06 定向为 45 个（与 T3-04 14、T3-05 10、T3-08 30 合计 99 个定向测试）；共 32 模块 clean package 构建 SUCCESS。
 - S3-09 依赖治理回归（2026-12-29）：`hotel-platform` 重建后重启，容器 healthy、RocketMQ 消费监听正常；角色撤销/授予运行链路通过，证据见 [T3-05 依赖治理回归](../INIT-03-T3-05/dependency-remediation-regression.txt)。
 
 ## 限制

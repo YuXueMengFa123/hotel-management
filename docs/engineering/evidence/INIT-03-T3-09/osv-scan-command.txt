@@ -1,6 +1,8 @@
-OSV scan reproduction (S3-09 post dependency remediation)
+OSV scan reproduction (S3-09 post dependency remediation, post review fixes)
 1) mvn -B -f backend/pom.xml -DskipTests package dependency:list -DoutputType=text -DoutputStyle=flat > current-dependency-list.log
-2) same command in the temporary worktree for tag INIT-02-baseline > baseline-dependency-list.log
-3) extract unique group:artifact:jar:version excluding com.ruoyi (baseline 274, current 346); for OSV query use group:artifact and version
+2) same command in the temporary worktree at e056b33 (pre-S3-07/08 branch base) > baseline-s3-06-dependency-list.log
+3) extract unique group:artifact:version excluding com.ruoyi (baseline 349, current 346); for OSV query use group:artifact and version
 4) POST https://api.osv.dev/v1/querybatch with package={ecosystem:"Maven",name:"group:artifact"}, version; batch <= 200; then GET https://api.osv.dev/v1/vulns/{id}
 5) severity = database_specific.severity; compare ID sets; see osv-scan-summary.txt
+Result: baseline 94 hit rows / 86 unique; current 80 hit rows / 72 unique; new 0; removed/fixed 14; new HIGH 0; new CRITICAL 0.
+Historical note: INIT-02-baseline (395419a) comparison (274 -> 346 packages; 2 moderate OTel additions) is superseded for S3-07/08 delta by the e056b33 baseline. The two OTel MODERATE advisories already exist at e056b33.
