@@ -1,0 +1,23 @@
+S3-09 dependency remediation runtime regression (T3-05 / T3-10)
+date=2026-12-29
+platform_restart=rebuilt hotel-platform jar with approved dependency governance; container status Up (healthy)
+consumer_log:
+  2026-12-29T11:11:26.168+08:00 DefaultRocketMQListenerContainer consumerGroup='hotel-platform-consumer' topic='hotel-events'
+  2026-12-29T11:11:26.192+08:00 Started HotelPlatformApplication in 15.029 seconds
+  2026-12-29T11:12:23.188+08:00 Verified platform event type=MEMBERSHIP_ROLE_REVOKED eventId=73aa1636-d74e-4cd4-88ec-9aba4c75e8cf tenantId=1002 traceId=t3-08-service-verify
+  2026-12-29T11:12:24.196+08:00 Verified platform event type=MEMBERSHIP_ROLE_GRANTED eventId=000abaf1-031f-4507-b141-14cab4652e43 tenantId=1002 traceId=t3-08-service-verify
+
+outbox (hotel_platform.ht_event_outbox):
+id	event_type	publish_status	retry_count	trace_id
+676266344775044568	MEMBERSHIP_ROLE_REVOKED	SUCCESS	0	t3-08-service-verify
+1577737113886147984	MEMBERSHIP_ROLE_GRANTED	SUCCESS	0	t3-08-service-verify
+
+audit (hotel_ops.ht_business_audit_log):
+id	tenant_id	operator_id	operator_type	business_type	action	request_id	result_status
+3919885622486321890	1002	NULL	SERVICE	MEMBERSHIP_ROLE_GRANTED	GRANT	t3-08-service-verify	SUCCESS
+5031985198114884428	1002	NULL	SERVICE	MEMBERSHIP_ROLE_REVOKED	REVOKE	t3-08-service-verify	SUCCESS
+detail_json: {"roleId": 3002, "eventId": "000abaf1-031f-4507-b141-14cab4652e43", "granted": true, "tenantId": 1002, "membershipId": 2002, "previousGranted": false, "operatorIdReason": "调用方未携带操作者用户ID", "membershipVersion": 8}
+detail_json: {"roleId": 3002, "eventId": "73aa1636-d74e-4cd4-88ec-9aba4c75e8cf", "granted": false, "tenantId": 1002, "membershipId": 2002, "previousGranted": true, "operatorIdReason": "调用方未携带操作者用户ID", "membershipVersion": 7}
+
+result: membership 2002 role 3002 link restored; service-only role revoke/grant returned code=200; all declared events processed and audited.
+note: operator_id is NULL for SERVICE role mutations; reason is recorded in detail_json (operatorIdReason); no secrets/tokens are recorded here.

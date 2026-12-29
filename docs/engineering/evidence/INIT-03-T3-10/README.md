@@ -22,6 +22,7 @@
 - 系统 Smoke（`system-smoke.txt`）：admin 登录 200；`/system/user/getInfo` 返回 roles/permissions、租户字段与 `availableTenants`（2 项）；`/system/user/getRouters` 200（4 个路由）；`/system/user/list` 200（total=3）。后台系统模块未因租户改造破坏既有管理链路。
 - 环境：Java 21.0.7、Maven 3.9.9、MySQL 8.0.46、Redis 7.4.12、Nacos v3.0.2、RocketMQ 5.3.1（`environment.txt`）；当前 Compose 已纳入 hotel-merchant，12 个 hotel-* 容器运行。
 - 回归：完整测试 145 个通过（见 [T3-01 unit-tests.log](../INIT-03-T3-01/unit-tests.log)）；S3-08 共 12 个新增自动化测试（auth 7 + merchant 5），T3-04/05/06/08 定向复跑共 92 个测试全部通过；共 32 模块 clean package 构建 SUCCESS。
+- S3-09 依赖治理回归（2026-12-29）：`hotel-platform` 重建后重启，容器 healthy、RocketMQ 消费监听正常；角色撤销/授予运行链路通过，证据见 [T3-05 依赖治理回归](../INIT-03-T3-05/dependency-remediation-regression.txt)。
 
 ## 限制
 

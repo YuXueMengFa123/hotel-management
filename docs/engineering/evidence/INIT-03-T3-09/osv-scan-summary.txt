@@ -1,0 +1,26 @@
+OSV dependency vulnerability scan (S3-09 post dependency remediation)
+scan_date=2026-12-29
+method=dependency:list unique group:artifact:version excluding com.ruoyi; POST https://api.osv.dev/v1/querybatch; GET /v1/vulns/{id}; severity from database_specific.severity (GitHub advisory)
+baseline_packages=274
+current_packages=346
+baseline_vuln_hit_rows=78 baseline_unique_vulns=70
+current_vuln_hit_rows=80 current_unique_vulns=72
+new_vulns=2 removed_or_fixed=0
+new_high=0 new_critical=0 new_high_critical=0
+severity=HIGH/MODERATE/CRITICAL/LOW
+
+NEW VULNERABILITIES:
+GHSA-ccrj-gw8r-854m [MODERATE] io.opentelemetry:opentelemetry-api:1.49.0 :: opentelemetry-java: Quadratic CPU consumption in W3C tracestate parsing
+GHSA-rcgg-9c38-7xpx [MODERATE] io.opentelemetry:opentelemetry-api:1.49.0 :: OpenTelemetry Java SDK has Unbounded Memory Allocation in W3C Baggage Propagation
+
+CURRENT SEVERITY BY UNIQUE VULN (including baseline-existing):
+CRITICAL=14
+HIGH=29
+MODERATE=29
+LOW=0
+UNKNOWN=0
+
+NOTES:
+- Baseline and current scans were re-queried from the same OSV API snapshot on 2026-12-29; previous cached 272/347 package counts are superseded.
+- Added moderate entries are from OpenTelemetry API 1.49.0 (RocketMQ transitive), not targeted by the approved minimal high-severity remediation.
+- B3-009 gate on this snapshot: new HIGH/CRITICAL = 0. Baseline-existing CRITICAL/HIGH are listed separately and are not counted as new.

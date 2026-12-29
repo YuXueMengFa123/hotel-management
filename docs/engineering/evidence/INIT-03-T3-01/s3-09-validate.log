@@ -1,0 +1,237 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] ruoyi                                                              [pom]
+[INFO] ruoyi-common                                                       [pom]
+[INFO] ruoyi-common-core                                                  [jar]
+[INFO] ruoyi-api                                                          [pom]
+[INFO] ruoyi-api-system                                                   [jar]
+[INFO] ruoyi-common-redis                                                 [jar]
+[INFO] ruoyi-common-security                                              [jar]
+[INFO] ruoyi-auth                                                         [jar]
+[INFO] ruoyi-gateway                                                      [jar]
+[INFO] ruoyi-visual                                                       [pom]
+[INFO] ruoyi-visual-monitor                                               [jar]
+[INFO] ruoyi-common-datasource                                            [jar]
+[INFO] ruoyi-common-datascope                                             [jar]
+[INFO] ruoyi-common-log                                                   [jar]
+[INFO] ruoyi-common-swagger                                               [jar]
+[INFO] ruoyi-modules                                                      [pom]
+[INFO] ruoyi-modules-system                                               [jar]
+[INFO] ruoyi-modules-gen                                                  [jar]
+[INFO] ruoyi-modules-job                                                  [jar]
+[INFO] ruoyi-modules-file                                                 [jar]
+[INFO] ruoyi-common-seata                                                 [jar]
+[INFO] ruoyi-common-sensitive                                             [jar]
+[INFO] hotel-services                                                     [pom]
+[INFO] hotel-platform                                                     [jar]
+[INFO] hotel-merchant                                                     [jar]
+[INFO] hotel-product                                                      [jar]
+[INFO] hotel-inventory                                                    [jar]
+[INFO] hotel-order                                                        [jar]
+[INFO] hotel-trade                                                        [jar]
+[INFO] hotel-member                                                       [jar]
+[INFO] hotel-message                                                      [jar]
+[INFO] hotel-ops                                                          [jar]
+[INFO]
+[INFO] --------------------------< com.ruoyi:ruoyi >---------------------------
+[INFO] Building ruoyi 3.6.9                                              [1/32]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] -----------------------< com.ruoyi:ruoyi-common >-----------------------
+[INFO] Building ruoyi-common 3.6.9                                       [2/32]
+[INFO]   from ruoyi-common\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-common-core >---------------------
+[INFO] Building ruoyi-common-core 3.6.9                                  [3/32]
+[INFO]   from ruoyi-common\ruoyi-common-core\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ------------------------< com.ruoyi:ruoyi-api >-------------------------
+[INFO] Building ruoyi-api 3.6.9                                          [4/32]
+[INFO]   from ruoyi-api\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] ---------------------< com.ruoyi:ruoyi-api-system >---------------------
+[INFO] Building ruoyi-api-system 3.6.9                                   [5/32]
+[INFO]   from ruoyi-api\ruoyi-api-system\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-common-redis >--------------------
+[INFO] Building ruoyi-common-redis 3.6.9                                 [6/32]
+[INFO]   from ruoyi-common\ruoyi-common-redis\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ------------------< com.ruoyi:ruoyi-common-security >-------------------
+[INFO] Building ruoyi-common-security 3.6.9                              [7/32]
+[INFO]   from ruoyi-common\ruoyi-common-security\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ------------------------< com.ruoyi:ruoyi-auth >------------------------
+[INFO] Building ruoyi-auth 3.6.9                                         [8/32]
+[INFO]   from ruoyi-auth\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ----------------------< com.ruoyi:ruoyi-gateway >-----------------------
+[INFO] Building ruoyi-gateway 3.6.9                                      [9/32]
+[INFO]   from ruoyi-gateway\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] -----------------------< com.ruoyi:ruoyi-visual >-----------------------
+[INFO] Building ruoyi-visual 3.6.9                                      [10/32]
+[INFO]   from ruoyi-visual\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] -------------------< com.ruoyi:ruoyi-visual-monitor >-------------------
+[INFO] Building ruoyi-visual-monitor 3.6.9                              [11/32]
+[INFO]   from ruoyi-visual\ruoyi-monitor\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] -----------------< com.ruoyi:ruoyi-common-datasource >------------------
+[INFO] Building ruoyi-common-datasource 3.6.9                           [12/32]
+[INFO]   from ruoyi-common\ruoyi-common-datasource\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ------------------< com.ruoyi:ruoyi-common-datascope >------------------
+[INFO] Building ruoyi-common-datascope 3.6.9                            [13/32]
+[INFO]   from ruoyi-common\ruoyi-common-datascope\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ---------------------< com.ruoyi:ruoyi-common-log >---------------------
+[INFO] Building ruoyi-common-log 3.6.9                                  [14/32]
+[INFO]   from ruoyi-common\ruoyi-common-log\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] -------------------< com.ruoyi:ruoyi-common-swagger >-------------------
+[INFO] Building ruoyi-common-swagger 3.6.9                              [15/32]
+[INFO]   from ruoyi-common\ruoyi-common-swagger\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ----------------------< com.ruoyi:ruoyi-modules >-----------------------
+[INFO] Building ruoyi-modules 3.6.9                                     [16/32]
+[INFO]   from ruoyi-modules\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] -------------------< com.ruoyi:ruoyi-modules-system >-------------------
+[INFO] Building ruoyi-modules-system 3.6.9                              [17/32]
+[INFO]   from ruoyi-modules\ruoyi-system\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-modules-gen >---------------------
+[INFO] Building ruoyi-modules-gen 3.6.9                                 [18/32]
+[INFO]   from ruoyi-modules\ruoyi-gen\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-modules-job >---------------------
+[INFO] Building ruoyi-modules-job 3.6.9                                 [19/32]
+[INFO]   from ruoyi-modules\ruoyi-job\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-modules-file >--------------------
+[INFO] Building ruoyi-modules-file 3.6.9                                [20/32]
+[INFO]   from ruoyi-modules\ruoyi-file\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-common-seata >--------------------
+[INFO] Building ruoyi-common-seata 3.6.9                                [21/32]
+[INFO]   from ruoyi-common\ruoyi-common-seata\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ------------------< com.ruoyi:ruoyi-common-sensitive >------------------
+[INFO] Building ruoyi-common-sensitive 3.6.9                            [22/32]
+[INFO]   from ruoyi-common\ruoyi-common-sensitive\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-services >----------------------
+[INFO] Building hotel-services 1.0.0-SNAPSHOT                           [23/32]
+[INFO]   from hotel-services\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-platform >----------------------
+[INFO] Building hotel-platform 1.0.0-SNAPSHOT                           [24/32]
+[INFO]   from hotel-services\hotel-platform\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-merchant >----------------------
+[INFO] Building hotel-merchant 1.0.0-SNAPSHOT                           [25/32]
+[INFO]   from hotel-services\hotel-merchant\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-product >-----------------------
+[INFO] Building hotel-product 1.0.0-SNAPSHOT                            [26/32]
+[INFO]   from hotel-services\hotel-product\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ---------------------< com.ruoyi:hotel-inventory >----------------------
+[INFO] Building hotel-inventory 1.0.0-SNAPSHOT                          [27/32]
+[INFO]   from hotel-services\hotel-inventory\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] -----------------------< com.ruoyi:hotel-order >------------------------
+[INFO] Building hotel-order 1.0.0-SNAPSHOT                              [28/32]
+[INFO]   from hotel-services\hotel-order\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] -----------------------< com.ruoyi:hotel-trade >------------------------
+[INFO] Building hotel-trade 1.0.0-SNAPSHOT                              [29/32]
+[INFO]   from hotel-services\hotel-trade\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] -----------------------< com.ruoyi:hotel-member >-----------------------
+[INFO] Building hotel-member 1.0.0-SNAPSHOT                             [30/32]
+[INFO]   from hotel-services\hotel-member\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-message >-----------------------
+[INFO] Building hotel-message 1.0.0-SNAPSHOT                            [31/32]
+[INFO]   from hotel-services\hotel-message\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] ------------------------< com.ruoyi:hotel-ops >-------------------------
+[INFO] Building hotel-ops 1.0.0-SNAPSHOT                                [32/32]
+[INFO]   from hotel-services\hotel-ops\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO]
+[INFO] ruoyi 3.6.9 ........................................ SUCCESS [  0.004 s]
+[INFO] ruoyi-common 3.6.9 ................................. SUCCESS [  0.000 s]
+[INFO] ruoyi-common-core 3.6.9 ............................ SUCCESS [  0.001 s]
+[INFO] ruoyi-api 3.6.9 .................................... SUCCESS [  0.000 s]
+[INFO] ruoyi-api-system 3.6.9 ............................. SUCCESS [  0.001 s]
+[INFO] ruoyi-common-redis 3.6.9 ........................... SUCCESS [  0.000 s]
+[INFO] ruoyi-common-security 3.6.9 ........................ SUCCESS [  0.000 s]
+[INFO] ruoyi-auth 3.6.9 ................................... SUCCESS [  0.037 s]
+[INFO] ruoyi-gateway 3.6.9 ................................ SUCCESS [  0.002 s]
+[INFO] ruoyi-visual 3.6.9 ................................. SUCCESS [  0.000 s]
+[INFO] ruoyi-visual-monitor 3.6.9 ......................... SUCCESS [  0.000 s]
+[INFO] ruoyi-common-datasource 3.6.9 ...................... SUCCESS [  0.002 s]
+[INFO] ruoyi-common-datascope 3.6.9 ....................... SUCCESS [  0.000 s]
+[INFO] ruoyi-common-log 3.6.9 ............................. SUCCESS [  0.000 s]
+[INFO] ruoyi-common-swagger 3.6.9 ......................... SUCCESS [  0.000 s]
+[INFO] ruoyi-modules 3.6.9 ................................ SUCCESS [  0.001 s]
+[INFO] ruoyi-modules-system 3.6.9 ......................... SUCCESS [  0.000 s]
+[INFO] ruoyi-modules-gen 3.6.9 ............................ SUCCESS [  0.000 s]
+[INFO] ruoyi-modules-job 3.6.9 ............................ SUCCESS [  0.000 s]
+[INFO] ruoyi-modules-file 3.6.9 ........................... SUCCESS [  0.000 s]
+[INFO] ruoyi-common-seata 3.6.9 ........................... SUCCESS [  0.000 s]
+[INFO] ruoyi-common-sensitive 3.6.9 ....................... SUCCESS [  0.000 s]
+[INFO] hotel-services 1.0.0-SNAPSHOT ...................... SUCCESS [  0.000 s]
+[INFO] hotel-platform 1.0.0-SNAPSHOT ...................... SUCCESS [  0.001 s]
+[INFO] hotel-merchant 1.0.0-SNAPSHOT ...................... SUCCESS [  0.000 s]
+[INFO] hotel-product 1.0.0-SNAPSHOT ....................... SUCCESS [  0.002 s]
+[INFO] hotel-inventory 1.0.0-SNAPSHOT ..................... SUCCESS [  0.000 s]
+[INFO] hotel-order 1.0.0-SNAPSHOT ......................... SUCCESS [  0.000 s]
+[INFO] hotel-trade 1.0.0-SNAPSHOT ......................... SUCCESS [  0.001 s]
+[INFO] hotel-member 1.0.0-SNAPSHOT ........................ SUCCESS [  0.000 s]
+[INFO] hotel-message 1.0.0-SNAPSHOT ....................... SUCCESS [  0.001 s]
+[INFO] hotel-ops 1.0.0-SNAPSHOT ........................... SUCCESS [  0.000 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.793 s
+[INFO] Finished at: 2026-12-29T11:15:37+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,6 @@
+OSV scan reproduction (S3-09 post dependency remediation)
+1) mvn -B -f backend/pom.xml -DskipTests package dependency:list -DoutputType=text -DoutputStyle=flat > current-dependency-list.log
+2) same command in the temporary worktree for tag INIT-02-baseline > baseline-dependency-list.log
+3) extract unique group:artifact:jar:version excluding com.ruoyi (baseline 274, current 346); for OSV query use group:artifact and version
+4) POST https://api.osv.dev/v1/querybatch with package={ecosystem:"Maven",name:"group:artifact"}, version; batch <= 200; then GET https://api.osv.dev/v1/vulns/{id}
+5) severity = database_specific.severity; compare ID sets; see osv-scan-summary.txt

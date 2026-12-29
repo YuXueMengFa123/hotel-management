@@ -1,0 +1,1199 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] ruoyi                                                              [pom]
+[INFO] ruoyi-common                                                       [pom]
+[INFO] ruoyi-common-core                                                  [jar]
+[INFO] ruoyi-api                                                          [pom]
+[INFO] ruoyi-api-system                                                   [jar]
+[INFO] ruoyi-common-redis                                                 [jar]
+[INFO] ruoyi-common-security                                              [jar]
+[INFO] ruoyi-auth                                                         [jar]
+[INFO] ruoyi-gateway                                                      [jar]
+[INFO] ruoyi-visual                                                       [pom]
+[INFO] ruoyi-visual-monitor                                               [jar]
+[INFO] ruoyi-common-datasource                                            [jar]
+[INFO] ruoyi-common-datascope                                             [jar]
+[INFO] ruoyi-common-log                                                   [jar]
+[INFO] ruoyi-common-swagger                                               [jar]
+[INFO] ruoyi-modules                                                      [pom]
+[INFO] ruoyi-modules-system                                               [jar]
+[INFO] ruoyi-modules-gen                                                  [jar]
+[INFO] ruoyi-modules-job                                                  [jar]
+[INFO] ruoyi-modules-file                                                 [jar]
+[INFO] ruoyi-common-seata                                                 [jar]
+[INFO] ruoyi-common-sensitive                                             [jar]
+[INFO] hotel-services                                                     [pom]
+[INFO] hotel-platform                                                     [jar]
+[INFO] hotel-merchant                                                     [jar]
+[INFO] hotel-product                                                      [jar]
+[INFO] hotel-inventory                                                    [jar]
+[INFO] hotel-order                                                        [jar]
+[INFO] hotel-trade                                                        [jar]
+[INFO] hotel-member                                                       [jar]
+[INFO] hotel-message                                                      [jar]
+[INFO] hotel-ops                                                          [jar]
+[INFO]
+[INFO] --------------------------< com.ruoyi:ruoyi >---------------------------
+[INFO] Building ruoyi 3.6.9                                              [1/32]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi ---
+[INFO]
+[INFO] -----------------------< com.ruoyi:ruoyi-common >-----------------------
+[INFO] Building ruoyi-common 3.6.9                                       [2/32]
+[INFO]   from ruoyi-common\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-common ---
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-common-core >---------------------
+[INFO] Building ruoyi-common-core 3.6.9                                  [3/32]
+[INFO]   from ruoyi-common\ruoyi-common-core\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-common-core ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-core\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-common-core ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-common-core ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 110 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO] /D:/02_code/YuXueMengFa123/hotel-management/backend/ruoyi-common/ruoyi-common-core/src/main/java/com/ruoyi/common/core/tenant/TenantSqlGuard.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /D:/02_code/YuXueMengFa123/hotel-management/backend/ruoyi-common/ruoyi-common-core/src/main/java/com/ruoyi/common/core/tenant/TenantSqlGuard.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-common-core ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-core\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-common-core ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 12 source files with javac [debug target 17] to target\test-classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-common-core ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ruoyi.common.core.event.HotelEventTokenTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.702 s -- in com.ruoyi.common.core.event.HotelEventTokenTest
+[INFO] Running com.ruoyi.common.core.tenant.HotelContextFeignInterceptorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in com.ruoyi.common.core.tenant.HotelContextFeignInterceptorTest
+[INFO] Running com.ruoyi.common.core.tenant.HotelContextFilterTest
+11:15:51.689 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �Ƶ����������ʧ�� path=/internal/membership/user/1 traceId=trace-exception reason=handler failed
+11:15:51.695 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �⻧�������쳣·�������� path=/internal/membership/user/1 traceId=trace-exception
+11:15:51.702 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �⻧��������ǩʧ�� path=/internal/membership/user/1 reason=Hotel context token is malformed
+11:15:51.950 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �Ƶ����������ʧ�� path=/internal/membership/user/1 traceId=trace-1 reason=handler failed
+11:15:51.950 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �⻧�������쳣·�������� path=/internal/membership/user/1 traceId=trace-1
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.470 s -- in com.ruoyi.common.core.tenant.HotelContextFilterTest
+[INFO] Running com.ruoyi.common.core.tenant.HotelContextTokenTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.089 s -- in com.ruoyi.common.core.tenant.HotelContextTokenTest
+[INFO] Running com.ruoyi.common.core.tenant.TenantAuthzVersionKeysTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.ruoyi.common.core.tenant.TenantAuthzVersionKeysTest
+[INFO] Running com.ruoyi.common.core.tenant.TenantContextHolderTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.ruoyi.common.core.tenant.TenantContextHolderTest
+[INFO] Running com.ruoyi.common.core.tenant.TenantContextNonHttpScenariosTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.ruoyi.common.core.tenant.TenantContextNonHttpScenariosTest
+[INFO] Running com.ruoyi.common.core.tenant.TenantJdbcTemplateTest
+11:15:52.201 [main] WARN com.ruoyi.common.core.tenant.TenantJdbcTemplate -- �⻧���ݷ��ʱ��ܾ�: �⻧��������Խ�� index=1
+11:15:52.204 [main] WARN com.ruoyi.common.core.tenant.TenantJdbcTemplate -- �⻧���ݷ��ʱ��ܾ�: �⻧�����������Ĳ�һ�� index=3
+11:15:52.206 [main] WARN com.ruoyi.common.core.tenant.TenantJdbcTemplate -- �⻧���ݷ��ʱ��ܾ�: ȱ���⻧������
+11:15:52.209 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in com.ruoyi.common.core.tenant.TenantJdbcTemplateTest
+[INFO] Running com.ruoyi.common.core.tenant.TenantSqlGuardTest
+11:15:52.213 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �������⻧/ȫ�ְ�����: not_a_tenant_table
+11:15:52.216 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ȱ���⻧������
+11:15:52.219 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_message_template
+11:15:52.223 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_message_template
+11:15:52.230 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT �� tenant_id ����Ϊ����
+11:15:52.233 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+11:15:52.237 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �������⻧/ȫ�ְ�����: ht_tenant
+11:15:52.245 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+11:15:52.252 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+11:15:52.256 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT ������ʽд�� tenant_id
+11:15:52.258 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT ������ʽд�� tenant_id
+11:15:52.267 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+11:15:52.271 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ��֧�� WITH ��ѯ
+11:15:52.276 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ȫ�ֱ�������ͨ���⻧��������: ht_city
+11:15:52.281 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ��֧��Ƕ�ײ�ѯ�� WITH �ڵ��⻧��
+11:15:52.284 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_membership
+11:15:52.286 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT �����ظ�д�� tenant_id
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in com.ruoyi.common.core.tenant.TenantSqlGuardTest
+[INFO] Running com.ruoyi.common.core.tenant.TenantSqlInterceptorTest
+11:15:52.352 [main] WARN com.ruoyi.common.core.tenant.TenantSqlInterceptor -- MyBatis �⻧ SQL ���ܾ� statement=test.select �⻧�����������Ĳ�һ�� index=2
+11:15:52.366 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in com.ruoyi.common.core.tenant.TenantSqlInterceptorTest
+[INFO] Running com.ruoyi.common.core.tenant.TenantTableCatalogTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.ruoyi.common.core.tenant.TenantTableCatalogTest
+[INFO] Running com.ruoyi.common.core.utils.JwtSecurityTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.ruoyi.common.core.utils.JwtSecurityTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 76, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-common-core ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-core\target\ruoyi-common-core-3.6.9.jar
+[INFO]
+[INFO] ------------------------< com.ruoyi:ruoyi-api >-------------------------
+[INFO] Building ruoyi-api 3.6.9                                          [4/32]
+[INFO]   from ruoyi-api\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-api ---
+[INFO]
+[INFO] ---------------------< com.ruoyi:ruoyi-api-system >---------------------
+[INFO] Building ruoyi-api-system 3.6.9                                   [5/32]
+[INFO]   from ruoyi-api\ruoyi-api-system\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-api-system ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-api\ruoyi-api-system\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-api-system ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-api-system ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 23 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-api-system ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-api\ruoyi-api-system\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-api-system ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-api-system ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-api-system ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-api\ruoyi-api-system\target\ruoyi-api-system-3.6.9.jar
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-common-redis >--------------------
+[INFO] Building ruoyi-common-redis 3.6.9                                 [6/32]
+[INFO]   from ruoyi-common\ruoyi-common-redis\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-common-redis ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-redis\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-common-redis ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-common-redis ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 4 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-common-redis ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-redis\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-common-redis ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug target 17] to target\test-classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO] /D:/02_code/YuXueMengFa123/hotel-management/backend/ruoyi-common/ruoyi-common-redis/src/test/java/com/ruoyi/common/redis/service/TenantAuthzVersionServiceTest.java: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-redis\src\test\java\com\ruoyi\common\redis\service\TenantAuthzVersionServiceTest.javaʹ����δ�����򲻰�ȫ�Ĳ�����
+[INFO] /D:/02_code/YuXueMengFa123/hotel-management/backend/ruoyi-common/ruoyi-common-redis/src/test/java/com/ruoyi/common/redis/service/TenantAuthzVersionServiceTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-common-redis ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ruoyi.common.redis.service.TenantAuthzVersionServiceTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.576 s -- in com.ruoyi.common.redis.service.TenantAuthzVersionServiceTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-common-redis ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-redis\target\ruoyi-common-redis-3.6.9.jar
+[INFO]
+[INFO] ------------------< com.ruoyi:ruoyi-common-security >-------------------
+[INFO] Building ruoyi-common-security 3.6.9                              [7/32]
+[INFO]   from ruoyi-common\ruoyi-common-security\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-common-security ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-security\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-common-security ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-common-security ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 21 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-common-security ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-security\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-common-security ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug target 17] to target\test-classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-common-security ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ruoyi.common.security.service.TokenServiceTenantClaimsTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.422 s -- in com.ruoyi.common.security.service.TokenServiceTenantClaimsTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-common-security ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-security\target\ruoyi-common-security-3.6.9.jar
+[INFO]
+[INFO] ------------------------< com.ruoyi:ruoyi-auth >------------------------
+[INFO] Building ruoyi-auth 3.6.9                                         [8/32]
+[INFO]   from ruoyi-auth\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-auth ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-auth\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-auth ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-auth ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 13 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-auth ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-auth\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-auth ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 4 source files with javac [debug target 17] to target\test-classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-auth ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ruoyi.auth.controller.TokenControllerTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.163 s -- in com.ruoyi.auth.controller.TokenControllerTest
+[INFO] Running com.ruoyi.auth.service.TenantMembershipClientTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.294 s -- in com.ruoyi.auth.service.TenantMembershipClientTest
+[INFO] Running com.ruoyi.auth.service.TenantMerchantScopeClientTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in com.ruoyi.auth.service.TenantMerchantScopeClientTest
+[INFO] Running com.ruoyi.auth.service.TenantSessionServiceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.212 s -- in com.ruoyi.auth.service.TenantSessionServiceTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-auth ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-auth\target\ruoyi-auth.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ ruoyi-auth ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-auth\target\ruoyi-auth.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-auth\target\ruoyi-auth.jar.original
+[INFO]
+[INFO] ----------------------< com.ruoyi:ruoyi-gateway >-----------------------
+[INFO] Building ruoyi-gateway 3.6.9                                      [9/32]
+[INFO]   from ruoyi-gateway\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-gateway ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-gateway\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-gateway ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-gateway ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 21 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-gateway ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-gateway\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-gateway ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 2 source files with javac [debug target 17] to target\test-classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-gateway ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ruoyi.gateway.filter.AuthFilterTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+11:16:47.254 [main] ERROR c.r.g.f.AuthFilter - [unauthorizedResponse,453] - [��Ȩ�쳣����]����·��:/api/order/list,������Ϣ:�⻧��Ȩ״̬�ѱ仯�������µ�¼���л��⻧
+11:16:47.537 [main] ERROR c.r.g.f.AuthFilter - [auditAndForbidden,269] - [��Ȩ�쳣����]ƽ̨ԽȨ���д��ʧ��
+java.lang.IllegalStateException: audit down
+	at com.ruoyi.common.core.audit.HotelAuditClient.record(HotelAuditClient.java:35)
+	at com.ruoyi.gateway.filter.AuthFilter.auditAndForbidden(AuthFilter.java:265)
+	at com.ruoyi.gateway.filter.AuthFilter.attachPlatformContext(AuthFilter.java:202)
+	at com.ruoyi.gateway.filter.AuthFilter.filter(AuthFilter.java:165)
+	at com.ruoyi.gateway.filter.AuthFilterTest.platformAuditFailureReturns503(AuthFilterTest.java:320)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:194)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+11:16:47.542 [main] ERROR c.r.g.f.AuthFilter - [serviceUnavailableResponse,465] - [��Ȩ�쳣����]����·��:/platform/tenants/1001,������Ϣ:���д��ʧ��
+11:16:47.564 [main] ERROR c.r.g.f.AuthFilter - [forbiddenResponse,459] - [��Ȩ�쳣����]����·��:/api/order/list,������Ϣ:��ǰ��¼״̬δѡ���⻧
+11:16:47.574 [main] ERROR c.r.g.f.AuthFilter - [forbiddenResponse,459] - [��Ȩ�쳣����]����·��:/platform/tenants/1001,������Ϣ:ȱ��ƽ̨�����⻧Ȩ��
+11:16:47.593 [main] ERROR c.r.g.f.AuthFilter - [attachHotelContext,322] - [��Ȩ�쳣����]�Ƶ��ڲ�������ǩ����δ����
+11:16:47.594 [main] ERROR c.r.g.f.AuthFilter - [serviceUnavailableResponse,465] - [��Ȩ�쳣����]����·��:/api/order/list,������Ϣ:�Ƶ��ڲ�������ǩ����δ����
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.507 s -- in com.ruoyi.gateway.filter.AuthFilterTest
+[INFO] Running com.ruoyi.gateway.filter.HotelHeaderSanitizerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.ruoyi.gateway.filter.HotelHeaderSanitizerTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-gateway ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-gateway\target\ruoyi-gateway.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ ruoyi-gateway ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-gateway\target\ruoyi-gateway.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-gateway\target\ruoyi-gateway.jar.original
+[INFO]
+[INFO] -----------------------< com.ruoyi:ruoyi-visual >-----------------------
+[INFO] Building ruoyi-visual 3.6.9                                      [10/32]
+[INFO]   from ruoyi-visual\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-visual ---
+[INFO]
+[INFO] -------------------< com.ruoyi:ruoyi-visual-monitor >-------------------
+[INFO] Building ruoyi-visual-monitor 3.6.9                              [11/32]
+[INFO]   from ruoyi-visual\ruoyi-monitor\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-visual-monitor ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-visual\ruoyi-monitor\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-visual-monitor ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-visual-monitor ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 2 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-visual-monitor ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-visual\ruoyi-monitor\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-visual-monitor ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-visual-monitor ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-visual-monitor ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-visual\ruoyi-monitor\target\ruoyi-visual-monitor.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ ruoyi-visual-monitor ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-visual\ruoyi-monitor\target\ruoyi-visual-monitor.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-visual\ruoyi-monitor\target\ruoyi-visual-monitor.jar.original
+[INFO]
+[INFO] -----------------< com.ruoyi:ruoyi-common-datasource >------------------
+[INFO] Building ruoyi-common-datasource 3.6.9                           [12/32]
+[INFO]   from ruoyi-common\ruoyi-common-datasource\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-common-datasource ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-datasource\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-common-datasource ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-datasource\src\main\resources
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-common-datasource ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 2 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-common-datasource ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-datasource\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-common-datasource ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-common-datasource ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-common-datasource ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-datasource\target\ruoyi-common-datasource-3.6.9.jar
+[INFO]
+[INFO] ------------------< com.ruoyi:ruoyi-common-datascope >------------------
+[INFO] Building ruoyi-common-datascope 3.6.9                            [13/32]
+[INFO]   from ruoyi-common\ruoyi-common-datascope\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-common-datascope ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-datascope\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-common-datascope ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-common-datascope ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 2 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-common-datascope ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-datascope\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-common-datascope ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-common-datascope ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-common-datascope ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-datascope\target\ruoyi-common-datascope-3.6.9.jar
+[INFO]
+[INFO] ---------------------< com.ruoyi:ruoyi-common-log >---------------------
+[INFO] Building ruoyi-common-log 3.6.9                                  [14/32]
+[INFO]   from ruoyi-common\ruoyi-common-log\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-common-log ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-log\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-common-log ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-common-log ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 7 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-common-log ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-log\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-common-log ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-common-log ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-common-log ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-log\target\ruoyi-common-log-3.6.9.jar
+[INFO]
+[INFO] -------------------< com.ruoyi:ruoyi-common-swagger >-------------------
+[INFO] Building ruoyi-common-swagger 3.6.9                              [15/32]
+[INFO]   from ruoyi-common\ruoyi-common-swagger\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-common-swagger ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-swagger\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-common-swagger ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-common-swagger ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 2 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-common-swagger ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-swagger\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-common-swagger ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-common-swagger ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-common-swagger ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-swagger\target\ruoyi-common-swagger-3.6.9.jar
+[INFO]
+[INFO] ----------------------< com.ruoyi:ruoyi-modules >-----------------------
+[INFO] Building ruoyi-modules 3.6.9                                     [16/32]
+[INFO]   from ruoyi-modules\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-modules ---
+[INFO]
+[INFO] -------------------< com.ruoyi:ruoyi-modules-system >-------------------
+[INFO] Building ruoyi-modules-system 3.6.9                              [17/32]
+[INFO]   from ruoyi-modules\ruoyi-system\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-modules-system ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-system\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-modules-system ---
+[INFO] Copying 19 resources from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-modules-system ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 71 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-modules-system ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-system\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-modules-system ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-modules-system ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-modules-system ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-system\target\ruoyi-modules-system.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ ruoyi-modules-system ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-system\target\ruoyi-modules-system.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-system\target\ruoyi-modules-system.jar.original
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-modules-gen >---------------------
+[INFO] Building ruoyi-modules-gen 3.6.9                                 [18/32]
+[INFO]   from ruoyi-modules\ruoyi-gen\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-modules-gen ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-gen\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-modules-gen ---
+[INFO] Copying 26 resources from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-modules-gen ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 14 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-modules-gen ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-gen\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-modules-gen ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-modules-gen ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-modules-gen ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-gen\target\ruoyi-modules-gen.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ ruoyi-modules-gen ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-gen\target\ruoyi-modules-gen.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-gen\target\ruoyi-modules-gen.jar.original
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-modules-job >---------------------
+[INFO] Building ruoyi-modules-job 3.6.9                                 [19/32]
+[INFO]   from ruoyi-modules\ruoyi-job\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-modules-job ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-job\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-modules-job ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-modules-job ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 19 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-modules-job ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-job\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-modules-job ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-modules-job ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-modules-job ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-job\target\ruoyi-modules-job.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ ruoyi-modules-job ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-job\target\ruoyi-modules-job.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-job\target\ruoyi-modules-job.jar.original
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-modules-file >--------------------
+[INFO] Building ruoyi-modules-file 3.6.9                                [20/32]
+[INFO]   from ruoyi-modules\ruoyi-file\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-modules-file ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-file\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-modules-file ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-modules-file ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 10 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-modules-file ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-file\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-modules-file ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-modules-file ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-modules-file ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-file\target\ruoyi-modules-file.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ ruoyi-modules-file ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-file\target\ruoyi-modules-file.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-modules\ruoyi-file\target\ruoyi-modules-file.jar.original
+[INFO]
+[INFO] --------------------< com.ruoyi:ruoyi-common-seata >--------------------
+[INFO] Building ruoyi-common-seata 3.6.9                                [21/32]
+[INFO]   from ruoyi-common\ruoyi-common-seata\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-common-seata ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-seata\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-common-seata ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-seata\src\main\resources
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-common-seata ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-common-seata ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-seata\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-common-seata ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-common-seata ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-common-seata ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-seata\target\ruoyi-common-seata-3.6.9.jar
+[INFO]
+[INFO] ------------------< com.ruoyi:ruoyi-common-sensitive >------------------
+[INFO] Building ruoyi-common-sensitive 3.6.9                            [22/32]
+[INFO]   from ruoyi-common\ruoyi-common-sensitive\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ ruoyi-common-sensitive ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-sensitive\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ruoyi-common-sensitive ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-sensitive\src\main\resources
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ruoyi-common-sensitive ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 4 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ruoyi-common-sensitive ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-sensitive\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ ruoyi-common-sensitive ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ ruoyi-common-sensitive ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ ruoyi-common-sensitive ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\ruoyi-common\ruoyi-common-sensitive\target\ruoyi-common-sensitive-3.6.9.jar
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-services >----------------------
+[INFO] Building hotel-services 1.0.0-SNAPSHOT                           [23/32]
+[INFO]   from hotel-services\pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ hotel-services ---
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ hotel-services ---
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-platform >----------------------
+[INFO] Building hotel-platform 1.0.0-SNAPSHOT                           [24/32]
+[INFO]   from hotel-services\hotel-platform\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] 1 problem was encountered while building the effective model for org.javassist:javassist:jar:3.21.0-GA during dependency collection step for project (use -X to see details)
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ hotel-platform ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-platform\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ hotel-platform ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ hotel-platform ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 19 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hotel-platform ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-platform\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ hotel-platform ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 5 source files with javac [debug target 17] to target\test-classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ hotel-platform ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ruoyi.hotel.platform.controller.InternalAuthorizationControllerTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.859 s -- in com.ruoyi.hotel.platform.controller.InternalAuthorizationControllerTest
+[INFO] Running com.ruoyi.hotel.platform.controller.InternalMembershipControllerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in com.ruoyi.hotel.platform.controller.InternalMembershipControllerTest
+[INFO] Running com.ruoyi.hotel.platform.outbox.PlatformAuthorizationEventHandlerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.530 s -- in com.ruoyi.hotel.platform.outbox.PlatformAuthorizationEventHandlerTest
+[INFO] Running com.ruoyi.hotel.platform.service.PlatformAuthorizationServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.368 s -- in com.ruoyi.hotel.platform.service.PlatformAuthorizationServiceTest
+[INFO] Running com.ruoyi.hotel.platform.service.PlatformMembershipServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.ruoyi.hotel.platform.service.PlatformMembershipServiceTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ hotel-platform ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-platform\target\hotel-platform-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ hotel-platform ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-platform\target\hotel-platform-1.0.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-platform\target\hotel-platform-1.0.0-SNAPSHOT.jar.original
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-merchant >----------------------
+[INFO] Building hotel-merchant 1.0.0-SNAPSHOT                           [25/32]
+[INFO]   from hotel-services\hotel-merchant\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ hotel-merchant ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-merchant\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ hotel-merchant ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ hotel-merchant ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 3 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hotel-merchant ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-merchant\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ hotel-merchant ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 2 source files with javac [debug target 17] to target\test-classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ hotel-merchant ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ruoyi.hotel.merchant.controller.MerchantScopeControllerTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.40 s -- in com.ruoyi.hotel.merchant.controller.MerchantScopeControllerTest
+[INFO] Running com.ruoyi.hotel.merchant.repository.MerchantScopeRepositoryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.301 s -- in com.ruoyi.hotel.merchant.repository.MerchantScopeRepositoryTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ hotel-merchant ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-merchant\target\hotel-merchant-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ hotel-merchant ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-merchant\target\hotel-merchant-1.0.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-merchant\target\hotel-merchant-1.0.0-SNAPSHOT.jar.original
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-product >-----------------------
+[INFO] Building hotel-product 1.0.0-SNAPSHOT                            [26/32]
+[INFO]   from hotel-services\hotel-product\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ hotel-product ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-product\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ hotel-product ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ hotel-product ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 1 source file with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hotel-product ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-product\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ hotel-product ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ hotel-product ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ hotel-product ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-product\target\hotel-product-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ hotel-product ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-product\target\hotel-product-1.0.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-product\target\hotel-product-1.0.0-SNAPSHOT.jar.original
+[INFO]
+[INFO] ---------------------< com.ruoyi:hotel-inventory >----------------------
+[INFO] Building hotel-inventory 1.0.0-SNAPSHOT                          [27/32]
+[INFO]   from hotel-services\hotel-inventory\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ hotel-inventory ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-inventory\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ hotel-inventory ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ hotel-inventory ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 1 source file with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hotel-inventory ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-inventory\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ hotel-inventory ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ hotel-inventory ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ hotel-inventory ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-inventory\target\hotel-inventory-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ hotel-inventory ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-inventory\target\hotel-inventory-1.0.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-inventory\target\hotel-inventory-1.0.0-SNAPSHOT.jar.original
+[INFO]
+[INFO] -----------------------< com.ruoyi:hotel-order >------------------------
+[INFO] Building hotel-order 1.0.0-SNAPSHOT                              [28/32]
+[INFO]   from hotel-services\hotel-order\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ hotel-order ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-order\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ hotel-order ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ hotel-order ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 1 source file with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hotel-order ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-order\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ hotel-order ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ hotel-order ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ hotel-order ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-order\target\hotel-order-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ hotel-order ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-order\target\hotel-order-1.0.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-order\target\hotel-order-1.0.0-SNAPSHOT.jar.original
+[INFO]
+[INFO] -----------------------< com.ruoyi:hotel-trade >------------------------
+[INFO] Building hotel-trade 1.0.0-SNAPSHOT                              [29/32]
+[INFO]   from hotel-services\hotel-trade\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ hotel-trade ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-trade\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ hotel-trade ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ hotel-trade ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 1 source file with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hotel-trade ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-trade\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ hotel-trade ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ hotel-trade ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ hotel-trade ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-trade\target\hotel-trade-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ hotel-trade ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-trade\target\hotel-trade-1.0.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-trade\target\hotel-trade-1.0.0-SNAPSHOT.jar.original
+[INFO]
+[INFO] -----------------------< com.ruoyi:hotel-member >-----------------------
+[INFO] Building hotel-member 1.0.0-SNAPSHOT                             [30/32]
+[INFO]   from hotel-services\hotel-member\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ hotel-member ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-member\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ hotel-member ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ hotel-member ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 1 source file with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hotel-member ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-member\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ hotel-member ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ hotel-member ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ hotel-member ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-member\target\hotel-member-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ hotel-member ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-member\target\hotel-member-1.0.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-member\target\hotel-member-1.0.0-SNAPSHOT.jar.original
+[INFO]
+[INFO] ----------------------< com.ruoyi:hotel-message >-----------------------
+[INFO] Building hotel-message 1.0.0-SNAPSHOT                            [31/32]
+[INFO]   from hotel-services\hotel-message\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ hotel-message ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-message\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ hotel-message ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ hotel-message ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 1 source file with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hotel-message ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-message\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ hotel-message ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ hotel-message ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ hotel-message ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-message\target\hotel-message-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ hotel-message ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-message\target\hotel-message-1.0.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-message\target\hotel-message-1.0.0-SNAPSHOT.jar.original
+[INFO]
+[INFO] ------------------------< com.ruoyi:hotel-ops >-------------------------
+[INFO] Building hotel-ops 1.0.0-SNAPSHOT                                [32/32]
+[INFO]   from hotel-services\hotel-ops\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.2.0:clean (default-clean) @ hotel-ops ---
+[INFO] Deleting D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-ops\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ hotel-ops ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.11.0:compile (default-compile) @ hotel-ops ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 3 source files with javac [debug target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hotel-ops ---
+[INFO] skip non existing resourceDirectory D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-ops\src\test\resources
+[INFO]
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ hotel-ops ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.3:test (default-test) @ hotel-ops ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --- jar:3.4.1:jar (default-jar) @ hotel-ops ---
+[INFO] Building jar: D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-ops\target\hotel-ops-1.0.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.5.16:repackage (default) @ hotel-ops ---
+[INFO] Replacing main artifact D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-ops\target\hotel-ops-1.0.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\02_code\YuXueMengFa123\hotel-management\backend\hotel-services\hotel-ops\target\hotel-ops-1.0.0-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO]
+[INFO] ruoyi 3.6.9 ........................................ SUCCESS [  0.225 s]
+[INFO] ruoyi-common 3.6.9 ................................. SUCCESS [  0.003 s]
+[INFO] ruoyi-common-core 3.6.9 ............................ SUCCESS [ 12.239 s]
+[INFO] ruoyi-api 3.6.9 .................................... SUCCESS [  0.003 s]
+[INFO] ruoyi-api-system 3.6.9 ............................. SUCCESS [  1.309 s]
+[INFO] ruoyi-common-redis 3.6.9 ........................... SUCCESS [  9.934 s]
+[INFO] ruoyi-common-security 3.6.9 ........................ SUCCESS [ 13.307 s]
+[INFO] ruoyi-auth 3.6.9 ................................... SUCCESS [ 15.948 s]
+[INFO] ruoyi-gateway 3.6.9 ................................ SUCCESS [ 14.621 s]
+[INFO] ruoyi-visual 3.6.9 ................................. SUCCESS [  0.003 s]
+[INFO] ruoyi-visual-monitor 3.6.9 ......................... SUCCESS [  1.690 s]
+[INFO] ruoyi-common-datasource 3.6.9 ...................... SUCCESS [  0.626 s]
+[INFO] ruoyi-common-datascope 3.6.9 ....................... SUCCESS [  1.001 s]
+[INFO] ruoyi-common-log 3.6.9 ............................. SUCCESS [  1.004 s]
+[INFO] ruoyi-common-swagger 3.6.9 ......................... SUCCESS [  0.700 s]
+[INFO] ruoyi-modules 3.6.9 ................................ SUCCESS [  0.002 s]
+[INFO] ruoyi-modules-system 3.6.9 ......................... SUCCESS [  3.345 s]
+[INFO] ruoyi-modules-gen 3.6.9 ............................ SUCCESS [  2.168 s]
+[INFO] ruoyi-modules-job 3.6.9 ............................ SUCCESS [  2.085 s]
+[INFO] ruoyi-modules-file 3.6.9 ........................... SUCCESS [  2.154 s]
+[INFO] ruoyi-common-seata 3.6.9 ........................... SUCCESS [  0.318 s]
+[INFO] ruoyi-common-sensitive 3.6.9 ....................... SUCCESS [  0.841 s]
+[INFO] hotel-services 1.0.0-SNAPSHOT ...................... SUCCESS [  0.060 s]
+[INFO] hotel-platform 1.0.0-SNAPSHOT ...................... SUCCESS [ 11.856 s]
+[INFO] hotel-merchant 1.0.0-SNAPSHOT ...................... SUCCESS [ 14.656 s]
+[INFO] hotel-product 1.0.0-SNAPSHOT ....................... SUCCESS [  0.768 s]
+[INFO] hotel-inventory 1.0.0-SNAPSHOT ..................... SUCCESS [  0.725 s]
+[INFO] hotel-order 1.0.0-SNAPSHOT ......................... SUCCESS [  0.665 s]
+[INFO] hotel-trade 1.0.0-SNAPSHOT ......................... SUCCESS [  0.663 s]
+[INFO] hotel-member 1.0.0-SNAPSHOT ........................ SUCCESS [  0.716 s]
+[INFO] hotel-message 1.0.0-SNAPSHOT ....................... SUCCESS [  0.771 s]
+[INFO] hotel-ops 1.0.0-SNAPSHOT ........................... SUCCESS [  1.945 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:57 min
+[INFO] Finished at: 2026-12-29T11:17:37+08:00
+[INFO] ------------------------------------------------------------------------

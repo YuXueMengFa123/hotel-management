@@ -1,2 +1,6 @@
-current_exit=0
-baseline_exit=0
+Command: mvn -B -f backend/pom.xml -DskipTests package dependency:list -DoutputType=text -DoutputStyle=flat
+Baseline command: same in temporary worktree for tag INIT-02-baseline
+Baseline tag: INIT-02-baseline (395419a61c477fa1579659b8f856db98edcd7dc6)
+Method: unique group:artifact:jar:version:scope excluding com.ruoyi; package-name set (group:artifact:version) used for OSV
+Result (post dependency remediation): scope-GAV baseline=278 current=363 added=85 removed=0; package GAV baseline=274 current=346
+Baseline scan exit=0; current scan exit=0

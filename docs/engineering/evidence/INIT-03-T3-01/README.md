@@ -11,6 +11,7 @@
 | `mvn -B -f backend/pom.xml validate` | BUILD SUCCESS | `validate.log` |
 | `mvn -B -f backend/pom.xml clean test` | BUILD SUCCESS，32 模块，145 tests（Failures 0 / Errors 0 / Skipped 0） | `unit-tests.log`、`mvn-clean-test-final.log` |
 | `mvn -B -f backend/pom.xml clean package` | BUILD SUCCESS，含测试与 9 个酒店服务可执行 JAR | `clean-package.log` |
+| S3-09 依赖治理后独立重跑（按任务书 V1.2.1 §7.2.1） | `validate` / `clean package` / `test` 三条命令分别 exit 0、BUILD SUCCESS；145 tests、0 failures/errors/skipped；9 个酒店服务 JAR | `s3-09-commands-summary.txt`、`s3-09-validate.log`、`s3-09-clean-package.log`、`s3-09-test.log` |
 
 模块测试分布：core 76、redis 3、security 2、auth 27、gateway 12、platform 20、merchant 5（合计 145）。
 
