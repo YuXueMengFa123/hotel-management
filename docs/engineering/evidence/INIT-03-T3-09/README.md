@@ -43,7 +43,7 @@
 
 1. 相对 `e056b33` 新增公告为 **0**；`io.opentelemetry:opentelemetry-api:1.49.0` 的 2 个 MODERATE 在基线 `e056b33` 中已存在，不是 S3-07/08 引入。早期相对 INIT-02 旧基线记录的“2 个新增 MODERATE”口径已作废，现按正确基线重算。
 2. 当前仍含既有 CRITICAL 14 / HIGH 29 / MODERATE 29（`e056b33` 已有的依赖风险）；不属于本次“新增高危”门禁范围。本记录不宣称全仓库漏洞清零，后续依赖技术债另行评估。
-3. 评审修复提交 `1f9d653` 的 `backend-ci` 已通过、评审意见已闭环；最终验收仍需项目负责人按任务书 §10 给出明确结论；后续仅文档收尾提交如触发 CI，以 PR #7 最新 Checks 为准，提交前不得把尚未发生的 CI 写成通过。
+3. 评审修复提交 `1f9d653` 的 `backend-ci` 已通过、评审意见已闭环；项目负责人已按任务书 §10 给出最终验收通过（m10656）；PR #7 已合入 `develop`（merge commit `b7cde191`）；最终验收记录 `eec7d2be` 的 push/PR CI `52450470748`/`52450477561` 均 success（证据见同目录 `ci-run-52450470748.txt`、`ci-run-52450477561.txt`）。
 4. 临时 baseline worktree（`%TEMP%\hotel-s3-06-base`、`%TEMP%\hotel-init02-baseline`）可在门禁全部结束后清理；目前尚未清理。
 
 ## 证据文件
