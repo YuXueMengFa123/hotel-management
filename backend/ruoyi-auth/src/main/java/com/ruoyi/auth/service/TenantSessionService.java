@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 import com.ruoyi.common.core.exception.ServiceException;
 import com.ruoyi.common.redis.service.TenantAuthzVersionService;
 import com.ruoyi.system.api.model.LoginUser;
+import com.ruoyi.system.api.model.MerchantScopeData;
 import com.ruoyi.system.api.model.TenantMembership;
 
 /**
@@ -20,16 +21,25 @@ public class TenantSessionService
 {
     private static final String ACTIVE = "ACTIVE";
 
+    private static final String ALL_MERCHANT = "ALL_MERCHANT";
+
+    private static final String ASSIGNED_MERCHANT = "ASSIGNED_MERCHANT";
+
+    private static final String ASSIGNED_STORE = "ASSIGNED_STORE";
+
     private final TenantMembershipClient membershipClient;
 
     private final TenantAuthzVersionService versionService;
 
+    private final TenantMerchantScopeClient merchantScopeClient;
+
     @Autowired
     public TenantSessionService(TenantMembershipClient membershipClient,
-            TenantAuthzVersionService versionService)
+            TenantAuthzVersionService versionService, TenantMerchantScopeClient merchantScopeClient)
     {
         this.membershipClient = membershipClient;
         this.versionService = versionService;
+        this.merchantScopeClient = merchantScopeClient;
     }
 
     /**
@@ -93,8 +103,8 @@ public class TenantSessionService
         {
             throw new ServiceException("目标租户或成员关系无效", 403);
         }
-        loginUser.setAvailableTenants(available);
         applyMembership(loginUser, target);
+        loginUser.setAvailableTenants(available);
     }
 
     private void validateSelectorPair(Long tenantId, Long membershipId)
@@ -164,8 +174,14 @@ public class TenantSessionService
         {
             return false;
         }
-        return membership.getDataScopeType() != null
-                && !membership.getDataScopeType().isBlank();
+        return isSupportedScope(membership.getDataScopeType());
+    }
+
+    private boolean isSupportedScope(String dataScopeType)
+    {
+        return ALL_MERCHANT.equals(dataScopeType)
+                || ASSIGNED_MERCHANT.equals(dataScopeType)
+                || ASSIGNED_STORE.equals(dataScopeType);
     }
 
     private void verifyCurrentContextVersion(LoginUser loginUser)
@@ -234,14 +250,38 @@ public class TenantSessionService
 
     private void applyMembership(LoginUser loginUser, TenantMembership membership)
     {
+        String dataScopeType = membership.getDataScopeType();
+        if (!isSupportedScope(dataScopeType))
+        {
+            throw new ServiceException("不支持的数据范围类型", 403);
+        }
+
+        Set<Long> scopeMerchantIds = Set.of();
+        Set<Long> scopeStoreIds = Set.of();
+        if (ASSIGNED_MERCHANT.equals(dataScopeType) || ASSIGNED_STORE.equals(dataScopeType))
+        {
+            MerchantScopeData scope = merchantScopeClient.getUserScope(membership.getTenantId(),
+                    membership.getMembershipId(), loginUser.getUserid());
+            if (ASSIGNED_MERCHANT.equals(dataScopeType))
+            {
+                scopeMerchantIds = copyIds(scope.getMerchantIds());
+            }
+            else
+            {
+                scopeMerchantIds = copyIds(scope.getStoreMerchantIds());
+                scopeStoreIds = copyIds(scope.getStoreIds());
+            }
+        }
+
+        // 范围查询成功后才写入会话，失败时不修改原租户上下文。
         loginUser.setTenantId(membership.getTenantId());
         loginUser.setMembershipId(membership.getMembershipId());
         loginUser.setTenantVersion(membership.getTenantVersion());
         loginUser.setMembershipVersion(membership.getMembershipVersion());
         loginUser.setTenantName(membership.getTenantName());
-        loginUser.setScopeType(membership.getDataScopeType());
-        loginUser.setScopeMerchantIds(copyIds(membership.getMerchantIds()));
-        loginUser.setScopeStoreIds(copyIds(membership.getStoreIds()));
+        loginUser.setScopeType(dataScopeType);
+        loginUser.setScopeMerchantIds(scopeMerchantIds);
+        loginUser.setScopeStoreIds(scopeStoreIds);
         loginUser.setTenantRoles(Set.copyOf(membership.getRoles()));
         loginUser.setTenantPermissions(membership.getPermissions() == null ? Set.of()
                 : Set.copyOf(membership.getPermissions()));

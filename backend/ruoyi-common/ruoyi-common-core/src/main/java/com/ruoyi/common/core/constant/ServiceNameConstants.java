@@ -26,4 +26,9 @@ public class ServiceNameConstants
      * 酒店平台服务的serviceid
      */
     public static final String HOTEL_PLATFORM = "hotel-platform";
+
+    /**
+     * 酒店商户服务的serviceid
+     */
+    public static final String HOTEL_MERCHANT = "hotel-merchant";
 }
