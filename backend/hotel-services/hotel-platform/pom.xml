@@ -17,6 +17,19 @@
     <name>hotel-platform</name>
     <description>酒店平台 hotel-platform 微服务</description>
 
+    <dependencyManagement>
+        <dependencies>
+            <!-- 覆盖 RocketMQ 传递引入的 gRPC，修复 GHSA-prj3-ccx8-p6x4 -->
+            <dependency>
+                <groupId>io.grpc</groupId>
+                <artifactId>grpc-bom</artifactId>
+                <version>1.75.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
         <!-- SpringCloud Alibaba Nacos -->
         <dependency>
@@ -44,6 +57,30 @@
             <groupId>org.apache.rocketmq</groupId>
             <artifactId>rocketmq-spring-boot-starter</artifactId>
             <version>2.3.5</version>
+            <exclusions>
+                <!-- 未启用 ACL/访问凭证场景，排除未被客户端路径使用的 ACL 及其 protobuf 依赖 -->
+                <exclusion>
+                    <groupId>org.apache.rocketmq</groupId>
+                    <artifactId>rocketmq-acl</artifactId>
+                </exclusion>
+                <!-- 由维护中的同 API 安全分支替换 -->
+                <exclusion>
+                    <groupId>org.lz4</groupId>
+                    <artifactId>lz4-java</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- 修复 lz4-java 1.8.0 的高危反序列化/本地库漏洞，保持 net.jpountz.lz4 API -->
+        <dependency>
+            <groupId>at.yawk.lz4</groupId>
+            <artifactId>lz4-java</artifactId>
+            <version>1.17.1</version>
+        </dependency>
+        <!-- 修复 RocketMQ commons-validator 传递引入的 BeanUtils 1.9.4 漏洞 -->
+        <dependency>
+            <groupId>commons-beanutils</groupId>
+            <artifactId>commons-beanutils</artifactId>
+            <version>1.11.0</version>
         </dependency>
         <dependency>
             <groupId>com.mysql</groupId>
