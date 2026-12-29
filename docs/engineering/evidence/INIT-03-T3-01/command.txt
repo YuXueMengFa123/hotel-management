@@ -1,0 +1,3 @@
+mvn -B -f backend/pom.xml validate
+mvn -B -f backend/pom.xml clean test
+mvn -B -f backend/pom.xml clean package

@@ -1,0 +1,45 @@
+T3-11 audit field checks (regenerated 2026-12-29 after S3-08 runtime tests)
++-------------------+-----------------+------------+
+| check_name        | distinct_combos | total_rows |
++-------------------+-----------------+------------+
+| category_coverage |              10 |        107 |
++-------------------+-----------------+------------+
++-------------------------+-----------+
+| check_name              | row_count |
++-------------------------+-----------+
+| missing_required_fields |         0 |
++-------------------------+-----------+
++----------------------------+-----------+------------------+
+| check_name                 | row_count | null_tenant_rows |
++----------------------------+-----------+------------------+
+| null_tenant_without_reason |         0 |               30 |
++----------------------------+-----------+------------------+
++------------------------------+-----------+--------------------+
+| check_name                   | row_count | null_operator_rows |
++------------------------------+-----------+--------------------+
+| null_operator_without_reason |         0 |                 20 |
++------------------------------+-----------+--------------------+
++------------------------+-----------+
+| check_name             | row_count |
++------------------------+-----------+
+| sensitive_pattern_hits |         0 |
++------------------------+-----------+
++-------------------------------+-----------+
+| check_name                    | row_count |
++-------------------------------+-----------+
+| empty_or_fake_identity_values |         0 |
++-------------------------------+-----------+
++---------------------------+---------------+---------------+-----------+
+| business_type             | action        | result_status | row_count |
++---------------------------+---------------+---------------+-----------+
+| ACCESS_DENIED             | ACCESS        | DENIED        |         1 |
+| AUTH_LOGIN                | LOGIN         | FAILURE       |        20 |
+| AUTH_LOGIN                | LOGIN         | SUCCESS       |        65 |
+| AUTH_TENANT_SWITCH        | SWITCH        | REJECTED      |         9 |
+| AUTH_TENANT_SWITCH        | SWITCH        | SUCCESS       |         6 |
+| MEMBERSHIP_ROLE_GRANTED   | GRANT         | FAILURE       |         1 |
+| MEMBERSHIP_ROLE_GRANTED   | GRANT         | SUCCESS       |         1 |
+| MEMBERSHIP_ROLE_REVOKED   | REVOKE        | SUCCESS       |         1 |
+| MEMBERSHIP_STATUS_CHANGED | STATUS_CHANGE | SUCCESS       |         2 |
+| PLATFORM_CROSS_TENANT     | READ          | SUCCESS       |         1 |
++---------------------------+---------------+---------------+-----------+

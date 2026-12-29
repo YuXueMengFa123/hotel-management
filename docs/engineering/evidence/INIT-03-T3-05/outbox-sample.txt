@@ -1,0 +1,5 @@
+T3-05 outbox sample (hotel_platform.ht_event_outbox, latest role/membership event)
+columns: id, tenant_id, trace_id, event_id, aggregate_type, aggregate_id, event_type, publish_status, retry_count, payload
+5220680147800834186	1002	runtime-role-grant-5f0c37bba58641c9833b8a90f37b3de7	923aa1d6-1cc5-456b-833b-73c8badce9a8	MEMBERSHIP	2002	MEMBERSHIP_STATUS_CHANGED	SUCCESS	0	{"data": {"status": "ACTIVE", "tenantId": 1002, "membershipId": 2002, "previousStatus": "DISABLED", "membershipVersion": 5}, "occurredAt": "2026-12-28T10:26:39.144340735Z", "eventVersion": 1, "sourceService": "hotel-platform"}
+
+required signed-event fields are built by PlatformOutboxPublisher into HotelEvent and signed by HotelEventSigner; see core HotelEventTokenTest and platform PlatformAuthorizationEventHandlerTest logs.

@@ -1,0 +1,1 @@
+mvn -B -f backend/pom.xml -pl :ruoyi-common-redis,:ruoyi-auth,:hotel-platform -am "-Dtest=TenantAuthzVersionServiceTest,TokenControllerTest,TenantSessionServiceTest,PlatformAuthorizationServiceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

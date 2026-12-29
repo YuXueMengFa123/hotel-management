@@ -1,0 +1,3 @@
+hotel-platform|port=9301|releasedAfterStop=True|healthy=True|listen=True|root=True|started=True|tomcat=True|name=True
+hotel-merchant|port=9302|releasedAfterStop=True|healthy=True|listen=True|root=True|started=True|tomcat=True|name=True
+hotel-ops|port=9309|releasedAfterStop=True|healthy=True|listen=True|root=True|started=True|tomcat=True|name=True

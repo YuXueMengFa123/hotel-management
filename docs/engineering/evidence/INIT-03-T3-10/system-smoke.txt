@@ -1,0 +1,4 @@
+POST /auth/login code=200 tenant=1001 membership=2001 token_present=True
+GET /system/user/getInfo code=200 tenantId=1001 membershipId=2001 scopeType=ALL_MERCHANT systemRoles=admin tenantRoles=TENANT_ADMIN systemPermissions=*:*:* availableCount=2
+GET /system/menu/getRouters code=200 routeCount=4
+GET /system/user/list code=200 total=3 rows=3 includesAdmin=True

@@ -1,0 +1,1 @@
+mvn -B -f backend/pom.xml -pl :ruoyi-common-core -am "-Dtest=HotelContextFilterTest,TenantContextHolderTest,TenantContextNonHttpScenariosTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

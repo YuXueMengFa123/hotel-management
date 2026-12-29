@@ -1,0 +1,1 @@
+mvn -B -f backend/pom.xml -pl :ruoyi-common-core,:hotel-platform -am "-Dtest=HotelEventTokenTest,TenantContextNonHttpScenariosTest,PlatformAuthorizationEventHandlerTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

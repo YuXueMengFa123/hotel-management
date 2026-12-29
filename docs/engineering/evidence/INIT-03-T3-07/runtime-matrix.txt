@@ -1,0 +1,24 @@
+[PASS] scope admin@1001/2001 :: login=200 getInfo=200 scope=ALL_MERCHANT merchants=[] stores=[] tenantRoles=[TENANT_ADMIN] available=[1001,1002]
+[PASS] scope admin@1002/2002 :: login=200 getInfo=200 scope=ASSIGNED_MERCHANT merchants=[5003] stores=[] tenantRoles=[TENANT_ADMIN] available=[1001,1002]
+[PASS] scope ry@1003/2003 :: login=200 getInfo=200 scope=ASSIGNED_STORE merchants=[5005] stores=[6005] tenantRoles=[TENANT_ADMIN] available=[1003,1001]
+[PASS] scope ry@1001/2004 :: login=200 getInfo=200 scope=ASSIGNED_STORE merchants=[5001] stores=[6001] tenantRoles=[TENANT_MEMBER] available=[1003,1001]
+[PASS] login-deny ry@1002/2002 (other-user membership(admin)) :: code=403 msg=所选租户或成员关系无效
+[PASS] login-deny ry@1002/2005 (disabled membership) :: code=403 msg=所选租户或成员关系无效
+[PASS] login-deny admin@1001/2004 (other-user membership(ry)) :: code=403 msg=所选租户或成员关系无效
+[PASS] login-deny ry@1002/2999 (nonexistent membership) :: code=403 msg=所选租户或成员关系无效
+[PASS] login-deny ry@9999/2003 (nonexistent tenant) :: code=403 msg=所选租户或成员关系无效
+[PASS] login-no-selection admin (multi-membership no selection) :: code=200 tenant= membership= available=[1001,1002]
+[PASS] login-no-selection ry (two active memberships no selection) :: code=200 tenant= membership= available=[1003,1001]
+[PASS] login-no-selection t3_nomember (zero membership) :: code=200 tenant= membership= available=[]
+[PASS] tenant-role user=admin@1001 role=3001 :: code=200 msg=
+[PASS] tenant-role user=admin@1001 role=3002 :: code=404 msg=角色不存在
+[PASS] tenant-role user=ry@1003 role=3003 :: code=200 msg=
+[PASS] tenant-role user=ry@1003 role=3001 :: code=404 msg=角色不存在
+[PASS] tenant-role user=admin@1002 role=3002 :: code=200 msg=
+[PASS] tenant-role user=admin@1002 role=3001 :: code=404 msg=角色不存在
+[PASS] switch ry 1003/2003 -> 1001/2004 :: switch=200 newScope=ASSIGNED_STORE newMerchants=[5001] newStores=[6001] oldTokenCode=401
+[PASS] switch-deny ry 1003/2003 -> 1002/2002 (other user membership) :: switchCode=403 oldTokenAfterDeny=200 msg=目标租户或成员关系无效
+[PASS] switch-deny ry 1003/2003 -> 1002/2005 (disabled membership) :: switchCode=403 oldTokenAfterDeny=200 msg=目标租户或成员关系无效
+[PASS] switch-deny admin 1001/2001 -> 1001/2004 (other user membership) :: switchCode=403 oldTokenAfterDeny=200 msg=目标租户或成员关系无效
+[PASS] user-context cannot call service-only status endpoint :: code=403 msg=仅允许服务身份调用
+RESULT failCount=0

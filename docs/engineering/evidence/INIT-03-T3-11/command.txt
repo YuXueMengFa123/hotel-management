@@ -1,0 +1,5 @@
+# 2026-12-29 regeneration after S3-08 runtime tests
+# The SQL executed in hotel-mysql was:
+#   SELECT business_type, action, result_status, COUNT(*) FROM hotel_ops.ht_business_audit_log GROUP BY ...;
+#   required-field / null-tenant-reason / null-operator-reason / sensitive-pattern / fake-identity checks
+# Full output: audit-field-check.txt; examples: audit-samples.txt

@@ -1,0 +1,24 @@
+=== hotel-inventory (9304) ===
+2026-12-29T09:54:41.310+08:00  INFO 15708 --- [hotel-inventory] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2667 ms
+2026-12-29T09:54:44.665+08:00  INFO 15708 --- [hotel-inventory] [           main] c.r.h.i.HotelInventoryApplication        : Started HotelInventoryApplication in 11.328 seconds (process running for 12.729)
+2026-12-29T09:54:43.631+08:00  INFO 15708 --- [hotel-inventory] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9304 (http) with context path '/'
+=== hotel-message (9308) ===
+2026-12-29T09:54:41.273+08:00  INFO 10420 --- [hotel-message] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2624 ms
+2026-12-29T09:54:44.616+08:00  INFO 10420 --- [hotel-message] [           main] c.r.h.message.HotelMessageApplication    : Started HotelMessageApplication in 11.13 seconds (process running for 12.574)
+2026-12-29T09:54:43.591+08:00  INFO 10420 --- [hotel-message] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9308 (http) with context path '/'
+=== hotel-product (9303) ===
+2026-12-29T09:54:40.530+08:00  INFO 46544 --- [hotel-product] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2287 ms
+2026-12-29T09:54:43.976+08:00  INFO 46544 --- [hotel-product] [           main] c.r.h.product.HotelProductApplication    : Started HotelProductApplication in 10.708 seconds (process running for 12.06)
+2026-12-29T09:54:42.940+08:00  INFO 46544 --- [hotel-product] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9303 (http) with context path '/'
+=== hotel-order (9305) ===
+2026-12-29T09:54:40.839+08:00  INFO 29944 --- [hotel-order] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2472 ms
+2026-12-29T09:54:44.430+08:00  INFO 29944 --- [hotel-order] [           main] c.r.hotel.order.HotelOrderApplication    : Started HotelOrderApplication in 11.119 seconds (process running for 12.463)
+2026-12-29T09:54:43.393+08:00  INFO 29944 --- [hotel-order] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9305 (http) with context path '/'
+=== hotel-trade (9306) ===
+2026-12-29T09:54:41.351+08:00  INFO 31380 --- [hotel-trade] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2707 ms
+2026-12-29T09:54:44.684+08:00  INFO 31380 --- [hotel-trade] [           main] c.r.hotel.trade.HotelTradeApplication    : Started HotelTradeApplication in 11.306 seconds (process running for 12.689)
+2026-12-29T09:54:43.648+08:00  INFO 31380 --- [hotel-trade] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9306 (http) with context path '/'
+=== hotel-member (9307) ===
+2026-12-29T09:54:41.335+08:00  INFO 18252 --- [hotel-member] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2637 ms
+2026-12-29T09:54:44.684+08:00  INFO 18252 --- [hotel-member] [           main] c.r.hotel.member.HotelMemberApplication  : Started HotelMemberApplication in 11.133 seconds (process running for 12.622)
+2026-12-29T09:54:43.649+08:00  INFO 18252 --- [hotel-member] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9307 (http) with context path '/'
