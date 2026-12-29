@@ -1,0 +1,13 @@
+application-dev.yml
+hotel-inventory-dev.yml
+hotel-member-dev.yml
+hotel-merchant-dev.yml
+hotel-message-dev.yml
+hotel-ops-dev.yml
+hotel-order-dev.yml
+hotel-platform-dev.yml
+hotel-product-dev.yml
+hotel-trade-dev.yml
+ruoyi-auth-dev.yml
+ruoyi-gateway-dev.yml
+ruoyi-system-dev.yml

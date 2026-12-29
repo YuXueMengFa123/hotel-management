@@ -27,4 +27,18 @@ management:
   endpoints:
     web:
       exposure:
-        include: '*'
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  health:
+    rocketmq:
+      enabled: true
+
+hotel:
+  redis:
+    key-prefix: hotel
+    default-ttl: 1h
+    mq-idempotency-ttl: 24h

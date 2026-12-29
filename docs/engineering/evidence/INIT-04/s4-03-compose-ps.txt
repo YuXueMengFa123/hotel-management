@@ -1,0 +1,18 @@
+hotel-auth|hotel-auth|running|healthy|127.0.0.1:19200->9200/tcp
+hotel-gateway|hotel-gateway|running|healthy|127.0.0.1:18080->8080/tcp
+hotel-inventory|hotel-inventory|running|healthy|127.0.0.1:9304->9304/tcp
+hotel-member|hotel-member|running|healthy|127.0.0.1:9307->9307/tcp
+hotel-merchant|hotel-merchant|running|healthy|127.0.0.1:9302->9302/tcp
+hotel-message|hotel-message|running|healthy|127.0.0.1:9308->9308/tcp
+hotel-mysql|hotel-mysql|running|healthy|127.0.0.1:13308->3306/tcp
+hotel-nacos|hotel-nacos|running|healthy|127.0.0.1:8848->8848/tcp, 127.0.0.1:9848->9848/tcp, 127.0.0.1:8849->8080/tcp
+hotel-ops|hotel-ops|running|healthy|127.0.0.1:9309->9309/tcp
+hotel-order|hotel-order|running|healthy|127.0.0.1:9305->9305/tcp
+hotel-platform|hotel-platform|running|healthy|127.0.0.1:9301->9301/tcp
+hotel-product|hotel-product|running|healthy|127.0.0.1:9303->9303/tcp
+hotel-redis|hotel-redis|running|healthy|127.0.0.1:16379->6379/tcp
+hotel-rocketmq-broker|hotel-rocketmq-broker|running||127.0.0.1:10909->10909/tcp, 127.0.0.1:10911->10911/tcp
+hotel-rocketmq-namesrv|hotel-rocketmq-namesrv|running||127.0.0.1:19876->9876/tcp
+hotel-system|hotel-system|running|healthy|127.0.0.1:19201->9201/tcp
+hotel-trade|hotel-trade|running|healthy|127.0.0.1:9306->9306/tcp
+hotel-ui|hotel-ui|running|healthy|127.0.0.1:8081->80/tcp

@@ -1,13 +1,15 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://hotel-mysql:3306/hotel_platform?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8
-    username: root
-    password: ${GM_DB_PASSWORD}
+    url: jdbc:mysql://hotel-mysql:3306/hotel_platform?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8
+    username: hotel_platform
+    password: ${HOTEL_DB_PASSWORD}
   data:
     redis:
       host: hotel-redis
       port: 6379
+      timeout: 3s
+      connect-timeout: 3s
 
 hotel:
   context:
@@ -25,6 +27,7 @@ hotel:
         issuer: hotel-platform
         public-key: MCowBQYDK2VwAyEA1jD8glNbogGqDNUjtkRTpSdSMi/nXEopiYNBnadoTvI=
   event:
+    consumer-group: hotel-platform-consumer
     allowed-sources:
       - hotel-platform
     allowed-event-types:

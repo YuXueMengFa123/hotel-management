@@ -7,6 +7,7 @@ import org.apache.rocketmq.spring.core.RocketMQTemplate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -33,6 +34,7 @@ public class PlatformOutboxPublisher
     private final ObjectMapper objectMapper;
     private final String topic;
 
+    @Autowired
     public PlatformOutboxPublisher(PlatformOutboxRepository outboxRepository,
             ObjectProvider<HotelEventSigner> eventSigner, ObjectProvider<RocketMQTemplate> rocketMQTemplate,
             ObjectMapper objectMapper, @Value("${hotel.event.topic:hotel-events}") String topic)
@@ -74,10 +76,21 @@ public class PlatformOutboxPublisher
         catch (Exception e)
         {
             int retryCount = row.retryCount() + 1;
-            long delaySeconds = Math.min(300L, 1L << Math.min(retryCount, 8));
+            int maxRetries = 10;
+            long delaySeconds = retryCount >= maxRetries
+                    ? 86400L
+                    : Math.min(300L, 1L << Math.min(retryCount, 8));
             outboxRepository.markRetry(row.id(), retryCount, Instant.now().plusSeconds(delaySeconds));
-            log.warn("Failed to publish outbox event {} ({}), retry {} in {}s: {}", row.id(), row.eventType(),
-                    retryCount, delaySeconds, e.getMessage());
+            if (retryCount >= maxRetries)
+            {
+                log.error("Outbox event {} ({}) reached manual retry threshold; kept PENDING and parked for 24h: {}",
+                        row.id(), row.eventType(), e.getMessage());
+            }
+            else
+            {
+                log.warn("Failed to publish outbox event {} ({}), retry {} in {}s: {}", row.id(), row.eventType(),
+                        retryCount, delaySeconds, e.getMessage());
+            }
         }
     }
 

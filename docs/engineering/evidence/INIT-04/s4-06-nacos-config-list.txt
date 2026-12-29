@@ -1,0 +1,13 @@
+application-dev.yml|DEFAULT_GROUP|
+hotel-inventory-dev.yml|DEFAULT_GROUP|
+hotel-member-dev.yml|DEFAULT_GROUP|
+hotel-merchant-dev.yml|DEFAULT_GROUP|
+hotel-message-dev.yml|DEFAULT_GROUP|
+hotel-ops-dev.yml|DEFAULT_GROUP|
+hotel-order-dev.yml|DEFAULT_GROUP|
+hotel-platform-dev.yml|DEFAULT_GROUP|
+hotel-product-dev.yml|DEFAULT_GROUP|
+hotel-trade-dev.yml|DEFAULT_GROUP|
+ruoyi-auth-dev.yml|DEFAULT_GROUP|
+ruoyi-gateway-dev.yml|DEFAULT_GROUP|
+ruoyi-system-dev.yml|DEFAULT_GROUP|

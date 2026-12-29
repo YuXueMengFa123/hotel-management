@@ -2,7 +2,7 @@ name: hotel-dev
 
 # Local Docker Personal stack for the hotel platform.
 # - Middleware: MySQL 8, Redis 7, Nacos 3.0.2, RocketMQ 5
-# - Applications: gateway, auth, system, hotel-platform, hotel-ops
+# - Applications: gateway, auth, system, and the nine hotel services
 # - Frontend: hotel-ui (built from ../../frontend, served by Nginx)
 # - Host ports are bound to loopback only, matching deploy/local/.env access.
 # - The gm-dev stack uses different project/container names and is not touched.
@@ -15,6 +15,8 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_ROOT_HOST: "%"
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
+      HOTEL_NACOS_DB_PASSWORD: ${HOTEL_NACOS_DB_PASSWORD}
       TZ: Asia/Shanghai
     command:
       - --character-set-server=utf8mb4
@@ -114,7 +116,8 @@ services:
       NACOS_AUTH_TOKEN: ${NACOS_AUTH_TOKEN}
       NACOS_AUTH_IDENTITY_KEY: ${NACOS_AUTH_IDENTITY_KEY}
       NACOS_AUTH_IDENTITY_VALUE: ${NACOS_AUTH_IDENTITY_VALUE}
-      GM_DB_PASSWORD: ${GM_DB_PASSWORD}
+      NACOS_DB_USER: hotel_nacos
+      HOTEL_NACOS_DB_PASSWORD: ${HOTEL_NACOS_DB_PASSWORD}
       JVM_XMS: 512m
       JVM_XMX: 512m
       TZ: Asia/Shanghai
@@ -198,7 +201,7 @@ services:
     environment:
       TZ: Asia/Shanghai
       SPRING_PROFILES_ACTIVE: dev
-      GM_DB_PASSWORD: ${GM_DB_PASSWORD}
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
     command:
       - java
       - -Dfile.encoding=UTF-8
@@ -206,9 +209,6 @@ services:
       - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
       - -Dspring.data.redis.host=hotel-redis
       - -Dspring.data.redis.port=6379
-      - "-Dspring.datasource.dynamic.datasource.master.url=jdbc:mysql://hotel-mysql:3306/ry-cloud?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8"
-      - -Dspring.datasource.dynamic.datasource.master.username=root
-      - -Dspring.datasource.dynamic.datasource.master.password=${GM_DB_PASSWORD}
       - -Dsecurity.jwt.secret=${JWT_SECRET}
       - -jar
       - /app/app.jar
@@ -242,7 +242,7 @@ services:
       TZ: Asia/Shanghai
       SPRING_PROFILES_ACTIVE: dev
       NACOS_SERVER_ADDR: hotel-nacos:8848
-      GM_DB_PASSWORD: ${GM_DB_PASSWORD}
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
       PLATFORM_PRIVATE_KEY: ${PLATFORM_PRIVATE_KEY}
     command:
       - java
@@ -251,9 +251,6 @@ services:
       - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
       - -Dspring.data.redis.host=hotel-redis
       - -Dspring.data.redis.port=6379
-      - "-Dspring.datasource.url=jdbc:mysql://hotel-mysql:3306/hotel_platform?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8"
-      - -Dspring.datasource.username=root
-      - -Dspring.datasource.password=${GM_DB_PASSWORD}
       - -Dsecurity.jwt.secret=${JWT_SECRET}
       - -Dhotel.context.issuer=hotel-platform
       - -Dhotel.context.key-id=platform-t3
@@ -296,15 +293,12 @@ services:
       TZ: Asia/Shanghai
       SPRING_PROFILES_ACTIVE: dev
       NACOS_SERVER_ADDR: hotel-nacos:8848
-      GM_DB_PASSWORD: ${GM_DB_PASSWORD}
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
     command:
       - java
       - -Dfile.encoding=UTF-8
       - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
       - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
-      - "-Dspring.datasource.url=jdbc:mysql://hotel-mysql:3306/hotel_ops?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8"
-      - -Dspring.datasource.username=root
-      - -Dspring.datasource.password=${GM_DB_PASSWORD}
       - -jar
       - /app/app.jar
     volumes:
@@ -333,15 +327,12 @@ services:
       TZ: Asia/Shanghai
       SPRING_PROFILES_ACTIVE: dev
       NACOS_SERVER_ADDR: hotel-nacos:8848
-      GM_DB_PASSWORD: ${GM_DB_PASSWORD}
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
     command:
       - java
       - -Dfile.encoding=UTF-8
       - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
       - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
-      - "-Dspring.datasource.url=jdbc:mysql://hotel-mysql:3306/hotel_merchant?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8"
-      - -Dspring.datasource.username=root
-      - -Dspring.datasource.password=${GM_DB_PASSWORD}
       - -jar
       - /app/app.jar
     volumes:
@@ -355,8 +346,254 @@ services:
         condition: service_completed_successfully
       hotel-mysql:
         condition: service_healthy
+      hotel-redis:
+        condition: service_healthy
+      hotel-rocketmq-namesrv:
+        condition: service_started
+      hotel-rocketmq-broker:
+        condition: service_started
     healthcheck:
       test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9302'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+
+  hotel-product:
+    image: dockerproxy.net/library/eclipse-temurin:21-jre
+    container_name: hotel-product
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: dev
+      NACOS_SERVER_ADDR: hotel-nacos:8848
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
+    command:
+      - java
+      - -Dfile.encoding=UTF-8
+      - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
+      - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
+      - -jar
+      - /app/app.jar
+    volumes:
+      - ../../backend/hotel-services/hotel-product/target/hotel-product-1.0.0-SNAPSHOT.jar:/app/app.jar:ro
+    ports:
+      - "127.0.0.1:9303:9303"
+    depends_on:
+      hotel-nacos:
+        condition: service_healthy
+      hotel-config-init:
+        condition: service_completed_successfully
+      hotel-mysql:
+        condition: service_healthy
+      hotel-redis:
+        condition: service_healthy
+      hotel-rocketmq-namesrv:
+        condition: service_started
+      hotel-rocketmq-broker:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9303'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+
+  hotel-inventory:
+    image: dockerproxy.net/library/eclipse-temurin:21-jre
+    container_name: hotel-inventory
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: dev
+      NACOS_SERVER_ADDR: hotel-nacos:8848
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
+    command:
+      - java
+      - -Dfile.encoding=UTF-8
+      - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
+      - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
+      - -jar
+      - /app/app.jar
+    volumes:
+      - ../../backend/hotel-services/hotel-inventory/target/hotel-inventory-1.0.0-SNAPSHOT.jar:/app/app.jar:ro
+    ports:
+      - "127.0.0.1:9304:9304"
+    depends_on:
+      hotel-nacos:
+        condition: service_healthy
+      hotel-config-init:
+        condition: service_completed_successfully
+      hotel-mysql:
+        condition: service_healthy
+      hotel-redis:
+        condition: service_healthy
+      hotel-rocketmq-namesrv:
+        condition: service_started
+      hotel-rocketmq-broker:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9304'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+
+  hotel-order:
+    image: dockerproxy.net/library/eclipse-temurin:21-jre
+    container_name: hotel-order
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: dev
+      NACOS_SERVER_ADDR: hotel-nacos:8848
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
+    command:
+      - java
+      - -Dfile.encoding=UTF-8
+      - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
+      - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
+      - -jar
+      - /app/app.jar
+    volumes:
+      - ../../backend/hotel-services/hotel-order/target/hotel-order-1.0.0-SNAPSHOT.jar:/app/app.jar:ro
+    ports:
+      - "127.0.0.1:9305:9305"
+    depends_on:
+      hotel-nacos:
+        condition: service_healthy
+      hotel-config-init:
+        condition: service_completed_successfully
+      hotel-mysql:
+        condition: service_healthy
+      hotel-redis:
+        condition: service_healthy
+      hotel-rocketmq-namesrv:
+        condition: service_started
+      hotel-rocketmq-broker:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9305'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+
+  hotel-trade:
+    image: dockerproxy.net/library/eclipse-temurin:21-jre
+    container_name: hotel-trade
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: dev
+      NACOS_SERVER_ADDR: hotel-nacos:8848
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
+    command:
+      - java
+      - -Dfile.encoding=UTF-8
+      - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
+      - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
+      - -jar
+      - /app/app.jar
+    volumes:
+      - ../../backend/hotel-services/hotel-trade/target/hotel-trade-1.0.0-SNAPSHOT.jar:/app/app.jar:ro
+    ports:
+      - "127.0.0.1:9306:9306"
+    depends_on:
+      hotel-nacos:
+        condition: service_healthy
+      hotel-config-init:
+        condition: service_completed_successfully
+      hotel-mysql:
+        condition: service_healthy
+      hotel-redis:
+        condition: service_healthy
+      hotel-rocketmq-namesrv:
+        condition: service_started
+      hotel-rocketmq-broker:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9306'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+
+  hotel-member:
+    image: dockerproxy.net/library/eclipse-temurin:21-jre
+    container_name: hotel-member
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: dev
+      NACOS_SERVER_ADDR: hotel-nacos:8848
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
+    command:
+      - java
+      - -Dfile.encoding=UTF-8
+      - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
+      - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
+      - -jar
+      - /app/app.jar
+    volumes:
+      - ../../backend/hotel-services/hotel-member/target/hotel-member-1.0.0-SNAPSHOT.jar:/app/app.jar:ro
+    ports:
+      - "127.0.0.1:9307:9307"
+    depends_on:
+      hotel-nacos:
+        condition: service_healthy
+      hotel-config-init:
+        condition: service_completed_successfully
+      hotel-mysql:
+        condition: service_healthy
+      hotel-redis:
+        condition: service_healthy
+      hotel-rocketmq-namesrv:
+        condition: service_started
+      hotel-rocketmq-broker:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9307'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 90s
+
+  hotel-message:
+    image: dockerproxy.net/library/eclipse-temurin:21-jre
+    container_name: hotel-message
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: dev
+      NACOS_SERVER_ADDR: hotel-nacos:8848
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
+    command:
+      - java
+      - -Dfile.encoding=UTF-8
+      - -Dspring.cloud.nacos.config.server-addr=hotel-nacos:8848
+      - -Dspring.cloud.nacos.discovery.server-addr=hotel-nacos:8848
+      - -jar
+      - /app/app.jar
+    volumes:
+      - ../../backend/hotel-services/hotel-message/target/hotel-message-1.0.0-SNAPSHOT.jar:/app/app.jar:ro
+    ports:
+      - "127.0.0.1:9308:9308"
+    depends_on:
+      hotel-nacos:
+        condition: service_healthy
+      hotel-config-init:
+        condition: service_completed_successfully
+      hotel-mysql:
+        condition: service_healthy
+      hotel-redis:
+        condition: service_healthy
+      hotel-rocketmq-namesrv:
+        condition: service_started
+      hotel-rocketmq-broker:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9308'"]
       interval: 10s
       timeout: 5s
       retries: 18

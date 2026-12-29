@@ -1,0 +1,6 @@
+command: mvn -B -f backend/pom.xml clean package
+exit: 0 (BUILD SUCCESS)
+modules: 32
+tests: 203, failures: 0, errors: 0, skipped: 0
+per-module: core 101; redis 9; security 2; auth 34; gateway 12; platform 26; merchant 9; ops 10
+log: evidence/s4-11-full-clean-package.log

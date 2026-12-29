@@ -1,0 +1,12 @@
+INIT-04 nine hotel services health (2026-12-29)
+port=9301 status=UP db=UP redis=UP rocketMQ=UP discovery=UP
+port=9302 status=UP db=UP redis=UP rocketMQ=UP discovery=UP
+port=9303 status=UP db=UP redis=UP rocketMQ=UP discovery=UP
+port=9304 status=UP db=UP redis=UP rocketMQ=UP discovery=UP
+port=9305 status=UP db=UP redis=UP rocketMQ=UP discovery=UP
+port=9306 status=UP db=UP redis=UP rocketMQ=UP discovery=UP
+port=9307 status=UP db=UP redis=UP rocketMQ=UP discovery=UP
+port=9308 status=UP db=UP redis=UP rocketMQ=UP discovery=UP
+port=9309 status=UP db=UP redis=UP rocketMQ=UP discovery=UP
+gateway health:
+gateway status=UP redis=UP services=12

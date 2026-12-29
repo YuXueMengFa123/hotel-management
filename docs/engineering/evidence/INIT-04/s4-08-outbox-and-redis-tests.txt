@@ -1,0 +1,4 @@
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.845 s -- in com.ruoyi.common.core.outbox.HotelOutboxPublisherTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.804 s -- in com.ruoyi.common.core.outbox.HotelOutboxRepositoryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.120 s -- in com.ruoyi.common.redis.config.HotelRedisKeyFactoryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.262 s -- in com.ruoyi.common.redis.service.HotelMqIdempotencyTest

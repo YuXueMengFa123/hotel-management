@@ -4,5 +4,8 @@ com.ruoyi.common.core.config.HotelContextSecurityAutoConfiguration
 com.ruoyi.common.core.config.HotelEventSecurityAutoConfiguration
 com.ruoyi.common.core.config.HotelContextFeignAutoConfiguration
 com.ruoyi.common.core.config.HotelContextDownstreamAutoConfiguration
+com.ruoyi.common.core.config.HotelTraceAutoConfiguration
+com.ruoyi.common.core.config.HotelInfraHealthAutoConfiguration
 com.ruoyi.common.core.config.HotelAuditAutoConfiguration
 com.ruoyi.common.core.config.HotelTenantDataAutoConfiguration
+com.ruoyi.common.core.config.HotelOutboxAutoConfiguration

@@ -1,9 +1,15 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://hotel-mysql:3306/hotel_ops?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8
-    username: root
-    password: ${GM_DB_PASSWORD}
+    url: jdbc:mysql://hotel-mysql:3306/hotel_ops?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8
+    username: hotel_ops
+    password: ${HOTEL_DB_PASSWORD}
+  data:
+    redis:
+      host: hotel-redis
+      port: 6379
+      timeout: 3s
+      connect-timeout: 3s
 
 hotel:
   context:
@@ -21,3 +27,6 @@ hotel:
       - key-id: platform-t3
         issuer: hotel-platform
         public-key: MCowBQYDK2VwAyEA1jD8glNbogGqDNUjtkRTpSdSMi/nXEopiYNBnadoTvI=
+
+rocketmq:
+  name-server: hotel-rocketmq-namesrv:9876

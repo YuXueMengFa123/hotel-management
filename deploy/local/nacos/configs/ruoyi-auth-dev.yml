@@ -4,6 +4,8 @@ spring:
       host: hotel-redis
       port: 6379
       password:
+      timeout: 3s
+      connect-timeout: 3s
 
 hotel:
   audit:

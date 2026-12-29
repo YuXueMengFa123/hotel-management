@@ -1,3 +1,5 @@
 com.ruoyi.common.redis.configure.RedisConfig
 com.ruoyi.common.redis.service.RedisService
 com.ruoyi.common.redis.service.TenantAuthzVersionService
+com.ruoyi.common.redis.config.HotelRedisKeyAutoConfiguration
+com.ruoyi.common.redis.config.HotelMqIdempotencyAutoConfiguration
