@@ -29,7 +29,7 @@
 | RocketMQ/Outbox 统一机制 | 仅平台有 Outbox 发布器与事件处理器；无公共 Outbox | common-core 新增 `HotelOutboxEvent`/`HotelOutboxRepository`/`HotelOutboxPublisher`/`HotelOutboxTransport`/`HotelOutboxProperties`；平台改为委托公共仓储与公共发布器（旧 `PlatformOutboxPublisher`/`PlatformOutboxEvent` 已移除），新增租约认领、FAILED 状态与人工 replay；平台消费幂等接入公共 `HotelMqIdempotency` | 已实现；其余 8 个服务当前不启用发布器，六骨架有本地事务/Redis 键机制测试 |
 | 配置集中、支持本地/部署配置切换 | compose 与 Nacos 配置存在各自 `GM_DB_PASSWORD`/root 配置 | compose 与 Nacos 使用专用账号环境变量；保留 `.env` 不提交密钥 | 已实现（Nacos 鉴权除外） |
 | 迁移与数据库变更可回滚 | 已有迁移脚本规范；本阶段需新增账号初始化 | 新增账号初始化脚本；不修改业务表结构；审计表可空变更沿用已批准迁移 `database/migration/20261228_audit_log_tenant_nullable.sql` | 已满足 |
-| 回归与安全门禁 | INIT-03 已 185 tests；新增公共组件需回归 | 最终 235 tests 全部通过（含真实 Redis 集成 7 个）；OSV 以 `e056b33` 基线与当前依赖对比，新增 HIGH/CRITICAL = 0；全量明细见测试与安全报告 | 已实现并验证；待本轮 CI/复审 |
+| 回归与安全门禁 | INIT-03 已 185 tests；新增公共组件需回归 | 最终 235 tests 全部通过（含真实 Redis 集成 7 个）；OSV 以 `e056b33` 基线与当前依赖对比，新增 HIGH/CRITICAL = 0；全量明细见测试与安全报告 | 已实现并验证；整改提交 `7442ed4` CI success、独立复审无阻断，待负责人最终验收 |
 
 ## 3. 设计偏差与处理决定
 
@@ -40,4 +40,4 @@
 
 ## 4. 结论
 
-S4-01 与 S4-02 的基线、差异、风险和处置已形成本报告，并已按 2026-12-30 独立评审整改更新。未宣称阶段验收通过；待整改提交推送、CI、独立复审与项目负责人确认后按阶段验收报告确认。
+S4-01 与 S4-02 的基线、差异、风险和处置已形成本报告，并已按 2026-12-30 独立评审整改更新。未宣称阶段验收通过；整改提交已推送、CI 通过且独立复审无阻断，待项目负责人最终验收后按阶段验收报告确认。

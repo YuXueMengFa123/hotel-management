@@ -52,10 +52,10 @@
 
 ### 3.2 密钥与工作区检查
 
-- 检查范围：本轮暂存 diff 的新增行（排除 `docs/engineering/evidence/` 下记录扫描结果的证据文件本身）。
+- 检查范围：相对评审前提交 `618f5fe` 的最终改动新增行（`git diff 618f5fe`，排除 `docs/engineering/evidence/` 下记录扫描结果的证据文件本身）。
 - 规则：私钥标记、`password/secret/token/api_key/access_key` 赋值、非占位符凭据赋值。
-- 结果以 `s4-12-secret-scan.txt` 为准（扫描本轮暂存改动新增的 6,309 行）：私钥/云端令牌前缀命中 0、潜在凭据命中 0、允许的环境变量占位符命中 7；无真实密钥、无 `.env`、无私钥内容。上一轮首提时 `.env.example` 的两个 `replace-with-...` 占位符已在前一轮记录中说明。
-- 本轮还清理了新纳入 Git 的 `deploy/local/init/mysql/01-ry-config.sql` 中上游演示配置的明文默认口令（改为 `${...}` 环境变量占位符并重算 MD5）；干净卷复验确认初始化配置中匹配 `password: 123456`、`password: password`、`minioadmin` 的行数为 0，见 `s4-04-clean-export-init.txt`。
+- 结果以 `s4-12-secret-scan.txt` 为准（扫描最终改动新增的 6,312 行）：私钥/云端令牌前缀命中 0、潜在凭据命中 0、允许的环境变量占位符命中 6；无真实密钥、无 `.env`、无私钥内容。上一轮首提时 `.env.example` 的两个 `replace-with-...` 占位符已在前一轮记录中说明。
+- 本轮还清理了新纳入 Git 的 `deploy/local/init/mysql/01-ry-config.sql` 中上游演示配置的明文默认口令（改为 `${...}` 环境变量占位符并重算 MD5）；干净卷复验确认初始化配置中已不存在这些演示默认口令（详见 `s4-04-clean-export-init.txt`）。
 - `git diff --cached --check` 结果见 `s4-12-git-diff-check.txt`；本阶段未修改 `docs/project-deliverables` 下已批准任务书/设计文件。
 
 ## 4. 回归与边界说明
@@ -67,4 +67,4 @@
 
 ## 5. 自测结论
 
-本轮复审整改后，自动化测试（含真实 Redis 集成）、公共 Outbox 真实 MQ 故障/重放、MySQL 干净导出初始化/已有卷重复执行、部署健康、依赖安全与回归检查均通过；存在上述已说明的本地残余风险与范围边界。B4-018 所需的提交、GitHub CI、独立评审与负责人确认仍需在推送后补证，不在本报告内自宣最终验收。
+本轮复审整改后，自动化测试（含真实 Redis 集成）、公共 Outbox 真实 MQ 故障/重放、MySQL 干净导出初始化/已有卷重复执行、部署健康、依赖安全与回归检查均通过；存在上述已说明的本地残余风险与范围边界。整改提交 `7442ed4` 已推送并通过 GitHub CI（run `52663628713`/`52663633582`），独立复审已确认 9 项关闭且无新阻断；B4-018 的最终闭环仍待项目负责人验收，不在本报告内自宣最终验收。
