@@ -22,7 +22,7 @@ public class HotelOutboxPublisher
     private static final Logger log = LoggerFactory.getLogger(HotelOutboxPublisher.class);
 
     public static final int DEFAULT_MAX_RETRIES = 10;
-    private static final long PARK_SECONDS = 86400L;
+    private static final long LEASE_SECONDS = 300L;
 
     private final HotelOutboxRepository outboxRepository;
     private final ObjectProvider<HotelEventSigner> eventSigner;
@@ -58,36 +58,51 @@ public class HotelOutboxPublisher
             return;
         }
         Instant now = Instant.now();
-        List<HotelOutboxEvent> pending = outboxRepository.findPending(batchSize, now);
+        Instant leaseUntil = now.plusSeconds(LEASE_SECONDS);
+        List<HotelOutboxEvent> pending = outboxRepository.claimPending(batchSize, now, leaseUntil);
         for (HotelOutboxEvent event : pending)
         {
-            publish(signer, outboxTransport, event, now);
+            publish(signer, outboxTransport, event, now, leaseUntil);
         }
     }
 
     private void publish(HotelEventSigner signer, HotelOutboxTransport outboxTransport,
-            HotelOutboxEvent row, Instant now)
+            HotelOutboxEvent row, Instant now, Instant leaseUntil)
     {
         try
         {
             HotelEvent event = toEvent(row, now);
             outboxTransport.send(topic, signer.sign(event));
-            outboxRepository.markPublished(row.id(), Instant.now());
+            int updated = outboxRepository.markPublished(row.id(), Instant.now(), leaseUntil);
+            if (updated == 0)
+            {
+                log.warn("Outbox event {} was published but its lease was no longer owned; check for a duplicate delivery",
+                        row.id());
+            }
         }
         catch (Exception e)
         {
             int retryCount = row.retryCount() + 1;
-            long delaySeconds = retryCount >= maxRetries
-                    ? PARK_SECONDS
-                    : Math.min(300L, 1L << Math.min(retryCount, 8));
-            outboxRepository.markRetry(row.id(), retryCount, Instant.now().plusSeconds(delaySeconds));
             if (retryCount >= maxRetries)
             {
-                log.error("Outbox event {} ({}) reached manual retry threshold; kept PENDING and parked for 24h: {}",
+                int updated = outboxRepository.markFailed(row.id(), retryCount, leaseUntil);
+                if (updated == 0)
+                {
+                    log.warn("Outbox event {} lease was lost while marking FAILED; another worker may own it", row.id());
+                }
+                log.error("Outbox event {} ({}) reached max retries; marked FAILED for manual replay: {}",
                         row.id(), row.eventType(), e.getMessage());
             }
             else
             {
+                long delaySeconds = Math.min(300L, 1L << Math.min(retryCount, 8));
+                int updated = outboxRepository.markRetry(row.id(), retryCount,
+                        Instant.now().plusSeconds(delaySeconds), leaseUntil);
+                if (updated == 0)
+                {
+                    log.warn("Outbox event {} lease was lost while scheduling retry; another worker may own it",
+                            row.id());
+                }
                 log.warn("Failed to publish outbox event {} ({}), retry {} in {}s: {}", row.id(), row.eventType(),
                         retryCount, delaySeconds, e.getMessage());
             }

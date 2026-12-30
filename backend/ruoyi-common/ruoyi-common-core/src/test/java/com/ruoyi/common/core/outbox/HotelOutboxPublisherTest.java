@@ -83,15 +83,37 @@ class HotelOutboxPublisherTest
         assertEquals(1, repository.rows.size());
     }
 
+    @Test
+    void marksEventFailedAfterMaximumRetryThreshold()
+    {
+        repository.rows.add(row(4L, "event-4", 1001L, 1));
+        HotelOutboxTransport transport = (topic, signed) ->
+        {
+            throw new IllegalStateException("broker unavailable");
+        };
+
+        publisher(transport, 2).publishPending();
+
+        assertEquals(0, repository.published);
+        assertEquals(1, repository.failed);
+        assertEquals(0, repository.rows.size());
+    }
+
     @SuppressWarnings("unchecked")
     private HotelOutboxPublisher publisher(HotelOutboxTransport transport)
+    {
+        return publisher(transport, 10);
+    }
+
+    @SuppressWarnings("unchecked")
+    private HotelOutboxPublisher publisher(HotelOutboxTransport transport, int maxRetries)
     {
         ObjectProvider<HotelEventSigner> signerProvider = mock(ObjectProvider.class);
         when(signerProvider.getIfAvailable()).thenReturn(signer);
         ObjectProvider<HotelOutboxTransport> transportProvider = mock(ObjectProvider.class);
         when(transportProvider.getIfAvailable()).thenReturn(transport);
         return new HotelOutboxPublisher(repository, signerProvider, transportProvider, objectMapper,
-                "hotel-events", "hotel-test", 50, 10);
+                "hotel-events", "hotel-test", 50, maxRetries);
     }
 
     private HotelOutboxEvent row(long id, String eventId, Long tenantId, int retryCount)
@@ -108,6 +130,7 @@ class HotelOutboxPublisherTest
         private final List<HotelOutboxEvent> rows = new ArrayList<>();
         private int published;
         private int retried;
+        private int failed;
         private Instant nextRetryTime;
 
         InMemoryRepository()
@@ -122,11 +145,23 @@ class HotelOutboxPublisherTest
         }
 
         @Override
+        public List<HotelOutboxEvent> claimPending(int limit, Instant now, Instant leaseUntil)
+        {
+            return findPending(limit, now);
+        }
+
+        @Override
         public int markPublished(long id, Instant publishedAt)
         {
             published++;
             rows.removeIf(row -> row.id() == id);
             return 1;
+        }
+
+        @Override
+        public int markPublished(long id, Instant publishedAt, Instant leaseUntil)
+        {
+            return markPublished(id, publishedAt);
         }
 
         @Override
@@ -138,6 +173,20 @@ class HotelOutboxPublisherTest
                     ? new HotelOutboxEvent(row.id(), row.tenantId(), row.traceId(), row.eventId(),
                             row.aggregateType(), row.aggregateId(), row.eventType(), row.payload(), retryCount)
                     : row);
+            return 1;
+        }
+
+        @Override
+        public int markRetry(long id, int retryCount, Instant nextRetry, Instant leaseUntil)
+        {
+            return markRetry(id, retryCount, nextRetry);
+        }
+
+        @Override
+        public int markFailed(long id, int retryCount, Instant leaseUntil)
+        {
+            failed++;
+            rows.removeIf(row -> row.id() == id);
             return 1;
         }
     }

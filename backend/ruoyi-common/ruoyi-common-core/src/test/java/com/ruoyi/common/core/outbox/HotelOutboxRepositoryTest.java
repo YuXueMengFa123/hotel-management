@@ -5,8 +5,16 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import org.h2.jdbcx.JdbcDataSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -50,8 +58,9 @@ class HotelOutboxRepositoryTest
                   CONSTRAINT uk_outbox_event_id UNIQUE (event_id)
                 )
                 """);
-        repository = new HotelOutboxRepository(jdbcTemplate);
-        transactionTemplate = new TransactionTemplate(new DataSourceTransactionManager(dataSource));
+        DataSourceTransactionManager transactionManager = new DataSourceTransactionManager(dataSource);
+        transactionTemplate = new TransactionTemplate(transactionManager);
+        repository = new HotelOutboxRepository(jdbcTemplate, transactionManager);
     }
 
     @Test
@@ -106,6 +115,103 @@ class HotelOutboxRepositoryTest
         Integer published = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM ht_event_outbox WHERE publish_status = 'SUCCESS'",
                 Integer.class);
         assertEquals(1, published);
+    }
+
+    @Test
+    void claimLeasesRowsUntilExpiryAndOnlyLeaseOwnerCanMarkSuccess()
+    {
+        Instant now = Instant.now();
+        repository.insert(30L, 1001L, 1L, "trace-30", "event-30", "TENANT", "1001",
+                "TENANT_STATUS_CHANGED", "{\"data\":{}}", now.minusSeconds(1));
+        Instant leaseUntil = now.plusSeconds(60);
+
+        List<HotelOutboxEvent> claimed = repository.claimPending(10, now, leaseUntil);
+        assertEquals(1, claimed.size());
+        assertEquals(30L, claimed.get(0).id());
+        assertTrue(repository.claimPending(10, now.plusSeconds(1), leaseUntil).isEmpty());
+
+        Instant nextLease = leaseUntil.plusSeconds(60);
+        List<HotelOutboxEvent> reclaimed = repository.claimPending(10, leaseUntil.plusSeconds(1), nextLease);
+        assertEquals(1, reclaimed.size());
+        assertEquals(0, repository.markPublished(30L, now.plusSeconds(2), leaseUntil));
+        assertEquals(1, repository.markPublished(30L, now.plusSeconds(2), nextLease));
+        assertTrue(repository.findPending(10, now.plusSeconds(600)).isEmpty());
+    }
+
+    @Test
+    void failedEventsAreExcludedFromClaimsAndCanBeReplayed()
+    {
+        Instant now = Instant.now();
+        repository.insert(40L, null, 1L, "trace-40", "event-40", "TENANT", "1001",
+                "TENANT_STATUS_CHANGED", "{\"data\":{}}", now.minusSeconds(1));
+        Instant leaseUntil = now.plusSeconds(60);
+        assertEquals(1, repository.claimPending(10, now, leaseUntil).size());
+        assertEquals(0, repository.markFailed(40L, 10, leaseUntil.plusSeconds(1)));
+        assertEquals(1, repository.markFailed(40L, 10, leaseUntil));
+
+        assertTrue(repository.claimPending(10, now.plusSeconds(3600), leaseUntil).isEmpty());
+        assertEquals(1, repository.findFailed(10).size());
+        assertEquals(1, repository.replayFailed(40L, now));
+        assertEquals(0, repository.replayFailed(40L, now.plusSeconds(1)));
+        assertEquals(1, repository.claimPending(10, now.plusSeconds(2), leaseUntil).size());
+    }
+
+    @Test
+    void concurrentWorkersNeverReceiveTheSameClaimedRowWithinOneLeaseWindow() throws Exception
+    {
+        Instant now = Instant.now();
+        for (long id = 100; id < 130; id++)
+        {
+            repository.insert(id, 1001L, 1L, "trace-" + id, "event-" + id, "TENANT", "1001",
+                    "TENANT_STATUS_CHANGED", "{\"data\":{}}", now.minusSeconds(1));
+        }
+        Instant leaseUntil = now.plusSeconds(120);
+        Set<Long> claimedIds = ConcurrentHashMap.newKeySet();
+        List<Long> duplicated = new ArrayList<>();
+        CountDownLatch start = new CountDownLatch(1);
+        ExecutorService pool = Executors.newFixedThreadPool(4);
+        try
+        {
+            List<Future<Integer>> futures = new ArrayList<>();
+            for (int worker = 0; worker < 4; worker++)
+            {
+                futures.add(pool.submit(() ->
+                {
+                    start.await(5, TimeUnit.SECONDS);
+                    int count = 0;
+                    while (true)
+                    {
+                        List<HotelOutboxEvent> batch = repository.claimPending(5, now, leaseUntil);
+                        if (batch.isEmpty())
+                        {
+                            return count;
+                        }
+                        for (HotelOutboxEvent event : batch)
+                        {
+                            if (!claimedIds.add(event.id()))
+                            {
+                                duplicated.add(event.id());
+                            }
+                            count++;
+                        }
+                    }
+                }));
+            }
+            start.countDown();
+            int total = 0;
+            for (Future<Integer> future : futures)
+            {
+                total += future.get(15, TimeUnit.SECONDS);
+            }
+            assertEquals(30, total);
+            assertEquals(30, claimedIds.size());
+            assertTrue(duplicated.isEmpty());
+            assertTrue(repository.claimPending(10, now.plusSeconds(1), leaseUntil).isEmpty());
+        }
+        finally
+        {
+            pool.shutdownNow();
+        }
     }
 
     private int count()

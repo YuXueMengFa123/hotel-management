@@ -30,11 +30,6 @@ public class PlatformAuthorizationEventHandler
 
     private final String consumerGroup;
 
-    public PlatformAuthorizationEventHandler(HotelEventVerifier verifier)
-    {
-        this(verifier, null, "hotel-platform-consumer");
-    }
-
     @Autowired
     public PlatformAuthorizationEventHandler(HotelEventVerifier verifier,
             ObjectProvider<HotelMqIdempotency> idempotencyProvider,
@@ -65,12 +60,11 @@ public class PlatformAuthorizationEventHandler
         {
             HotelMqIdempotency idempotency = idempotencyProvider == null ? null
                     : idempotencyProvider.getIfAvailable();
+            if (idempotency == null)
+            {
+                throw new IllegalStateException("MQ 幂等组件不可用，拒绝消费平台事件 " + event.eventId());
+            }
             TenantContextHolder.runWith(context, () -> {
-                if (idempotency == null)
-                {
-                    action.accept(event);
-                    return;
-                }
                 boolean first = idempotency.executeOnce(consumerGroup, event.eventId(),
                         () -> action.accept(event));
                 if (!first)

@@ -2,6 +2,12 @@
 .env
 init/*
 !init/.gitkeep
+!init/mysql/
+init/mysql/*
+!init/mysql/01-ry-config.sql
+!init/mysql/02-ry-cloud.sql
+!init/mysql/03-hotel-data.sql
+!init/mysql/99-create-app-accounts.sh
 
 # Runtime logs if mounted/bound later.
 logs/

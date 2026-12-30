@@ -1,6 +1,8 @@
-command: mvn -B -f backend/pom.xml clean package
+command: HOTEL_REDIS_INTEGRATION=true mvn -B -f backend/pom.xml clean package
 exit: 0 (BUILD SUCCESS)
 modules: 32
-tests: 203, failures: 0, errors: 0, skipped: 0
-per-module: core 101; redis 9; security 2; auth 34; gateway 12; platform 26; merchant 9; ops 10
+tests: 235, failures: 0, errors: 0, skipped: 0
+per-module: core 108; redis 19; security 2; auth 34; gateway 12; platform 29; merchant 9; skeleton product/inventory/order/trade/member/message each 2 (=12); ops 10
 log: evidence/s4-11-full-clean-package.log
+note: HOTEL_REDIS_INTEGRATION=true enables HotelRedisIntegrationTest (7 real Redis tests against local Compose Redis 127.0.0.1:16379); without Redis the real-Redis class is skipped.
+finished_at: 2026-12-30T10:19:55+08:00

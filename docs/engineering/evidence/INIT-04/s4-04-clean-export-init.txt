@@ -1,0 +1,23 @@
+INIT-04 B4-007 clean-export MySQL initialization / existing-volume repeat-run verification (2026-12-30)
+method:
+1. Stage all fixes (including the four init files) and export only tracked files with `git archive <staged tree> deploy/local/init/mysql` into an empty directory.
+2. Boot a separate `mysql:8.0` container from that export with an empty named volume and the deploy-local env file; no impact on `hotel-mysql`.
+3. Re-run `99-create-app-accounts.sh` on the initialized volume, stop/start the same container/volume, re-check accounts and data, and re-run the script once more.
+4. Seed config cleanup verification: the staged `01-ry-config.sql` replaces upstream demo plaintext defaults with environment placeholders and updates the stored md5; boot confirms 0 config rows matching `password: 123456`, `password: password`, or `minioadmin`.
+exported_files:
+01-ry-config.sql 27447
+02-ry-cloud.sql 74659
+03-hotel-data.sql 163935
+99-create-app-accounts.sh 2960
+first_boot_ready=True
+schemas_accounts_first=11,11
+data_counts_first(ht_tenant/ht_tenant_membership/ht_tenant_role/ht_event_outbox)=3/3/3/0
+repeat_account_script_exit=0
+schemas_accounts_after_script=11,11
+same_volume_restart_ready=True
+data_counts_after_restart(ht_tenant/ht_tenant_membership/ht_tenant_role/ht_event_outbox)=3/3/3/0
+schemas_accounts_after_restart=11,11
+existing_volume_script_exit=0
+schemas_accounts_after_existing_rerun=11,11
+seeded_plain_credential_rows=0
+conclusion=PASS: clean tracked export contains all four init scripts; empty-volume init yields 11 schemas/11 accounts; account script is repeatable; same-volume restart preserves data and does not need SQL re-import; sanitized seed has no plaintext demo passwords.

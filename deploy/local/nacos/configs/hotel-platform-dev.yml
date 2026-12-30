@@ -36,6 +36,12 @@ hotel:
         - MEMBERSHIP_STATUS_CHANGED
         - MEMBERSHIP_ROLE_GRANTED
         - MEMBERSHIP_ROLE_REVOKED
+  outbox:
+    repository-enabled: true
+    publisher-enabled: true
+    topic: hotel-events
+    batch-size: 50
+    max-retries: 10
 
   audit:
     enabled: true
