@@ -1,0 +1,13 @@
+INIT-04 B4-007 fresh-volume MySQL initialization and repeat start verification (2026-12-29)
+method: separate container hotel-mysql-b4007 with empty named volume; same deploy/local/init/mysql init scripts and env vars; stop/start same container; no impact on hotel-mysql
+schemas_and_accounts_counts(first boot)=[
+11,11
+] (expect 11,11)
+data_counts(first boot)=[
+2,3
+]
+data_counts(after restart same volume)=[
+2,3
+]
+repeat_start_ready=
+True

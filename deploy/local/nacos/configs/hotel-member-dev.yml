@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://hotel-mysql:3306/hotel_member?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8
+    username: hotel_member
+    password: ${HOTEL_DB_PASSWORD}
+  data:
+    redis:
+      host: hotel-redis
+      port: 6379
+      timeout: 3s
+      connect-timeout: 3s
+
+hotel:
+  context:
+    allowed-issuers:
+      - ruoyi-auth
+      - ruoyi-gateway
+    trusted-keys:
+      - key-id: auth-t3
+        issuer: ruoyi-auth
+        public-key: MCowBQYDK2VwAyEA9hsyxRm7Jx8qrWmOQqBWieVugO8QYz5ld1CYTF9AVeQ=
+      - key-id: gateway-t3
+        issuer: ruoyi-gateway
+        public-key: MCowBQYDK2VwAyEAhDbSBwoENX3zq6TdPYD9zTNwSugNskrsgFTMIcYF/Cw=
+
+rocketmq:
+  name-server: hotel-rocketmq-namesrv:9876
+  producer:
+    group: hotel-member-producer

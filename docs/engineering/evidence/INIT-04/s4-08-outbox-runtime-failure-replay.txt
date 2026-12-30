@@ -1,0 +1,26 @@
+INIT-04 common Outbox runtime verification (2026-12-30, hotel-platform, real RocketMQ/MySQL)
+Environment: platform container running review-fix build; Nacos hotel-platform-dev.yml publisher-enabled=true; service token via temporary script (not committed; no secrets in this evidence).
+
+[T3-05 regression on common Outbox ht_event_outbox]
+table list hotel_platform LIKE '%outbox%' -> ht_event_outbox (only)
+SQL rows:
+4398845453612501325  trace=t3-08-service-verify  event=561460a8-10cc-4496-a752-ababcb2d3a9e  MEMBERSHIP_ROLE_REVOKED  SUCCESS retry=0 create=2026-12-30 09:58:12.844 publish=2026-12-30 09:58:14.046
+1113813037224905026  trace=t3-08-service-verify  event=614883c7-354c-482b-926e-2db92d3d9748  MEMBERSHIP_ROLE_GRANTED  SUCCESS retry=0 create=2026-12-30 09:58:13.772 publish=2026-12-30 09:58:14.059
+consumer log:
+2026-12-30T09:58:14.083+08:00 INFO ... PlatformAuthorizationEventHandler : Verified platform event type=MEMBERSHIP_ROLE_REVOKED eventId=561460a8-10cc-4496-a752-ababcb2d3a9e tenantId=1002 traceId=t3-08-service-verify
+2026-12-30T09:58:14.083+08:00 INFO ... PlatformAuthorizationEventHandler : Verified platform event type=MEMBERSHIP_ROLE_GRANTED eventId=614883c7-354c-482b-926e-2db92d3d9748 tenantId=1002 traceId=t3-08-service-verify
+
+[Failure -> FAILED -> query -> manual replay -> consume]
+Method: temporarily set platform Nacos hotel.outbox.max-retries=2 and publish-interval-ms=500; stop hotel-rocketmq-broker; insert a PENDING MEMBERSHIP_ROLE_GRANTED row with payload for tenant 1002 (id=990000000000000123, eventId=outbox-failure-replay-test-20261230, traceId=outbox-failure-replay-trace, sourceService=hotel-platform); wait for retries; restart broker; call service-token GET /internal/outbox/failed and POST /internal/outbox/990000000000000123/replay; wait for publisher/consumer; restore Nacos max-retries=10 and restart platform.
+platform log:
+2026-12-30T10:03:26.115+08:00 WARN ... HotelOutboxPublisher : Failed to publish outbox event 990000000000000123 (MEMBERSHIP_ROLE_GRANTED), retry 1 in 2s: No route info of this topic: hotel-events
+2026-12-30T10:03:28.147+08:00 ERROR ... HotelOutboxPublisher : Outbox event 990000000000000123 (MEMBERSHIP_ROLE_GRANTED) reached max retries; marked FAILED for manual replay: No route info of this topic: hotel-events
+GET /internal/outbox/failed after FAILED: returned 1 failed row.
+POST /internal/outbox/990000000000000123/replay: updated=1.
+row after replay:
+990000000000000123  trace=outbox-failure-replay-trace  event=outbox-failure-replay-test-20261230  MEMBERSHIP_ROLE_GRANTED  SUCCESS retry=0 create=2026-12-30 10:03:25.742 publish=2026-12-30 10:04:28.080
+2026-12-30T10:04:28.762+08:00 INFO ... PlatformAuthorizationEventHandler : Verified platform event type=MEMBERSHIP_ROLE_GRANTED eventId=outbox-failure-replay-test-20261230 tenantId=1002 traceId=outbox-failure-replay-trace
+
+[Final state]
+hotel-platform /actuator/health HTTP 200; components db/redis/discovery/rocketMQ all UP.
+Restored Nacos max-retries=10; broker running; FAILED queue empty after replay.

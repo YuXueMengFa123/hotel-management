@@ -1,0 +1,56 @@
+## feature/init-04-infrastructure-base...origin/feature/init-04-infrastructure-base
+A  backend/hotel-services/hotel-inventory/src/test/java/com/ruoyi/hotel/inventory/HotelInventoryInfrastructureMechanismTest.java
+A  backend/hotel-services/hotel-inventory/src/test/resources/bootstrap.yml
+A  backend/hotel-services/hotel-member/src/test/java/com/ruoyi/hotel/member/HotelMemberInfrastructureMechanismTest.java
+A  backend/hotel-services/hotel-member/src/test/resources/bootstrap.yml
+A  backend/hotel-services/hotel-message/src/test/java/com/ruoyi/hotel/message/HotelMessageInfrastructureMechanismTest.java
+A  backend/hotel-services/hotel-message/src/test/resources/bootstrap.yml
+A  backend/hotel-services/hotel-order/src/test/java/com/ruoyi/hotel/order/HotelOrderInfrastructureMechanismTest.java
+A  backend/hotel-services/hotel-order/src/test/resources/bootstrap.yml
+A  backend/hotel-services/hotel-platform/src/main/java/com/ruoyi/hotel/platform/controller/InternalOutboxController.java
+M  backend/hotel-services/hotel-platform/src/main/java/com/ruoyi/hotel/platform/outbox/PlatformAuthorizationEventHandler.java
+D  backend/hotel-services/hotel-platform/src/main/java/com/ruoyi/hotel/platform/outbox/PlatformOutboxPublisher.java
+A  backend/hotel-services/hotel-platform/src/main/java/com/ruoyi/hotel/platform/outbox/PlatformRocketMqOutboxTransport.java
+D  backend/hotel-services/hotel-platform/src/main/java/com/ruoyi/hotel/platform/repository/OutboxEvent.java
+M  backend/hotel-services/hotel-platform/src/main/java/com/ruoyi/hotel/platform/repository/PlatformOutboxRepository.java
+A  backend/hotel-services/hotel-platform/src/test/java/com/ruoyi/hotel/platform/controller/InternalOutboxControllerTest.java
+M  backend/hotel-services/hotel-platform/src/test/java/com/ruoyi/hotel/platform/outbox/PlatformAuthorizationEventHandlerTest.java
+A  backend/hotel-services/hotel-product/src/test/java/com/ruoyi/hotel/product/HotelProductInfrastructureMechanismTest.java
+A  backend/hotel-services/hotel-product/src/test/resources/bootstrap.yml
+A  backend/hotel-services/hotel-trade/src/test/java/com/ruoyi/hotel/trade/HotelTradeInfrastructureMechanismTest.java
+A  backend/hotel-services/hotel-trade/src/test/resources/bootstrap.yml
+M  backend/ruoyi-common/ruoyi-common-core/src/main/java/com/ruoyi/common/core/config/HotelOutboxAutoConfiguration.java
+M  backend/ruoyi-common/ruoyi-common-core/src/main/java/com/ruoyi/common/core/outbox/HotelOutboxPublisher.java
+M  backend/ruoyi-common/ruoyi-common-core/src/main/java/com/ruoyi/common/core/outbox/HotelOutboxRepository.java
+A  backend/ruoyi-common/ruoyi-common-core/src/test/java/com/ruoyi/common/core/config/HotelOutboxAutoConfigurationTest.java
+M  backend/ruoyi-common/ruoyi-common-core/src/test/java/com/ruoyi/common/core/outbox/HotelOutboxPublisherTest.java
+M  backend/ruoyi-common/ruoyi-common-core/src/test/java/com/ruoyi/common/core/outbox/HotelOutboxRepositoryTest.java
+M  backend/ruoyi-common/ruoyi-common-redis/src/main/java/com/ruoyi/common/redis/service/HotelMqIdempotency.java
+M  backend/ruoyi-common/ruoyi-common-redis/src/test/java/com/ruoyi/common/redis/service/HotelMqIdempotencyTest.java
+A  backend/ruoyi-common/ruoyi-common-redis/src/test/java/com/ruoyi/common/redis/service/HotelRedisIntegrationTest.java
+M  deploy/local/.gitignore
+M  deploy/local/README.md
+A  deploy/local/init/mysql/01-ry-config.sql
+A  deploy/local/init/mysql/02-ry-cloud.sql
+A  deploy/local/init/mysql/03-hotel-data.sql
+A  deploy/local/init/mysql/99-create-app-accounts.sh
+M  deploy/local/nacos/configs/hotel-platform-dev.yml
+M  "docs/engineering/INIT-04-MQ\344\270\216Outbox\346\234\272\345\210\266\350\257\264\346\230\216.md"
+M  "docs/engineering/INIT-04-Redis\344\275\277\347\224\250\350\247\204\350\214\203.md"
+M  "docs/engineering/INIT-04-\345\205\254\345\205\261\347\273\204\344\273\266\344\275\277\347\224\250\350\257\264\346\230\216.md"
+M  "docs/engineering/INIT-04-\345\237\272\347\241\200\350\256\276\346\226\275\351\203\250\347\275\262\344\270\216\351\205\215\347\275\256\350\257\264\346\230\216.md"
+M  "docs/engineering/INIT-04-\345\256\236\346\226\275\345\237\272\347\272\277\344\270\216\350\256\276\350\256\241\345\267\256\345\274\202\346\240\270\351\252\214\346\212\245\345\221\212.md"
+M  "docs/engineering/INIT-04-\346\225\260\346\215\256\345\272\223\350\264\246\345\217\267\344\270\216\346\235\203\351\231\220\350\257\264\346\230\216.md"
+M  "docs/engineering/INIT-04-\346\265\213\350\257\225\344\270\216\345\256\211\345\205\250\346\243\200\346\237\245\346\212\245\345\221\212.md"
+M  "docs/engineering/INIT-04-\350\257\204\345\256\241\344\270\216\345\220\210\345\271\266\350\256\260\345\275\225.md"
+M  "docs/engineering/INIT-04-\351\230\266\346\256\265\351\252\214\346\224\266\346\212\245\345\221\212.md"
+A  docs/engineering/evidence/INIT-04/s4-04-clean-export-init.txt
+M  docs/engineering/evidence/INIT-04/s4-08-outbox-and-redis-tests.txt
+A  docs/engineering/evidence/INIT-04/s4-08-outbox-runtime-failure-replay.txt
+M  docs/engineering/evidence/INIT-04/s4-11-test-summary.txt
+ M docs/engineering/evidence/INIT-04/s4-12-git-diff-stat.txt
+M  docs/engineering/evidence/INIT-04/s4-12-secret-scan.txt
+deploy/local/init/mysql/01-ry-config.sql
+deploy/local/init/mysql/02-ry-cloud.sql
+deploy/local/init/mysql/03-hotel-data.sql
+deploy/local/init/mysql/99-create-app-accounts.sh

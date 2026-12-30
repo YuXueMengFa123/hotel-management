@@ -1,0 +1,4 @@
+INIT-04 review-remediation CI evidence (2026-12-30)
+head_sha=7442ed4283ecd285ded89d3c016584c2f75398a3
+run=52663628713 event=push name=backend-ci status=completed conclusion=success html=https://github.com/YuXueMengFa123/hotel-management/actions/runs/52663628713
+run=52663633582 event=pull_request name=backend-ci status=completed conclusion=success html=https://github.com/YuXueMengFa123/hotel-management/actions/runs/52663633582

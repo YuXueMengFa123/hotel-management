@@ -2,6 +2,9 @@ package com.ruoyi.hotel.platform.outbox;
 
 import java.time.Instant;
 import java.util.function.Consumer;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -11,6 +14,7 @@ import com.ruoyi.common.core.event.HotelEventVerifier;
 import com.ruoyi.common.core.tenant.PrincipalType;
 import com.ruoyi.common.core.tenant.TenantContext;
 import com.ruoyi.common.core.tenant.TenantContextHolder;
+import com.ruoyi.common.redis.service.HotelMqIdempotency;
 
 /**
  * 消费领域事件前先验签和校验来源白名单，再显式恢复 SERVICE 上下文；不依赖 MQ 线程自带状态。
@@ -22,9 +26,19 @@ public class PlatformAuthorizationEventHandler
 
     private final HotelEventVerifier verifier;
 
-    public PlatformAuthorizationEventHandler(HotelEventVerifier verifier)
+    private final ObjectProvider<HotelMqIdempotency> idempotencyProvider;
+
+    private final String consumerGroup;
+
+    @Autowired
+    public PlatformAuthorizationEventHandler(HotelEventVerifier verifier,
+            ObjectProvider<HotelMqIdempotency> idempotencyProvider,
+            @Value("${hotel.event.consumer-group:hotel-platform-consumer}") String consumerGroup)
     {
         this.verifier = verifier;
+        this.idempotencyProvider = idempotencyProvider;
+        this.consumerGroup = consumerGroup == null || consumerGroup.isBlank()
+                ? "hotel-platform-consumer" : consumerGroup;
     }
 
     public void handle(String signedEvent)
@@ -44,7 +58,21 @@ public class PlatformAuthorizationEventHandler
         MDC.put("traceId", event.traceId());
         try
         {
-            TenantContextHolder.runWith(context, () -> action.accept(event));
+            HotelMqIdempotency idempotency = idempotencyProvider == null ? null
+                    : idempotencyProvider.getIfAvailable();
+            if (idempotency == null)
+            {
+                throw new IllegalStateException("MQ 幂等组件不可用，拒绝消费平台事件 " + event.eventId());
+            }
+            TenantContextHolder.runWith(context, () -> {
+                boolean first = idempotency.executeOnce(consumerGroup, event.eventId(),
+                        () -> action.accept(event));
+                if (!first)
+                {
+                    log.info("Ignore duplicate platform event type={} eventId={} traceId={}",
+                            event.eventType(), event.eventId(), event.traceId());
+                }
+            });
         }
         finally
         {

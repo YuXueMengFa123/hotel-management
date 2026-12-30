@@ -1,0 +1,27 @@
+INIT-04 DB accounts / least privilege verification (2026-12-29)
+ruoyi_system own_schema_tables=31 cross_schema_probe=denied
+hotel_platform own_schema_tables=8 cross_schema_probe=denied
+hotel_merchant own_schema_tables=6 cross_schema_probe=denied
+hotel_product own_schema_tables=11 cross_schema_probe=denied
+hotel_inventory own_schema_tables=9 cross_schema_probe=denied
+hotel_order own_schema_tables=16 cross_schema_probe=denied
+hotel_trade own_schema_tables=13 cross_schema_probe=denied
+hotel_member own_schema_tables=9 cross_schema_probe=denied
+hotel_message own_schema_tables=6 cross_schema_probe=denied
+hotel_ops own_schema_tables=4 cross_schema_probe=denied
+hotel_nacos ry-config config_info accessible=True
+
+processlist users by schema:
+event_scheduler	NULL	1
+hotel_inventory	hotel_inventory	10
+hotel_member	hotel_member	10
+hotel_merchant	hotel_merchant	10
+hotel_message	hotel_message	10
+hotel_nacos	ry-config	2
+hotel_ops	hotel_ops	10
+hotel_order	hotel_order	10
+hotel_platform	hotel_platform	10
+hotel_product	hotel_product	10
+hotel_trade	hotel_trade	10
+root	NULL	1
+ruoyi_system	ry-cloud	5

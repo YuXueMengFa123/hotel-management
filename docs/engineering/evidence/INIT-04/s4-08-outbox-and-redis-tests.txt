@@ -1,0 +1,21 @@
+INIT-04 review-remediation automated test evidence (2026-12-30)
+Command: HOTEL_REDIS_INTEGRATION=true mvn -B -f backend/pom.xml clean package
+Full run: 235 tests, 0 failures, 0 errors, 0 skipped (log: evidence/s4-11-full-clean-package.log)
+
+[core/outbox]
+HotelOutboxAutoConfigurationTest: 3 passed (repository after JdbcTemplate/tx manager, publisher only when enabled and collaborators exist, absent DataSource harmless)
+HotelOutboxPublisherTest: 4 passed (sign+send+mark success, failure backoff, missing transport keeps PENDING, max retries marks FAILED)
+HotelOutboxRepositoryTest: 6 passed (insert/read/claim/retry/success, FAILED query/replay, concurrent claim unique within lease)
+[redis]
+HotelRedisKeyFactoryTest: 3 passed
+HotelMqIdempotencyTest: 6 passed (duplicate, failure unlock/retry, occupied lock, token Lua unlock, renewal/ownership, fail-closed)
+HotelRedisIntegrationTest: 7 passed against real local Redis 127.0.0.1:16379 (UTF-8 tenant isolation+TTL, concurrent duplicate+done marker, lock renewal beyond initial lease, business failure unlock/retry, stale owner cannot unlock, unavailable endpoints fail-closed without action, endpoint recovery executes once)
+[platform]
+InternalOutboxControllerTest: 2 passed (service-only permission, FAILED list/replay)
+PlatformAuthorizationEventHandlerTest: 3 passed (sign/tenant context handling, duplicate idempotency, fail-closed when idempotency absent)
+Platform full module: 29 passed
+[platform transport/runtime]
+PlatformRocketMqOutboxTransport verified by full build; platform runtime evidence in s4-08-outbox-runtime-failure-replay.txt.
+
+Concurrency test assertion: 4 threads claim 30 pending rows in batches of 5 within one lease window; claimed ids are unique and total 30.
+Real Redis recovery test assertion: unreachable endpoint 127.0.0.1:16399 first fails without executing the action; after a TCP forwarder to real Redis starts, the same idempotency instance executes once and the duplicate returns false.

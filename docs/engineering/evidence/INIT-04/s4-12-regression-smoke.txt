@@ -1,0 +1,7 @@
+login.code=200 tenant_id=1001 membership_id=2001
+getInfo.code=200 tenantId=1001 membershipId=2001
+tenantRole.code=200 tenantId=1001 roleId=3001
+RocketMQ broker TCP 10911=True
+True
+Redis PING=PONG
+PONG
