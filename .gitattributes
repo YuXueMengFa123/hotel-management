@@ -1,4 +1,6 @@
 # Shell scripts must stay LF so Linux containers can execute them on every checkout.
 *.sh text eol=lf
-# Raw CI evidence (logs, artifacts, hashes) must stay byte-for-byte identical on every checkout.
-docs/engineering/INIT-05/evidence/** -text
+# Raw CI evidence (logs, artifacts, hashes) must stay byte-for-byte identical on every checkout
+# and is opaque to text diff/whitespace checks; evidence READMEs remain reviewable as text diffs.
+docs/engineering/INIT-05/evidence/** -text -diff
+docs/engineering/INIT-05/evidence/**/README.md diff
