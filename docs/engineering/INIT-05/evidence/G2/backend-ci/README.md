@@ -1,4 +1,4 @@
-# INIT-05 G2 同次 push 的 backend-ci 失败记录
+# INIT-05 G2 backend-ci 失败记录与 G2-ISS-01 关闭说明
 
 > 归档日期：2026-12-31（Asia/Shanghai）｜分支：`feature/init-05-platform-base`｜提交：`a67964b00d116e55e47f03f64c30b105baf9dfd0`｜运行：`52914857946`
 
@@ -30,5 +30,7 @@
 
 ## 4. 处置状态
 
-- 登记为 **G2-ISS-01（OPEN）**：既有 `backend-ci` 对原始证据日志的空白检查误报；不阻断 G0-ISS-04 的前端 CI 闭环，但需在 G3/合并前明确处置（例如经批准让空白检查排除 `docs/engineering/INIT-05/evidence/**` 原始日志，或按证据变更流程规范日志并同步哈希/批准记录）。本次不为追求绿而擅自改动 G0 证据哈希或既有 `backend-ci.yml`。
-- 后续处置与复验记录写入 [G2 进度与证据索引](../../../G2-进度与证据索引.md)。
+- 首次失败后登记为 **G2-ISS-01（OPEN）**：既有 `backend-ci` 对原始证据日志的空白检查误报；不阻断 G0-ISS-04 的前端 CI 闭环。
+- **修复（提交 `433b44d`）**：根 `.gitattributes` 将 `docs/engineering/INIT-05/evidence/**` 设为 `-text -diff`，原始日志/产物不再进入文本 diff 与 `git diff --check` 空白检查；`evidence/**/README.md` 保留 `diff`，仍可文本审阅。**未改动任何证据文件字节、SHA-256 或 `backend-ci.yml`**；普通源码/文档的空白检查保持不变。
+- **远端复验通过（G2-ISS-01 CLOSED）**：修复提交 push 触发的 `backend-ci` run `52917377140`（job `163829059812`）为 `completed/success`，URL https://github.com/YuXueMengFa123/hotel-management/actions/runs/52917377140 ；静态空白检查、Maven validate、clean package、test、Verify nine service jars、上传构建日志与工件全部 success；同提交触发的 `frontend-ci` run `52917377137` 也为 `success`。
+- 本目录保留首次失败现场用于透明追溯，不删除或改写；本次无需改证据哈希或放宽到普通代码的检查规则。完整关闭记录见 [G2 进度与证据索引](../../../G2-进度与证据索引.md) §6。
