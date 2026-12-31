@@ -1,0 +1,17 @@
+{
+  "name": "frontend-ci-artifacts",
+  "artifact_id": 18308792862,
+  "size_in_bytes": 1988534,
+  "digest": "sha256:37f45fc6113fc97a300d095d2e21975ffab11a601cc8a1eec16784d4f166666e",
+  "archive_sha256": "37f45fc6113fc97a300d095d2e21975ffab11a601cc8a1eec16784d4f166666e",
+  "expired": false,
+  "file_count": 185,
+  "total_uncompressed_bytes": 4282934,
+  "logs_zip_sha256": "a64b1c7e94ceb90a097cdf43cdbc01481fca687a731e6b3c95cae896c59130be",
+  "dist_index_bytes": 5394,
+  "dist_index_sha256": "5e21127e026686ceca28f7db8f88c8f12bab85f31191b476190f5566e298aaed",
+  "build_log_bytes": 33364,
+  "build_log_sha256": "e35cb6f867c8ffb2ec8a13887a54ea8469a4c4ba30e78b33d4d13be87e757392",
+  "install_log_bytes": 1209,
+  "install_log_sha256": "3335191461321507e4102fbc96171bd8e691d45da40324773000158e3d75e9f6"
+}

@@ -1,0 +1,7 @@
+﻿2026-12-31T06:19:48.0073795Z Post job cleanup.
+2026-12-31T06:19:48.1354044Z (node:2493) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:19:48.1355172Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:19:48.1601720Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/hotel-management/hotel-management --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T06:19:48.5065173Z (node:2493) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T06:19:49.3179868Z Sent 63845774 of 63845774 (100.0%), 74.3 MBs/sec
+2026-12-31T06:19:49.4835521Z Cache saved with the key: node-cache-Linux-x64-npm-d6cba411dfe380807413ed413e1afdc5f8b4a55a37000531fe7c59bf5cd25702

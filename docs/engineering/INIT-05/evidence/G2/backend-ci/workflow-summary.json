@@ -1,0 +1,100 @@
+{
+  "run": {
+    "id": 52914857946,
+    "name": "backend-ci",
+    "display_title": "ci: 落地 INIT-05 G2 前端 CI 工作流并登记证据索引",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "a67964b00d116e55e47f03f64c30b105baf9dfd0",
+    "head_branch": "feature/init-05-platform-base",
+    "run_number": 61,
+    "run_attempt": 1,
+    "created_at": "2026-12-31T06:19:06Z",
+    "updated_at": "2026-12-31T06:19:24Z",
+    "html_url": "https://github.com/YuXueMengFa123/hotel-management/actions/runs/52914857946"
+  },
+  "jobs": [
+    {
+      "id": 163820788822,
+      "name": "backend-ci",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/YuXueMengFa123/hotel-management/actions/runs/52914857946/job/163820788822",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Setup Java 17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Static whitespace check (git diff --check)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "number": 5,
+          "name": "Maven validate (T3-01)",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 6,
+          "name": "Maven clean package (T3-01)",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 7,
+          "name": "Maven test (T3-01)",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 8,
+          "name": "Verify nine service jars",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 9,
+          "name": "Upload build logs and service artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Post Setup Java 17",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

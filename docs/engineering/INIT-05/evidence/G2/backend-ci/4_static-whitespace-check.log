@@ -1,0 +1,1118 @@
+﻿2026-12-31T06:19:19.1192271Z ##[group]Run set -euo pipefail
+2026-12-31T06:19:19.1192683Z [36;1mset -euo pipefail[0m
+2026-12-31T06:19:19.1192933Z [36;1mBASE_REF=""[0m
+2026-12-31T06:19:19.1193173Z [36;1mif [ -z "$BASE_REF" ]; then[0m
+2026-12-31T06:19:19.1193651Z [36;1m  BASE_REF="main"[0m
+2026-12-31T06:19:19.1193920Z [36;1mfi[0m
+2026-12-31T06:19:19.1194161Z [36;1mgit fetch --no-tags origin "$BASE_REF"[0m
+2026-12-31T06:19:19.1194510Z [36;1mBASE_SHA="$(git merge-base HEAD "origin/$BASE_REF")"[0m
+2026-12-31T06:19:19.1195012Z [36;1mmkdir -p build-logs[0m
+2026-12-31T06:19:19.1195370Z [36;1mgit diff --check "$BASE_SHA" HEAD 2>&1 | tee build-logs/t3-09-git-diff-check.log[0m
+2026-12-31T06:19:19.1234644Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:19:19.1235003Z env:
+2026-12-31T06:19:19.1235297Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-31T06:19:19.1235732Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-31T06:19:19.1236134Z ##[endgroup]
+2026-12-31T06:19:19.4704729Z From https://github.com/YuXueMengFa123/hotel-management
+2026-12-31T06:19:19.4705217Z  * branch            main       -> FETCH_HEAD
+2026-12-31T06:19:19.4962128Z docs/engineering/INIT-05/evidence/S5-01/frontend-baseline.log:218: trailing whitespace.
+2026-12-31T06:19:19.4963583Z +✨ [vite-plugin-compression]:algorithm=gzip - compressed file successfully: 
+2026-12-31T06:19:19.4964319Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:5: trailing whitespace.
+2026-12-31T06:19:19.4965002Z +[INFO] 
+2026-12-31T06:19:19.4965518Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:38: trailing whitespace.
+2026-12-31T06:19:19.4966178Z +[INFO] 
+2026-12-31T06:19:19.4966616Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:43: trailing whitespace.
+2026-12-31T06:19:19.4967134Z +[INFO] 
+2026-12-31T06:19:19.4967568Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:48: trailing whitespace.
+2026-12-31T06:19:19.4968102Z +[INFO] 
+2026-12-31T06:19:19.4968555Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:53: trailing whitespace.
+2026-12-31T06:19:19.4969077Z +[INFO] 
+2026-12-31T06:19:19.4969511Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:58: trailing whitespace.
+2026-12-31T06:19:19.4970069Z +[INFO] 
+2026-12-31T06:19:19.4970565Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:63: trailing whitespace.
+2026-12-31T06:19:19.4971171Z +[INFO] 
+2026-12-31T06:19:19.4971625Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:68: trailing whitespace.
+2026-12-31T06:19:19.4972145Z +[INFO] 
+2026-12-31T06:19:19.4972603Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:73: trailing whitespace.
+2026-12-31T06:19:19.4973143Z +[INFO] 
+2026-12-31T06:19:19.4973768Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:78: trailing whitespace.
+2026-12-31T06:19:19.4974305Z +[INFO] 
+2026-12-31T06:19:19.4974725Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:83: trailing whitespace.
+2026-12-31T06:19:19.4975258Z +[INFO] 
+2026-12-31T06:19:19.4975732Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:88: trailing whitespace.
+2026-12-31T06:19:19.4976260Z +[INFO] 
+2026-12-31T06:19:19.4976686Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:93: trailing whitespace.
+2026-12-31T06:19:19.4977270Z +[INFO] 
+2026-12-31T06:19:19.4977768Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:98: trailing whitespace.
+2026-12-31T06:19:19.4978368Z +[INFO] 
+2026-12-31T06:19:19.4978803Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:103: trailing whitespace.
+2026-12-31T06:19:19.4979328Z +[INFO] 
+2026-12-31T06:19:19.4979760Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:108: trailing whitespace.
+2026-12-31T06:19:19.4980281Z +[INFO] 
+2026-12-31T06:19:19.4980706Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:113: trailing whitespace.
+2026-12-31T06:19:19.4981227Z +[INFO] 
+2026-12-31T06:19:19.4981656Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:118: trailing whitespace.
+2026-12-31T06:19:19.4982521Z +[INFO] 
+2026-12-31T06:19:19.4982962Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:123: trailing whitespace.
+2026-12-31T06:19:19.4983648Z +[INFO] 
+2026-12-31T06:19:19.4984077Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:128: trailing whitespace.
+2026-12-31T06:19:19.4984612Z +[INFO] 
+2026-12-31T06:19:19.4985042Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:133: trailing whitespace.
+2026-12-31T06:19:19.4985783Z +[INFO] 
+2026-12-31T06:19:19.4986219Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:138: trailing whitespace.
+2026-12-31T06:19:19.4986752Z +[INFO] 
+2026-12-31T06:19:19.4987195Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:143: trailing whitespace.
+2026-12-31T06:19:19.4987733Z +[INFO] 
+2026-12-31T06:19:19.4988170Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:148: trailing whitespace.
+2026-12-31T06:19:19.4988707Z +[INFO] 
+2026-12-31T06:19:19.4989144Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:153: trailing whitespace.
+2026-12-31T06:19:19.4989687Z +[INFO] 
+2026-12-31T06:19:19.4990123Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:158: trailing whitespace.
+2026-12-31T06:19:19.4990649Z +[INFO] 
+2026-12-31T06:19:19.4991064Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:163: trailing whitespace.
+2026-12-31T06:19:19.4992033Z +[INFO] 
+2026-12-31T06:19:19.4992478Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:168: trailing whitespace.
+2026-12-31T06:19:19.4993021Z +[INFO] 
+2026-12-31T06:19:19.4993655Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:173: trailing whitespace.
+2026-12-31T06:19:19.4994184Z +[INFO] 
+2026-12-31T06:19:19.4994636Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:178: trailing whitespace.
+2026-12-31T06:19:19.4995166Z +[INFO] 
+2026-12-31T06:19:19.4995601Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:183: trailing whitespace.
+2026-12-31T06:19:19.4996151Z +[INFO] 
+2026-12-31T06:19:19.4996651Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:188: trailing whitespace.
+2026-12-31T06:19:19.4997196Z +[INFO] 
+2026-12-31T06:19:19.4997624Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:193: trailing whitespace.
+2026-12-31T06:19:19.4998180Z +[INFO] 
+2026-12-31T06:19:19.4998614Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:200: trailing whitespace.
+2026-12-31T06:19:19.4999141Z +[INFO] 
+2026-12-31T06:19:19.4999609Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:243: trailing whitespace.
+2026-12-31T06:19:19.5000133Z +[INFO] 
+2026-12-31T06:19:19.5000558Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:276: trailing whitespace.
+2026-12-31T06:19:19.5001085Z +[INFO] 
+2026-12-31T06:19:19.5001520Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:281: trailing whitespace.
+2026-12-31T06:19:19.5002098Z +[INFO] 
+2026-12-31T06:19:19.5002534Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:283: trailing whitespace.
+2026-12-31T06:19:19.5003076Z +[INFO] 
+2026-12-31T06:19:19.5003645Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:288: trailing whitespace.
+2026-12-31T06:19:19.5004187Z +[INFO] 
+2026-12-31T06:19:19.5004614Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:290: trailing whitespace.
+2026-12-31T06:19:19.5005149Z +[INFO] 
+2026-12-31T06:19:19.5005577Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:295: trailing whitespace.
+2026-12-31T06:19:19.5006125Z +[INFO] 
+2026-12-31T06:19:19.5006573Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:298: trailing whitespace.
+2026-12-31T06:19:19.5007104Z +[INFO] 
+2026-12-31T06:19:19.5007540Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:301: trailing whitespace.
+2026-12-31T06:19:19.5008064Z +[INFO] 
+2026-12-31T06:19:19.5008499Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:308: trailing whitespace.
+2026-12-31T06:19:19.5009037Z +[INFO] 
+2026-12-31T06:19:19.5009456Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:311: trailing whitespace.
+2026-12-31T06:19:19.5010195Z +[INFO] 
+2026-12-31T06:19:19.5010639Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:316: trailing whitespace.
+2026-12-31T06:19:19.5011188Z +[INFO] 
+2026-12-31T06:19:19.5011615Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:319: trailing whitespace.
+2026-12-31T06:19:19.5012150Z +[INFO] 
+2026-12-31T06:19:19.5012608Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:485: trailing whitespace.
+2026-12-31T06:19:19.5013348Z +[INFO] 
+2026-12-31T06:19:19.5013905Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:487: trailing whitespace.
+2026-12-31T06:19:19.5014469Z +[INFO] 
+2026-12-31T06:19:19.5014900Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:489: trailing whitespace.
+2026-12-31T06:19:19.5015436Z +[INFO] 
+2026-12-31T06:19:19.5015881Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:490: trailing whitespace.
+2026-12-31T06:19:19.5016417Z +[INFO] 
+2026-12-31T06:19:19.5016859Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:493: trailing whitespace.
+2026-12-31T06:19:19.5017404Z +[INFO] 
+2026-12-31T06:19:19.5017832Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:498: trailing whitespace.
+2026-12-31T06:19:19.5018367Z +[INFO] 
+2026-12-31T06:19:19.5018796Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:500: trailing whitespace.
+2026-12-31T06:19:19.5019324Z +[INFO] 
+2026-12-31T06:19:19.5019759Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:505: trailing whitespace.
+2026-12-31T06:19:19.5020303Z +[INFO] 
+2026-12-31T06:19:19.5020743Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:508: trailing whitespace.
+2026-12-31T06:19:19.5021274Z +[INFO] 
+2026-12-31T06:19:19.5021706Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:511: trailing whitespace.
+2026-12-31T06:19:19.5022241Z +[INFO] 
+2026-12-31T06:19:19.5022672Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:516: trailing whitespace.
+2026-12-31T06:19:19.5023273Z +[INFO] 
+2026-12-31T06:19:19.5023880Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:519: trailing whitespace.
+2026-12-31T06:19:19.5024479Z +[INFO] 
+2026-12-31T06:19:19.5024895Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:522: trailing whitespace.
+2026-12-31T06:19:19.5025472Z +[INFO] 
+2026-12-31T06:19:19.5025902Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:525: trailing whitespace.
+2026-12-31T06:19:19.5026444Z +[INFO] 
+2026-12-31T06:19:19.5026892Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:528: trailing whitespace.
+2026-12-31T06:19:19.5027420Z +[INFO] 
+2026-12-31T06:19:19.5027843Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:533: trailing whitespace.
+2026-12-31T06:19:19.5028372Z +[INFO] 
+2026-12-31T06:19:19.5028797Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:536: trailing whitespace.
+2026-12-31T06:19:19.5029329Z +[INFO] 
+2026-12-31T06:19:19.5029762Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:539: trailing whitespace.
+2026-12-31T06:19:19.5030313Z +[INFO] 
+2026-12-31T06:19:19.5030744Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:544: trailing whitespace.
+2026-12-31T06:19:19.5031278Z +[INFO] 
+2026-12-31T06:19:19.5031704Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:547: trailing whitespace.
+2026-12-31T06:19:19.5032230Z +[INFO] 
+2026-12-31T06:19:19.5032656Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:554: trailing whitespace.
+2026-12-31T06:19:19.5033188Z +[INFO] 
+2026-12-31T06:19:19.5033724Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:557: trailing whitespace.
+2026-12-31T06:19:19.5034258Z +[INFO] 
+2026-12-31T06:19:19.5034690Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:575: trailing whitespace.
+2026-12-31T06:19:19.5035220Z +[INFO] 
+2026-12-31T06:19:19.5035671Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:577: trailing whitespace.
+2026-12-31T06:19:19.5036278Z +[INFO] 
+2026-12-31T06:19:19.5036770Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:579: trailing whitespace.
+2026-12-31T06:19:19.5037490Z +[INFO] 
+2026-12-31T06:19:19.5037949Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:580: trailing whitespace.
+2026-12-31T06:19:19.5038522Z +[INFO] 
+2026-12-31T06:19:19.5038972Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:583: trailing whitespace.
+2026-12-31T06:19:19.5039552Z +[INFO] 
+2026-12-31T06:19:19.5039997Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:588: trailing whitespace.
+2026-12-31T06:19:19.5040693Z +[INFO] 
+2026-12-31T06:19:19.5041153Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:591: trailing whitespace.
+2026-12-31T06:19:19.5041673Z +[INFO] 
+2026-12-31T06:19:19.5042114Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:594: trailing whitespace.
+2026-12-31T06:19:19.5042637Z +[INFO] 
+2026-12-31T06:19:19.5043058Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:599: trailing whitespace.
+2026-12-31T06:19:19.5043694Z +[INFO] 
+2026-12-31T06:19:19.5044118Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:602: trailing whitespace.
+2026-12-31T06:19:19.5044679Z +[INFO] 
+2026-12-31T06:19:19.5045104Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:607: trailing whitespace.
+2026-12-31T06:19:19.5045637Z +[INFO] 
+2026-12-31T06:19:19.5046054Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:610: trailing whitespace.
+2026-12-31T06:19:19.5046578Z +[INFO] 
+2026-12-31T06:19:19.5047030Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:622: trailing whitespace.
+2026-12-31T06:19:19.5047549Z +[INFO] 
+2026-12-31T06:19:19.5047958Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:624: trailing whitespace.
+2026-12-31T06:19:19.5048480Z +[INFO] 
+2026-12-31T06:19:19.5048893Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:626: trailing whitespace.
+2026-12-31T06:19:19.5049373Z +[INFO] 
+2026-12-31T06:19:19.5049763Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:627: trailing whitespace.
+2026-12-31T06:19:19.5050252Z +[INFO] 
+2026-12-31T06:19:19.5050668Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:630: trailing whitespace.
+2026-12-31T06:19:19.5051163Z +[INFO] 
+2026-12-31T06:19:19.5051558Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:635: trailing whitespace.
+2026-12-31T06:19:19.5052043Z +[INFO] 
+2026-12-31T06:19:19.5052450Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:638: trailing whitespace.
+2026-12-31T06:19:19.5052934Z +[INFO] 
+2026-12-31T06:19:19.5053380Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:641: trailing whitespace.
+2026-12-31T06:19:19.5054056Z +[INFO] 
+2026-12-31T06:19:19.5054457Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:646: trailing whitespace.
+2026-12-31T06:19:19.5054947Z +[INFO] 
+2026-12-31T06:19:19.5055221Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:649: trailing whitespace.
+2026-12-31T06:19:19.5055541Z +[INFO] 
+2026-12-31T06:19:19.5055801Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:654: trailing whitespace.
+2026-12-31T06:19:19.5056124Z +[INFO] 
+2026-12-31T06:19:19.5056381Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:657: trailing whitespace.
+2026-12-31T06:19:19.5056704Z +[INFO] 
+2026-12-31T06:19:19.5056964Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:677: trailing whitespace.
+2026-12-31T06:19:19.5057274Z +[INFO] 
+2026-12-31T06:19:19.5057534Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:679: trailing whitespace.
+2026-12-31T06:19:19.5057871Z +[INFO] 
+2026-12-31T06:19:19.5058129Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:681: trailing whitespace.
+2026-12-31T06:19:19.5058442Z +[INFO] 
+2026-12-31T06:19:19.5058700Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:682: trailing whitespace.
+2026-12-31T06:19:19.5059015Z +[INFO] 
+2026-12-31T06:19:19.5059290Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:685: trailing whitespace.
+2026-12-31T06:19:19.5059615Z +[INFO] 
+2026-12-31T06:19:19.5059879Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:689: trailing whitespace.
+2026-12-31T06:19:19.5060356Z +[INFO] 
+2026-12-31T06:19:19.5060628Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:694: trailing whitespace.
+2026-12-31T06:19:19.5061008Z +[INFO] 
+2026-12-31T06:19:19.5061394Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:697: trailing whitespace.
+2026-12-31T06:19:19.5062091Z +[INFO] 
+2026-12-31T06:19:19.5062521Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:700: trailing whitespace.
+2026-12-31T06:19:19.5063249Z +[INFO] 
+2026-12-31T06:19:19.5063767Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:705: trailing whitespace.
+2026-12-31T06:19:19.5064101Z +[INFO] 
+2026-12-31T06:19:19.5064367Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:708: trailing whitespace.
+2026-12-31T06:19:19.5064688Z +[INFO] 
+2026-12-31T06:19:19.5064956Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:713: trailing whitespace.
+2026-12-31T06:19:19.5065269Z +[INFO] 
+2026-12-31T06:19:19.5065532Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:716: trailing whitespace.
+2026-12-31T06:19:19.5065861Z +[INFO] 
+2026-12-31T06:19:19.5066120Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:817: trailing whitespace.
+2026-12-31T06:19:19.5066432Z +[INFO] 
+2026-12-31T06:19:19.5066693Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:819: trailing whitespace.
+2026-12-31T06:19:19.5067004Z +[INFO] 
+2026-12-31T06:19:19.5067275Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:821: trailing whitespace.
+2026-12-31T06:19:19.5067592Z +[INFO] 
+2026-12-31T06:19:19.5067852Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:822: trailing whitespace.
+2026-12-31T06:19:19.5068165Z +[INFO] 
+2026-12-31T06:19:19.5068427Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:825: trailing whitespace.
+2026-12-31T06:19:19.5068740Z +[INFO] 
+2026-12-31T06:19:19.5068998Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:829: trailing whitespace.
+2026-12-31T06:19:19.5069307Z +[INFO] 
+2026-12-31T06:19:19.5069578Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:834: trailing whitespace.
+2026-12-31T06:19:19.5069892Z +[INFO] 
+2026-12-31T06:19:19.5070160Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:836: trailing whitespace.
+2026-12-31T06:19:19.5070474Z +[INFO] 
+2026-12-31T06:19:19.5070734Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:841: trailing whitespace.
+2026-12-31T06:19:19.5071055Z +[INFO] 
+2026-12-31T06:19:19.5071318Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:844: trailing whitespace.
+2026-12-31T06:19:19.5071633Z +[INFO] 
+2026-12-31T06:19:19.5071888Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:847: trailing whitespace.
+2026-12-31T06:19:19.5072201Z +[INFO] 
+2026-12-31T06:19:19.5072462Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:852: trailing whitespace.
+2026-12-31T06:19:19.5072779Z +[INFO] 
+2026-12-31T06:19:19.5073036Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:855: trailing whitespace.
+2026-12-31T06:19:19.5073356Z +[INFO] 
+2026-12-31T06:19:19.5073769Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:858: trailing whitespace.
+2026-12-31T06:19:19.5074090Z +[INFO] 
+2026-12-31T06:19:19.5074356Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:861: trailing whitespace.
+2026-12-31T06:19:19.5074679Z +[INFO] 
+2026-12-31T06:19:19.5074947Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:864: trailing whitespace.
+2026-12-31T06:19:19.5075275Z +[INFO] 
+2026-12-31T06:19:19.5075548Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:868: trailing whitespace.
+2026-12-31T06:19:19.5075866Z +[INFO] 
+2026-12-31T06:19:19.5076132Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:873: trailing whitespace.
+2026-12-31T06:19:19.5076447Z +[INFO] 
+2026-12-31T06:19:19.5076709Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:876: trailing whitespace.
+2026-12-31T06:19:19.5077025Z +[INFO] 
+2026-12-31T06:19:19.5077287Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:879: trailing whitespace.
+2026-12-31T06:19:19.5077738Z +[INFO] 
+2026-12-31T06:19:19.5077999Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:884: trailing whitespace.
+2026-12-31T06:19:19.5078312Z +[INFO] 
+2026-12-31T06:19:19.5078575Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:887: trailing whitespace.
+2026-12-31T06:19:19.5078896Z +[INFO] 
+2026-12-31T06:19:19.5079156Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:890: trailing whitespace.
+2026-12-31T06:19:19.5079582Z +[INFO] 
+2026-12-31T06:19:19.5079844Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:893: trailing whitespace.
+2026-12-31T06:19:19.5080162Z +[INFO] 
+2026-12-31T06:19:19.5080420Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:896: trailing whitespace.
+2026-12-31T06:19:19.5080732Z +[INFO] 
+2026-12-31T06:19:19.5080996Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:901: trailing whitespace.
+2026-12-31T06:19:19.5081314Z +[INFO] 
+2026-12-31T06:19:19.5081580Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:904: trailing whitespace.
+2026-12-31T06:19:19.5081904Z +[INFO] 
+2026-12-31T06:19:19.5082165Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:907: trailing whitespace.
+2026-12-31T06:19:19.5082475Z +[INFO] 
+2026-12-31T06:19:19.5082737Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:912: trailing whitespace.
+2026-12-31T06:19:19.5083050Z +[INFO] 
+2026-12-31T06:19:19.5083325Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:915: trailing whitespace.
+2026-12-31T06:19:19.5083815Z +[INFO] 
+2026-12-31T06:19:19.5084087Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:918: trailing whitespace.
+2026-12-31T06:19:19.5084409Z +[INFO] 
+2026-12-31T06:19:19.5084670Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:921: trailing whitespace.
+2026-12-31T06:19:19.5084993Z +[INFO] 
+2026-12-31T06:19:19.5085255Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:924: trailing whitespace.
+2026-12-31T06:19:19.5085570Z +[INFO] 
+2026-12-31T06:19:19.5085840Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:929: trailing whitespace.
+2026-12-31T06:19:19.5086152Z +[INFO] 
+2026-12-31T06:19:19.5086414Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:932: trailing whitespace.
+2026-12-31T06:19:19.5086726Z +[INFO] 
+2026-12-31T06:19:19.5086988Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:935: trailing whitespace.
+2026-12-31T06:19:19.5087320Z +[INFO] 
+2026-12-31T06:19:19.5087589Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:940: trailing whitespace.
+2026-12-31T06:19:19.5087914Z +[INFO] 
+2026-12-31T06:19:19.5088178Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:943: trailing whitespace.
+2026-12-31T06:19:19.5088490Z +[INFO] 
+2026-12-31T06:19:19.5088751Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:946: trailing whitespace.
+2026-12-31T06:19:19.5089075Z +[INFO] 
+2026-12-31T06:19:19.5089332Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:949: trailing whitespace.
+2026-12-31T06:19:19.5089650Z +[INFO] 
+2026-12-31T06:19:19.5089923Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:952: trailing whitespace.
+2026-12-31T06:19:19.5090236Z +[INFO] 
+2026-12-31T06:19:19.5090498Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:957: trailing whitespace.
+2026-12-31T06:19:19.5090810Z +[INFO] 
+2026-12-31T06:19:19.5091074Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:960: trailing whitespace.
+2026-12-31T06:19:19.5091393Z +[INFO] 
+2026-12-31T06:19:19.5091655Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:963: trailing whitespace.
+2026-12-31T06:19:19.5091967Z +[INFO] 
+2026-12-31T06:19:19.5092226Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:968: trailing whitespace.
+2026-12-31T06:19:19.5092539Z +[INFO] 
+2026-12-31T06:19:19.5092811Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:971: trailing whitespace.
+2026-12-31T06:19:19.5093128Z +[INFO] 
+2026-12-31T06:19:19.5093388Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:974: trailing whitespace.
+2026-12-31T06:19:19.5093995Z +[INFO] 
+2026-12-31T06:19:19.5094271Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:977: trailing whitespace.
+2026-12-31T06:19:19.5094591Z +[INFO] 
+2026-12-31T06:19:19.5094857Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:980: trailing whitespace.
+2026-12-31T06:19:19.5095173Z +[INFO] 
+2026-12-31T06:19:19.5095429Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:985: trailing whitespace.
+2026-12-31T06:19:19.5095866Z +[INFO] 
+2026-12-31T06:19:19.5096139Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:987: trailing whitespace.
+2026-12-31T06:19:19.5096460Z +[INFO] 
+2026-12-31T06:19:19.5096729Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:992: trailing whitespace.
+2026-12-31T06:19:19.5097041Z +[INFO] 
+2026-12-31T06:19:19.5097300Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:995: trailing whitespace.
+2026-12-31T06:19:19.5097616Z +[INFO] 
+2026-12-31T06:19:19.5097894Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:998: trailing whitespace.
+2026-12-31T06:19:19.5098228Z +[INFO] 
+2026-12-31T06:19:19.5098517Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1003: trailing whitespace.
+2026-12-31T06:19:19.5098852Z +[INFO] 
+2026-12-31T06:19:19.5099118Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1006: trailing whitespace.
+2026-12-31T06:19:19.5099430Z +[INFO] 
+2026-12-31T06:19:19.5099703Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1009: trailing whitespace.
+2026-12-31T06:19:19.5100021Z +[INFO] 
+2026-12-31T06:19:19.5100280Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1012: trailing whitespace.
+2026-12-31T06:19:19.5100593Z +[INFO] 
+2026-12-31T06:19:19.5100858Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1015: trailing whitespace.
+2026-12-31T06:19:19.5101174Z +[INFO] 
+2026-12-31T06:19:19.5101445Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1019: trailing whitespace.
+2026-12-31T06:19:19.5101768Z +[INFO] 
+2026-12-31T06:19:19.5102028Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1024: trailing whitespace.
+2026-12-31T06:19:19.5102347Z +[INFO] 
+2026-12-31T06:19:19.5102611Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1027: trailing whitespace.
+2026-12-31T06:19:19.5102925Z +[INFO] 
+2026-12-31T06:19:19.5103190Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1030: trailing whitespace.
+2026-12-31T06:19:19.5103697Z +[INFO] 
+2026-12-31T06:19:19.5103961Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1035: trailing whitespace.
+2026-12-31T06:19:19.5104290Z +[INFO] 
+2026-12-31T06:19:19.5104552Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1038: trailing whitespace.
+2026-12-31T06:19:19.5104866Z +[INFO] 
+2026-12-31T06:19:19.5122908Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1041: trailing whitespace.
+2026-12-31T06:19:19.5123389Z +[INFO] 
+2026-12-31T06:19:19.5123819Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1044: trailing whitespace.
+2026-12-31T06:19:19.5124183Z +[INFO] 
+2026-12-31T06:19:19.5124458Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1047: trailing whitespace.
+2026-12-31T06:19:19.5124776Z +[INFO] 
+2026-12-31T06:19:19.5125038Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1051: trailing whitespace.
+2026-12-31T06:19:19.5125355Z +[INFO] 
+2026-12-31T06:19:19.5125608Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1056: trailing whitespace.
+2026-12-31T06:19:19.5125937Z +[INFO] 
+2026-12-31T06:19:19.5126208Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1059: trailing whitespace.
+2026-12-31T06:19:19.5126524Z +[INFO] 
+2026-12-31T06:19:19.5126784Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1062: trailing whitespace.
+2026-12-31T06:19:19.5127095Z +[INFO] 
+2026-12-31T06:19:19.5127351Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1067: trailing whitespace.
+2026-12-31T06:19:19.5127660Z +[INFO] 
+2026-12-31T06:19:19.5127913Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1070: trailing whitespace.
+2026-12-31T06:19:19.5128412Z +[INFO] 
+2026-12-31T06:19:19.5128673Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1073: trailing whitespace.
+2026-12-31T06:19:19.5128982Z +[INFO] 
+2026-12-31T06:19:19.5129240Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1076: trailing whitespace.
+2026-12-31T06:19:19.5129551Z +[INFO] 
+2026-12-31T06:19:19.5129931Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1079: trailing whitespace.
+2026-12-31T06:19:19.5130245Z +[INFO] 
+2026-12-31T06:19:19.5130498Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1083: trailing whitespace.
+2026-12-31T06:19:19.5130809Z +[INFO] 
+2026-12-31T06:19:19.5131072Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1088: trailing whitespace.
+2026-12-31T06:19:19.5131377Z +[INFO] 
+2026-12-31T06:19:19.5131628Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1091: trailing whitespace.
+2026-12-31T06:19:19.5131935Z +[INFO] 
+2026-12-31T06:19:19.5132197Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1094: trailing whitespace.
+2026-12-31T06:19:19.5132507Z +[INFO] 
+2026-12-31T06:19:19.5132761Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1099: trailing whitespace.
+2026-12-31T06:19:19.5133069Z +[INFO] 
+2026-12-31T06:19:19.5133328Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1102: trailing whitespace.
+2026-12-31T06:19:19.5133784Z +[INFO] 
+2026-12-31T06:19:19.5134038Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1105: trailing whitespace.
+2026-12-31T06:19:19.5134349Z +[INFO] 
+2026-12-31T06:19:19.5134603Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1108: trailing whitespace.
+2026-12-31T06:19:19.5134915Z +[INFO] 
+2026-12-31T06:19:19.5135179Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1111: trailing whitespace.
+2026-12-31T06:19:19.5135491Z +[INFO] 
+2026-12-31T06:19:19.5135756Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1115: trailing whitespace.
+2026-12-31T06:19:19.5136088Z +[INFO] 
+2026-12-31T06:19:19.5136351Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1120: trailing whitespace.
+2026-12-31T06:19:19.5136683Z +[INFO] 
+2026-12-31T06:19:19.5136939Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1123: trailing whitespace.
+2026-12-31T06:19:19.5137249Z +[INFO] 
+2026-12-31T06:19:19.5137516Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1126: trailing whitespace.
+2026-12-31T06:19:19.5137844Z +[INFO] 
+2026-12-31T06:19:19.5138102Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1129: trailing whitespace.
+2026-12-31T06:19:19.5138417Z +[INFO] 
+2026-12-31T06:19:19.5138676Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1132: trailing whitespace.
+2026-12-31T06:19:19.5138987Z +[INFO] 
+2026-12-31T06:19:19.5139248Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1135: trailing whitespace.
+2026-12-31T06:19:19.5139555Z +[INFO] 
+2026-12-31T06:19:19.5139817Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1138: trailing whitespace.
+2026-12-31T06:19:19.5140142Z +[INFO] 
+2026-12-31T06:19:19.5140399Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1142: trailing whitespace.
+2026-12-31T06:19:19.5140712Z +[INFO] 
+2026-12-31T06:19:19.5140981Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1147: trailing whitespace.
+2026-12-31T06:19:19.5141297Z +[INFO] 
+2026-12-31T06:19:19.5141568Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1150: trailing whitespace.
+2026-12-31T06:19:19.5141883Z +[INFO] 
+2026-12-31T06:19:19.5142161Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1153: trailing whitespace.
+2026-12-31T06:19:19.5142475Z +[INFO] 
+2026-12-31T06:19:19.5142733Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1158: trailing whitespace.
+2026-12-31T06:19:19.5143133Z +[INFO] 
+2026-12-31T06:19:19.5143584Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1161: trailing whitespace.
+2026-12-31T06:19:19.5143944Z +[INFO] 
+2026-12-31T06:19:19.5144331Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1164: trailing whitespace.
+2026-12-31T06:19:19.5144641Z +[INFO] 
+2026-12-31T06:19:19.5144899Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1167: trailing whitespace.
+2026-12-31T06:19:19.5145217Z +[INFO] 
+2026-12-31T06:19:19.5145472Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1170: trailing whitespace.
+2026-12-31T06:19:19.5145898Z +[INFO] 
+2026-12-31T06:19:19.5146157Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1176: trailing whitespace.
+2026-12-31T06:19:19.5146467Z +[INFO] 
+2026-12-31T06:19:19.5146720Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1178: trailing whitespace.
+2026-12-31T06:19:19.5147029Z +[INFO] 
+2026-12-31T06:19:19.5147284Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1180: trailing whitespace.
+2026-12-31T06:19:19.5147599Z +[INFO] 
+2026-12-31T06:19:19.5147856Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1185: trailing whitespace.
+2026-12-31T06:19:19.5148188Z +[INFO] 
+2026-12-31T06:19:19.5148442Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1188: trailing whitespace.
+2026-12-31T06:19:19.5148751Z +[INFO] 
+2026-12-31T06:19:19.5149008Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1191: trailing whitespace.
+2026-12-31T06:19:19.5149316Z +[INFO] 
+2026-12-31T06:19:19.5149569Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1196: trailing whitespace.
+2026-12-31T06:19:19.5149885Z +[INFO] 
+2026-12-31T06:19:19.5150141Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1199: trailing whitespace.
+2026-12-31T06:19:19.5150450Z +[INFO] 
+2026-12-31T06:19:19.5150715Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1204: trailing whitespace.
+2026-12-31T06:19:19.5151024Z +[INFO] 
+2026-12-31T06:19:19.5151282Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1207: trailing whitespace.
+2026-12-31T06:19:19.5151595Z +[INFO] 
+2026-12-31T06:19:19.5151850Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1231: trailing whitespace.
+2026-12-31T06:19:19.5152168Z +[INFO] 
+2026-12-31T06:19:19.5152427Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1233: trailing whitespace.
+2026-12-31T06:19:19.5152739Z +[INFO] 
+2026-12-31T06:19:19.5153000Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1235: trailing whitespace.
+2026-12-31T06:19:19.5153316Z +[INFO] 
+2026-12-31T06:19:19.5153793Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1236: trailing whitespace.
+2026-12-31T06:19:19.5154145Z +[INFO] 
+2026-12-31T06:19:19.5154405Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1239: trailing whitespace.
+2026-12-31T06:19:19.5154735Z +[INFO] 
+2026-12-31T06:19:19.5154996Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1243: trailing whitespace.
+2026-12-31T06:19:19.5155305Z +[INFO] 
+2026-12-31T06:19:19.5155561Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1248: trailing whitespace.
+2026-12-31T06:19:19.5155872Z +[INFO] 
+2026-12-31T06:19:19.5156141Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1251: trailing whitespace.
+2026-12-31T06:19:19.5156454Z +[INFO] 
+2026-12-31T06:19:19.5156712Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1254: trailing whitespace.
+2026-12-31T06:19:19.5157024Z +[INFO] 
+2026-12-31T06:19:19.5157277Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1259: trailing whitespace.
+2026-12-31T06:19:19.5157586Z +[INFO] 
+2026-12-31T06:19:19.5157847Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1262: trailing whitespace.
+2026-12-31T06:19:19.5158157Z +[INFO] 
+2026-12-31T06:19:19.5158415Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1267: trailing whitespace.
+2026-12-31T06:19:19.5158743Z +[INFO] 
+2026-12-31T06:19:19.5159003Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1270: trailing whitespace.
+2026-12-31T06:19:19.5159317Z +[INFO] 
+2026-12-31T06:19:19.5159572Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1285: trailing whitespace.
+2026-12-31T06:19:19.5160022Z +[INFO] 
+2026-12-31T06:19:19.5160292Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1287: trailing whitespace.
+2026-12-31T06:19:19.5160610Z +[INFO] 
+2026-12-31T06:19:19.5160873Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1289: trailing whitespace.
+2026-12-31T06:19:19.5161198Z +[INFO] 
+2026-12-31T06:19:19.5161451Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1290: trailing whitespace.
+2026-12-31T06:19:19.5161884Z +[INFO] 
+2026-12-31T06:19:19.5162147Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1293: trailing whitespace.
+2026-12-31T06:19:19.5162461Z +[INFO] 
+2026-12-31T06:19:19.5162719Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1297: trailing whitespace.
+2026-12-31T06:19:19.5163031Z +[INFO] 
+2026-12-31T06:19:19.5163287Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1302: trailing whitespace.
+2026-12-31T06:19:19.5163696Z +[INFO] 
+2026-12-31T06:19:19.5163956Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1305: trailing whitespace.
+2026-12-31T06:19:19.5164280Z +[INFO] 
+2026-12-31T06:19:19.5164544Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1308: trailing whitespace.
+2026-12-31T06:19:19.5164853Z +[INFO] 
+2026-12-31T06:19:19.5165109Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1313: trailing whitespace.
+2026-12-31T06:19:19.5165415Z +[INFO] 
+2026-12-31T06:19:19.5165674Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1316: trailing whitespace.
+2026-12-31T06:19:19.5165989Z +[INFO] 
+2026-12-31T06:19:19.5166248Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1321: trailing whitespace.
+2026-12-31T06:19:19.5166559Z +[INFO] 
+2026-12-31T06:19:19.5166815Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1324: trailing whitespace.
+2026-12-31T06:19:19.5167146Z +[INFO] 
+2026-12-31T06:19:19.5167411Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1359: trailing whitespace.
+2026-12-31T06:19:19.5167722Z +[INFO] 
+2026-12-31T06:19:19.5167988Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1361: trailing whitespace.
+2026-12-31T06:19:19.5168296Z +[INFO] 
+2026-12-31T06:19:19.5168556Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1363: trailing whitespace.
+2026-12-31T06:19:19.5168867Z +[INFO] 
+2026-12-31T06:19:19.5169119Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1364: trailing whitespace.
+2026-12-31T06:19:19.5169427Z +[INFO] 
+2026-12-31T06:19:19.5169689Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1367: trailing whitespace.
+2026-12-31T06:19:19.5170000Z +[INFO] 
+2026-12-31T06:19:19.5170257Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1371: trailing whitespace.
+2026-12-31T06:19:19.5170566Z +[INFO] 
+2026-12-31T06:19:19.5170821Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1376: trailing whitespace.
+2026-12-31T06:19:19.5171126Z +[INFO] 
+2026-12-31T06:19:19.5171380Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1379: trailing whitespace.
+2026-12-31T06:19:19.5171700Z +[INFO] 
+2026-12-31T06:19:19.5171956Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1382: trailing whitespace.
+2026-12-31T06:19:19.5172268Z +[INFO] 
+2026-12-31T06:19:19.5172525Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1387: trailing whitespace.
+2026-12-31T06:19:19.5172835Z +[INFO] 
+2026-12-31T06:19:19.5173087Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1390: trailing whitespace.
+2026-12-31T06:19:19.5173492Z +[INFO] 
+2026-12-31T06:19:19.5173751Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1395: trailing whitespace.
+2026-12-31T06:19:19.5174062Z +[INFO] 
+2026-12-31T06:19:19.5174322Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1398: trailing whitespace.
+2026-12-31T06:19:19.5174635Z +[INFO] 
+2026-12-31T06:19:19.5174887Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1433: trailing whitespace.
+2026-12-31T06:19:19.5175198Z +[INFO] 
+2026-12-31T06:19:19.5175455Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1435: trailing whitespace.
+2026-12-31T06:19:19.5175901Z +[INFO] 
+2026-12-31T06:19:19.5176160Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1437: trailing whitespace.
+2026-12-31T06:19:19.5176478Z +[INFO] 
+2026-12-31T06:19:19.5176755Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1438: trailing whitespace.
+2026-12-31T06:19:19.5177086Z +[INFO] 
+2026-12-31T06:19:19.5177345Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1441: trailing whitespace.
+2026-12-31T06:19:19.5177769Z +[INFO] 
+2026-12-31T06:19:19.5178031Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1445: trailing whitespace.
+2026-12-31T06:19:19.5178347Z +[INFO] 
+2026-12-31T06:19:19.5178601Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1450: trailing whitespace.
+2026-12-31T06:19:19.5178913Z +[INFO] 
+2026-12-31T06:19:19.5179171Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1453: trailing whitespace.
+2026-12-31T06:19:19.5179476Z +[INFO] 
+2026-12-31T06:19:19.5179740Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1456: trailing whitespace.
+2026-12-31T06:19:19.5180076Z +[INFO] 
+2026-12-31T06:19:19.5180338Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1461: trailing whitespace.
+2026-12-31T06:19:19.5180655Z +[INFO] 
+2026-12-31T06:19:19.5180912Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1464: trailing whitespace.
+2026-12-31T06:19:19.5181222Z +[INFO] 
+2026-12-31T06:19:19.5181483Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1469: trailing whitespace.
+2026-12-31T06:19:19.5181793Z +[INFO] 
+2026-12-31T06:19:19.5182052Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1472: trailing whitespace.
+2026-12-31T06:19:19.5182363Z +[INFO] 
+2026-12-31T06:19:19.5182625Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1507: trailing whitespace.
+2026-12-31T06:19:19.5182934Z +[INFO] 
+2026-12-31T06:19:19.5183190Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1509: trailing whitespace.
+2026-12-31T06:19:19.5183609Z +[INFO] 
+2026-12-31T06:19:19.5183875Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1511: trailing whitespace.
+2026-12-31T06:19:19.5184183Z +[INFO] 
+2026-12-31T06:19:19.5184444Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1512: trailing whitespace.
+2026-12-31T06:19:19.5184751Z +[INFO] 
+2026-12-31T06:19:19.5185007Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1515: trailing whitespace.
+2026-12-31T06:19:19.5185331Z +[INFO] 
+2026-12-31T06:19:19.5185597Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1519: trailing whitespace.
+2026-12-31T06:19:19.5185920Z +[INFO] 
+2026-12-31T06:19:19.5186183Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1524: trailing whitespace.
+2026-12-31T06:19:19.5186499Z +[INFO] 
+2026-12-31T06:19:19.5186756Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1527: trailing whitespace.
+2026-12-31T06:19:19.5187067Z +[INFO] 
+2026-12-31T06:19:19.5187325Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1530: trailing whitespace.
+2026-12-31T06:19:19.5187644Z +[INFO] 
+2026-12-31T06:19:19.5187903Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1535: trailing whitespace.
+2026-12-31T06:19:19.5188218Z +[INFO] 
+2026-12-31T06:19:19.5188473Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1538: trailing whitespace.
+2026-12-31T06:19:19.5188789Z +[INFO] 
+2026-12-31T06:19:19.5189051Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1543: trailing whitespace.
+2026-12-31T06:19:19.5189369Z +[INFO] 
+2026-12-31T06:19:19.5189623Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1546: trailing whitespace.
+2026-12-31T06:19:19.5189937Z +[INFO] 
+2026-12-31T06:19:19.5190192Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1581: trailing whitespace.
+2026-12-31T06:19:19.5190506Z +[INFO] 
+2026-12-31T06:19:19.5190772Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1583: trailing whitespace.
+2026-12-31T06:19:19.5191085Z +[INFO] 
+2026-12-31T06:19:19.5191342Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1585: trailing whitespace.
+2026-12-31T06:19:19.5191779Z +[INFO] 
+2026-12-31T06:19:19.5192036Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1586: trailing whitespace.
+2026-12-31T06:19:19.5192348Z +[INFO] 
+2026-12-31T06:19:19.5192602Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1589: trailing whitespace.
+2026-12-31T06:19:19.5192918Z +[INFO] 
+2026-12-31T06:19:19.5193284Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1593: trailing whitespace.
+2026-12-31T06:19:19.5193723Z +[INFO] 
+2026-12-31T06:19:19.5194000Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1598: trailing whitespace.
+2026-12-31T06:19:19.5194324Z +[INFO] 
+2026-12-31T06:19:19.5194585Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1601: trailing whitespace.
+2026-12-31T06:19:19.5194894Z +[INFO] 
+2026-12-31T06:19:19.5195148Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1604: trailing whitespace.
+2026-12-31T06:19:19.5195457Z +[INFO] 
+2026-12-31T06:19:19.5195719Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1609: trailing whitespace.
+2026-12-31T06:19:19.5196028Z +[INFO] 
+2026-12-31T06:19:19.5196284Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1612: trailing whitespace.
+2026-12-31T06:19:19.5196601Z +[INFO] 
+2026-12-31T06:19:19.5196858Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1617: trailing whitespace.
+2026-12-31T06:19:19.5197172Z +[INFO] 
+2026-12-31T06:19:19.5197429Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1620: trailing whitespace.
+2026-12-31T06:19:19.5197737Z +[INFO] 
+2026-12-31T06:19:19.5197990Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1655: trailing whitespace.
+2026-12-31T06:19:19.5198302Z +[INFO] 
+2026-12-31T06:19:19.5198558Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1657: trailing whitespace.
+2026-12-31T06:19:19.5198869Z +[INFO] 
+2026-12-31T06:19:19.5199127Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1659: trailing whitespace.
+2026-12-31T06:19:19.5199444Z +[INFO] 
+2026-12-31T06:19:19.5199701Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1660: trailing whitespace.
+2026-12-31T06:19:19.5200012Z +[INFO] 
+2026-12-31T06:19:19.5200266Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1663: trailing whitespace.
+2026-12-31T06:19:19.5200577Z +[INFO] 
+2026-12-31T06:19:19.5200833Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1667: trailing whitespace.
+2026-12-31T06:19:19.5201150Z +[INFO] 
+2026-12-31T06:19:19.5201408Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1672: trailing whitespace.
+2026-12-31T06:19:19.5201724Z +[INFO] 
+2026-12-31T06:19:19.5201980Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1675: trailing whitespace.
+2026-12-31T06:19:19.5202289Z +[INFO] 
+2026-12-31T06:19:19.5202543Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1678: trailing whitespace.
+2026-12-31T06:19:19.5202852Z +[INFO] 
+2026-12-31T06:19:19.5203105Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1683: trailing whitespace.
+2026-12-31T06:19:19.5203509Z +[INFO] 
+2026-12-31T06:19:19.5203766Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1686: trailing whitespace.
+2026-12-31T06:19:19.5204081Z +[INFO] 
+2026-12-31T06:19:19.5204335Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1691: trailing whitespace.
+2026-12-31T06:19:19.5204658Z +[INFO] 
+2026-12-31T06:19:19.5204916Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1694: trailing whitespace.
+2026-12-31T06:19:19.5205232Z +[INFO] 
+2026-12-31T06:19:19.5205495Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1729: trailing whitespace.
+2026-12-31T06:19:19.5205804Z +[INFO] 
+2026-12-31T06:19:19.5206057Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1731: trailing whitespace.
+2026-12-31T06:19:19.5206369Z +[INFO] 
+2026-12-31T06:19:19.5206626Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1733: trailing whitespace.
+2026-12-31T06:19:19.5206935Z +[INFO] 
+2026-12-31T06:19:19.5207315Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1734: trailing whitespace.
+2026-12-31T06:19:19.5207632Z +[INFO] 
+2026-12-31T06:19:19.5207888Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1737: trailing whitespace.
+2026-12-31T06:19:19.5208201Z +[INFO] 
+2026-12-31T06:19:19.5208470Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1741: trailing whitespace.
+2026-12-31T06:19:19.5208798Z +[INFO] 
+2026-12-31T06:19:19.5209210Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1746: trailing whitespace.
+2026-12-31T06:19:19.5209532Z +[INFO] 
+2026-12-31T06:19:19.5209787Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1749: trailing whitespace.
+2026-12-31T06:19:19.5210101Z +[INFO] 
+2026-12-31T06:19:19.5210368Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1752: trailing whitespace.
+2026-12-31T06:19:19.5210680Z +[INFO] 
+2026-12-31T06:19:19.5210935Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1757: trailing whitespace.
+2026-12-31T06:19:19.5211256Z +[INFO] 
+2026-12-31T06:19:19.5211510Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1760: trailing whitespace.
+2026-12-31T06:19:19.5211823Z +[INFO] 
+2026-12-31T06:19:19.5212081Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1765: trailing whitespace.
+2026-12-31T06:19:19.5212393Z +[INFO] 
+2026-12-31T06:19:19.5212651Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1768: trailing whitespace.
+2026-12-31T06:19:19.5212989Z +[INFO] 
+2026-12-31T06:19:19.5213249Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1782: trailing whitespace.
+2026-12-31T06:19:19.5213652Z +[INFO] 
+2026-12-31T06:19:19.5213920Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1784: trailing whitespace.
+2026-12-31T06:19:19.5214233Z +[INFO] 
+2026-12-31T06:19:19.5214489Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1786: trailing whitespace.
+2026-12-31T06:19:19.5214803Z +[INFO] 
+2026-12-31T06:19:19.5215058Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1787: trailing whitespace.
+2026-12-31T06:19:19.5215383Z +[INFO] 
+2026-12-31T06:19:19.5215636Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1790: trailing whitespace.
+2026-12-31T06:19:19.5215952Z +[INFO] 
+2026-12-31T06:19:19.5216212Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1796: trailing whitespace.
+2026-12-31T06:19:19.5216524Z +[INFO] 
+2026-12-31T06:19:19.5216779Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1839: trailing whitespace.
+2026-12-31T06:19:19.5217099Z +[INFO] 
+2026-12-31T06:19:19.5217357Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1872: trailing whitespace.
+2026-12-31T06:19:19.5217668Z +[INFO] 
+2026-12-31T06:19:19.5217926Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1877: trailing whitespace.
+2026-12-31T06:19:19.5218236Z +[INFO] 
+2026-12-31T06:19:19.5218502Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1882: trailing whitespace.
+2026-12-31T06:19:19.5218814Z +[INFO] 
+2026-12-31T06:19:19.5219075Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1887: trailing whitespace.
+2026-12-31T06:19:19.5219398Z +[INFO] 
+2026-12-31T06:19:19.5219661Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1890: trailing whitespace.
+2026-12-31T06:19:19.5219972Z +[INFO] 
+2026-12-31T06:19:19.5220229Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1893: trailing whitespace.
+2026-12-31T06:19:19.5220539Z +[INFO] 
+2026-12-31T06:19:19.5220809Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1896: trailing whitespace.
+2026-12-31T06:19:19.5221125Z +[INFO] 
+2026-12-31T06:19:19.5221386Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1899: trailing whitespace.
+2026-12-31T06:19:19.5221697Z +[INFO] 
+2026-12-31T06:19:19.5221954Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:1902: trailing whitespace.
+2026-12-31T06:19:19.5222268Z +[INFO] 
+2026-12-31T06:19:19.5222525Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2068: trailing whitespace.
+2026-12-31T06:19:19.5222996Z +[INFO] 
+2026-12-31T06:19:19.5223265Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2070: trailing whitespace.
+2026-12-31T06:19:19.5223675Z +[INFO] 
+2026-12-31T06:19:19.5223939Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2072: trailing whitespace.
+2026-12-31T06:19:19.5224268Z +[INFO] 
+2026-12-31T06:19:19.5224529Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2073: trailing whitespace.
+2026-12-31T06:19:19.5224954Z +[INFO] 
+2026-12-31T06:19:19.5225214Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2078: trailing whitespace.
+2026-12-31T06:19:19.5225523Z +[INFO] 
+2026-12-31T06:19:19.5225781Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2083: trailing whitespace.
+2026-12-31T06:19:19.5226095Z +[INFO] 
+2026-12-31T06:19:19.5226354Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2086: trailing whitespace.
+2026-12-31T06:19:19.5226661Z +[INFO] 
+2026-12-31T06:19:19.5226923Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2089: trailing whitespace.
+2026-12-31T06:19:19.5227237Z +[INFO] 
+2026-12-31T06:19:19.5227494Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2092: trailing whitespace.
+2026-12-31T06:19:19.5227807Z +[INFO] 
+2026-12-31T06:19:19.5228064Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2095: trailing whitespace.
+2026-12-31T06:19:19.5228373Z +[INFO] 
+2026-12-31T06:19:19.5228629Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2098: trailing whitespace.
+2026-12-31T06:19:19.5228947Z +[INFO] 
+2026-12-31T06:19:19.5229203Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2103: trailing whitespace.
+2026-12-31T06:19:19.5229525Z +[INFO] 
+2026-12-31T06:19:19.5229784Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2106: trailing whitespace.
+2026-12-31T06:19:19.5230093Z +[INFO] 
+2026-12-31T06:19:19.5230351Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2109: trailing whitespace.
+2026-12-31T06:19:19.5230661Z +[INFO] 
+2026-12-31T06:19:19.5230915Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2112: trailing whitespace.
+2026-12-31T06:19:19.5231235Z +[INFO] 
+2026-12-31T06:19:19.5231493Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2115: trailing whitespace.
+2026-12-31T06:19:19.5231803Z +[INFO] 
+2026-12-31T06:19:19.5232058Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2118: trailing whitespace.
+2026-12-31T06:19:19.5232376Z +[INFO] 
+2026-12-31T06:19:19.5232640Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2136: trailing whitespace.
+2026-12-31T06:19:19.5232952Z +[INFO] 
+2026-12-31T06:19:19.5233213Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2138: trailing whitespace.
+2026-12-31T06:19:19.5233649Z +[INFO] 
+2026-12-31T06:19:19.5233929Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2140: trailing whitespace.
+2026-12-31T06:19:19.5234254Z +[INFO] 
+2026-12-31T06:19:19.5234518Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2141: trailing whitespace.
+2026-12-31T06:19:19.5234838Z +[INFO] 
+2026-12-31T06:19:19.5235116Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2146: trailing whitespace.
+2026-12-31T06:19:19.5235431Z +[INFO] 
+2026-12-31T06:19:19.5235691Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2149: trailing whitespace.
+2026-12-31T06:19:19.5236004Z +[INFO] 
+2026-12-31T06:19:19.5236265Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2152: trailing whitespace.
+2026-12-31T06:19:19.5236585Z +[INFO] 
+2026-12-31T06:19:19.5236846Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2155: trailing whitespace.
+2026-12-31T06:19:19.5237154Z +[INFO] 
+2026-12-31T06:19:19.5237409Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2158: trailing whitespace.
+2026-12-31T06:19:19.5237744Z +[INFO] 
+2026-12-31T06:19:19.5238006Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2161: trailing whitespace.
+2026-12-31T06:19:19.5238313Z +[INFO] 
+2026-12-31T06:19:19.5238571Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2173: trailing whitespace.
+2026-12-31T06:19:19.5239011Z +[INFO] 
+2026-12-31T06:19:19.5239266Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2175: trailing whitespace.
+2026-12-31T06:19:19.5239578Z +[INFO] 
+2026-12-31T06:19:19.5239837Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2177: trailing whitespace.
+2026-12-31T06:19:19.5240151Z +[INFO] 
+2026-12-31T06:19:19.5240411Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2178: trailing whitespace.
+2026-12-31T06:19:19.5240832Z +[INFO] 
+2026-12-31T06:19:19.5241090Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2183: trailing whitespace.
+2026-12-31T06:19:19.5241401Z +[INFO] 
+2026-12-31T06:19:19.5241660Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2186: trailing whitespace.
+2026-12-31T06:19:19.5241971Z +[INFO] 
+2026-12-31T06:19:19.5242238Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2189: trailing whitespace.
+2026-12-31T06:19:19.5242555Z +[INFO] 
+2026-12-31T06:19:19.5242814Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2192: trailing whitespace.
+2026-12-31T06:19:19.5243134Z +[INFO] 
+2026-12-31T06:19:19.5243399Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2195: trailing whitespace.
+2026-12-31T06:19:19.5243835Z +[INFO] 
+2026-12-31T06:19:19.5244095Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2198: trailing whitespace.
+2026-12-31T06:19:19.5244412Z +[INFO] 
+2026-12-31T06:19:19.5244677Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2218: trailing whitespace.
+2026-12-31T06:19:19.5244990Z +[INFO] 
+2026-12-31T06:19:19.5245248Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2220: trailing whitespace.
+2026-12-31T06:19:19.5245558Z +[INFO] 
+2026-12-31T06:19:19.5245821Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2222: trailing whitespace.
+2026-12-31T06:19:19.5246141Z +[INFO] 
+2026-12-31T06:19:19.5246399Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2223: trailing whitespace.
+2026-12-31T06:19:19.5246707Z +[INFO] 
+2026-12-31T06:19:19.5246981Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2228: trailing whitespace.
+2026-12-31T06:19:19.5247301Z +[INFO] 
+2026-12-31T06:19:19.5247566Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2231: trailing whitespace.
+2026-12-31T06:19:19.5247881Z +[INFO] 
+2026-12-31T06:19:19.5248137Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2234: trailing whitespace.
+2026-12-31T06:19:19.5248454Z +[INFO] 
+2026-12-31T06:19:19.5248711Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2237: trailing whitespace.
+2026-12-31T06:19:19.5249032Z +[INFO] 
+2026-12-31T06:19:19.5249288Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2240: trailing whitespace.
+2026-12-31T06:19:19.5249598Z +[INFO] 
+2026-12-31T06:19:19.5249870Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2243: trailing whitespace.
+2026-12-31T06:19:19.5250190Z +[INFO] 
+2026-12-31T06:19:19.5250455Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2344: trailing whitespace.
+2026-12-31T06:19:19.5250778Z +[INFO] 
+2026-12-31T06:19:19.5251045Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2346: trailing whitespace.
+2026-12-31T06:19:19.5251362Z +[INFO] 
+2026-12-31T06:19:19.5251628Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2348: trailing whitespace.
+2026-12-31T06:19:19.5251937Z +[INFO] 
+2026-12-31T06:19:19.5252193Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2349: trailing whitespace.
+2026-12-31T06:19:19.5252513Z +[INFO] 
+2026-12-31T06:19:19.5252772Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2354: trailing whitespace.
+2026-12-31T06:19:19.5253080Z +[INFO] 
+2026-12-31T06:19:19.5253340Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2359: trailing whitespace.
+2026-12-31T06:19:19.5253756Z +[INFO] 
+2026-12-31T06:19:19.5254031Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2362: trailing whitespace.
+2026-12-31T06:19:19.5254355Z +[INFO] 
+2026-12-31T06:19:19.5254620Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2365: trailing whitespace.
+2026-12-31T06:19:19.5255151Z +[INFO] 
+2026-12-31T06:19:19.5255411Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2368: trailing whitespace.
+2026-12-31T06:19:19.5255723Z +[INFO] 
+2026-12-31T06:19:19.5255981Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2371: trailing whitespace.
+2026-12-31T06:19:19.5256297Z +[INFO] 
+2026-12-31T06:19:19.5256554Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2374: trailing whitespace.
+2026-12-31T06:19:19.5256980Z +[INFO] 
+2026-12-31T06:19:19.5257237Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2379: trailing whitespace.
+2026-12-31T06:19:19.5257554Z +[INFO] 
+2026-12-31T06:19:19.5257814Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2382: trailing whitespace.
+2026-12-31T06:19:19.5258124Z +[INFO] 
+2026-12-31T06:19:19.5258384Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2385: trailing whitespace.
+2026-12-31T06:19:19.5258699Z +[INFO] 
+2026-12-31T06:19:19.5258964Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2388: trailing whitespace.
+2026-12-31T06:19:19.5259278Z +[INFO] 
+2026-12-31T06:19:19.5259537Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2391: trailing whitespace.
+2026-12-31T06:19:19.5259847Z +[INFO] 
+2026-12-31T06:19:19.5260111Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2394: trailing whitespace.
+2026-12-31T06:19:19.5260421Z +[INFO] 
+2026-12-31T06:19:19.5260689Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2399: trailing whitespace.
+2026-12-31T06:19:19.5261006Z +[INFO] 
+2026-12-31T06:19:19.5261264Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2402: trailing whitespace.
+2026-12-31T06:19:19.5261579Z +[INFO] 
+2026-12-31T06:19:19.5261840Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2405: trailing whitespace.
+2026-12-31T06:19:19.5262154Z +[INFO] 
+2026-12-31T06:19:19.5262415Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2408: trailing whitespace.
+2026-12-31T06:19:19.5262752Z +[INFO] 
+2026-12-31T06:19:19.5263013Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2411: trailing whitespace.
+2026-12-31T06:19:19.5263322Z +[INFO] 
+2026-12-31T06:19:19.5263667Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2414: trailing whitespace.
+2026-12-31T06:19:19.5263982Z +[INFO] 
+2026-12-31T06:19:19.5264238Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2419: trailing whitespace.
+2026-12-31T06:19:19.5264559Z +[INFO] 
+2026-12-31T06:19:19.5264823Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2422: trailing whitespace.
+2026-12-31T06:19:19.5265137Z +[INFO] 
+2026-12-31T06:19:19.5265397Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2425: trailing whitespace.
+2026-12-31T06:19:19.5265715Z +[INFO] 
+2026-12-31T06:19:19.5265971Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2428: trailing whitespace.
+2026-12-31T06:19:19.5266282Z +[INFO] 
+2026-12-31T06:19:19.5266542Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2431: trailing whitespace.
+2026-12-31T06:19:19.5266866Z +[INFO] 
+2026-12-31T06:19:19.5267125Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2434: trailing whitespace.
+2026-12-31T06:19:19.5267439Z +[INFO] 
+2026-12-31T06:19:19.5267693Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2439: trailing whitespace.
+2026-12-31T06:19:19.5268004Z +[INFO] 
+2026-12-31T06:19:19.5268270Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2442: trailing whitespace.
+2026-12-31T06:19:19.5268584Z +[INFO] 
+2026-12-31T06:19:19.5268838Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2445: trailing whitespace.
+2026-12-31T06:19:19.5269147Z +[INFO] 
+2026-12-31T06:19:19.5269401Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2448: trailing whitespace.
+2026-12-31T06:19:19.5269713Z +[INFO] 
+2026-12-31T06:19:19.5269965Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2451: trailing whitespace.
+2026-12-31T06:19:19.5270279Z +[INFO] 
+2026-12-31T06:19:19.5270544Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2454: trailing whitespace.
+2026-12-31T06:19:19.5270985Z +[INFO] 
+2026-12-31T06:19:19.5271248Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2459: trailing whitespace.
+2026-12-31T06:19:19.5271559Z +[INFO] 
+2026-12-31T06:19:19.5271817Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2464: trailing whitespace.
+2026-12-31T06:19:19.5272132Z +[INFO] 
+2026-12-31T06:19:19.5272501Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2467: trailing whitespace.
+2026-12-31T06:19:19.5272817Z +[INFO] 
+2026-12-31T06:19:19.5273075Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2470: trailing whitespace.
+2026-12-31T06:19:19.5273385Z +[INFO] 
+2026-12-31T06:19:19.5273743Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2473: trailing whitespace.
+2026-12-31T06:19:19.5274067Z +[INFO] 
+2026-12-31T06:19:19.5274328Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2476: trailing whitespace.
+2026-12-31T06:19:19.5274654Z +[INFO] 
+2026-12-31T06:19:19.5274918Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2479: trailing whitespace.
+2026-12-31T06:19:19.5275230Z +[INFO] 
+2026-12-31T06:19:19.5275492Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2484: trailing whitespace.
+2026-12-31T06:19:19.5275807Z +[INFO] 
+2026-12-31T06:19:19.5276064Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2487: trailing whitespace.
+2026-12-31T06:19:19.5276386Z +[INFO] 
+2026-12-31T06:19:19.5276649Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2490: trailing whitespace.
+2026-12-31T06:19:19.5276958Z +[INFO] 
+2026-12-31T06:19:19.5277215Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2493: trailing whitespace.
+2026-12-31T06:19:19.5277526Z +[INFO] 
+2026-12-31T06:19:19.5277780Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2496: trailing whitespace.
+2026-12-31T06:19:19.5278085Z +[INFO] 
+2026-12-31T06:19:19.5278346Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2499: trailing whitespace.
+2026-12-31T06:19:19.5278668Z +[INFO] 
+2026-12-31T06:19:19.5278929Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2504: trailing whitespace.
+2026-12-31T06:19:19.5279246Z +[INFO] 
+2026-12-31T06:19:19.5279513Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2507: trailing whitespace.
+2026-12-31T06:19:19.5279829Z +[INFO] 
+2026-12-31T06:19:19.5280087Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2512: trailing whitespace.
+2026-12-31T06:19:19.5280409Z +[INFO] 
+2026-12-31T06:19:19.5280674Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2515: trailing whitespace.
+2026-12-31T06:19:19.5280988Z +[INFO] 
+2026-12-31T06:19:19.5281244Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2518: trailing whitespace.
+2026-12-31T06:19:19.5281554Z +[INFO] 
+2026-12-31T06:19:19.5281810Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2521: trailing whitespace.
+2026-12-31T06:19:19.5282129Z +[INFO] 
+2026-12-31T06:19:19.5282384Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2526: trailing whitespace.
+2026-12-31T06:19:19.5282700Z +[INFO] 
+2026-12-31T06:19:19.5282959Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2529: trailing whitespace.
+2026-12-31T06:19:19.5283271Z +[INFO] 
+2026-12-31T06:19:19.5283614Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2532: trailing whitespace.
+2026-12-31T06:19:19.5283932Z +[INFO] 
+2026-12-31T06:19:19.5284201Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2535: trailing whitespace.
+2026-12-31T06:19:19.5284511Z +[INFO] 
+2026-12-31T06:19:19.5284771Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2538: trailing whitespace.
+2026-12-31T06:19:19.5285093Z +[INFO] 
+2026-12-31T06:19:19.5285353Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2541: trailing whitespace.
+2026-12-31T06:19:19.5285664Z +[INFO] 
+2026-12-31T06:19:19.5285927Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2546: trailing whitespace.
+2026-12-31T06:19:19.5286237Z +[INFO] 
+2026-12-31T06:19:19.5286616Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2549: trailing whitespace.
+2026-12-31T06:19:19.5286937Z +[INFO] 
+2026-12-31T06:19:19.5287204Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2552: trailing whitespace.
+2026-12-31T06:19:19.5287525Z +[INFO] 
+2026-12-31T06:19:19.5287796Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2555: trailing whitespace.
+2026-12-31T06:19:19.5288226Z +[INFO] 
+2026-12-31T06:19:19.5288491Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2558: trailing whitespace.
+2026-12-31T06:19:19.5288807Z +[INFO] 
+2026-12-31T06:19:19.5289070Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2561: trailing whitespace.
+2026-12-31T06:19:19.5289382Z +[INFO] 
+2026-12-31T06:19:19.5289643Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2566: trailing whitespace.
+2026-12-31T06:19:19.5289955Z +[INFO] 
+2026-12-31T06:19:19.5290206Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2569: trailing whitespace.
+2026-12-31T06:19:19.5290533Z +[INFO] 
+2026-12-31T06:19:19.5290791Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2572: trailing whitespace.
+2026-12-31T06:19:19.5291102Z +[INFO] 
+2026-12-31T06:19:19.5291360Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2575: trailing whitespace.
+2026-12-31T06:19:19.5291674Z +[INFO] 
+2026-12-31T06:19:19.5291930Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2578: trailing whitespace.
+2026-12-31T06:19:19.5292249Z +[INFO] 
+2026-12-31T06:19:19.5292508Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2581: trailing whitespace.
+2026-12-31T06:19:19.5292817Z +[INFO] 
+2026-12-31T06:19:19.5293076Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2586: trailing whitespace.
+2026-12-31T06:19:19.5293396Z +[INFO] 
+2026-12-31T06:19:19.5293744Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2592: trailing whitespace.
+2026-12-31T06:19:19.5294060Z +[INFO] 
+2026-12-31T06:19:19.5294319Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2595: trailing whitespace.
+2026-12-31T06:19:19.5294643Z +[INFO] 
+2026-12-31T06:19:19.5294902Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2598: trailing whitespace.
+2026-12-31T06:19:19.5295214Z +[INFO] 
+2026-12-31T06:19:19.5295474Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2601: trailing whitespace.
+2026-12-31T06:19:19.5295937Z +[INFO] 
+2026-12-31T06:19:19.5296225Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2604: trailing whitespace.
+2026-12-31T06:19:19.5296550Z +[INFO] 
+2026-12-31T06:19:19.5296809Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2607: trailing whitespace.
+2026-12-31T06:19:19.5297123Z +[INFO] 
+2026-12-31T06:19:19.5297383Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2631: trailing whitespace.
+2026-12-31T06:19:19.5297696Z +[INFO] 
+2026-12-31T06:19:19.5297955Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2633: trailing whitespace.
+2026-12-31T06:19:19.5298267Z +[INFO] 
+2026-12-31T06:19:19.5298531Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2635: trailing whitespace.
+2026-12-31T06:19:19.5298852Z +[INFO] 
+2026-12-31T06:19:19.5299110Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2636: trailing whitespace.
+2026-12-31T06:19:19.5299420Z +[INFO] 
+2026-12-31T06:19:19.5299681Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2641: trailing whitespace.
+2026-12-31T06:19:19.5299998Z +[INFO] 
+2026-12-31T06:19:19.5300257Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2644: trailing whitespace.
+2026-12-31T06:19:19.5300566Z +[INFO] 
+2026-12-31T06:19:19.5300826Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2647: trailing whitespace.
+2026-12-31T06:19:19.5301133Z +[INFO] 
+2026-12-31T06:19:19.5301398Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2650: trailing whitespace.
+2026-12-31T06:19:19.5301712Z +[INFO] 
+2026-12-31T06:19:19.5301980Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2653: trailing whitespace.
+2026-12-31T06:19:19.5302432Z +[INFO] 
+2026-12-31T06:19:19.5302706Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2656: trailing whitespace.
+2026-12-31T06:19:19.5303025Z +[INFO] 
+2026-12-31T06:19:19.5303286Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2671: trailing whitespace.
+2026-12-31T06:19:19.5303702Z +[INFO] 
+2026-12-31T06:19:19.5303968Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2673: trailing whitespace.
+2026-12-31T06:19:19.5304402Z +[INFO] 
+2026-12-31T06:19:19.5304669Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2675: trailing whitespace.
+2026-12-31T06:19:19.5304998Z +[INFO] 
+2026-12-31T06:19:19.5305265Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2676: trailing whitespace.
+2026-12-31T06:19:19.5305611Z +[INFO] 
+2026-12-31T06:19:19.5305875Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2681: trailing whitespace.
+2026-12-31T06:19:19.5306183Z +[INFO] 
+2026-12-31T06:19:19.5306443Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2684: trailing whitespace.
+2026-12-31T06:19:19.5306768Z +[INFO] 
+2026-12-31T06:19:19.5307024Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2687: trailing whitespace.
+2026-12-31T06:19:19.5307342Z +[INFO] 
+2026-12-31T06:19:19.5307600Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2690: trailing whitespace.
+2026-12-31T06:19:19.5307910Z +[INFO] 
+2026-12-31T06:19:19.5308174Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2693: trailing whitespace.
+2026-12-31T06:19:19.5308496Z +[INFO] 
+2026-12-31T06:19:19.5308756Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2696: trailing whitespace.
+2026-12-31T06:19:19.5309061Z +[INFO] 
+2026-12-31T06:19:19.5309323Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2731: trailing whitespace.
+2026-12-31T06:19:19.5309633Z +[INFO] 
+2026-12-31T06:19:19.5309890Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2733: trailing whitespace.
+2026-12-31T06:19:19.5310208Z +[INFO] 
+2026-12-31T06:19:19.5310475Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2735: trailing whitespace.
+2026-12-31T06:19:19.5310789Z +[INFO] 
+2026-12-31T06:19:19.5311047Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2736: trailing whitespace.
+2026-12-31T06:19:19.5311359Z +[INFO] 
+2026-12-31T06:19:19.5311616Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2741: trailing whitespace.
+2026-12-31T06:19:19.5311927Z +[INFO] 
+2026-12-31T06:19:19.5312193Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2744: trailing whitespace.
+2026-12-31T06:19:19.5312505Z +[INFO] 
+2026-12-31T06:19:19.5312769Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2747: trailing whitespace.
+2026-12-31T06:19:19.5313082Z +[INFO] 
+2026-12-31T06:19:19.5313628Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2750: trailing whitespace.
+2026-12-31T06:19:19.5314076Z +[INFO] 
+2026-12-31T06:19:19.5314644Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2753: trailing whitespace.
+2026-12-31T06:19:19.5315066Z +[INFO] 
+2026-12-31T06:19:19.5315417Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2756: trailing whitespace.
+2026-12-31T06:19:19.5315866Z +[INFO] 
+2026-12-31T06:19:19.5316242Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2791: trailing whitespace.
+2026-12-31T06:19:19.5316632Z +[INFO] 
+2026-12-31T06:19:19.5317027Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2793: trailing whitespace.
+2026-12-31T06:19:19.5317439Z +[INFO] 
+2026-12-31T06:19:19.5317814Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2795: trailing whitespace.
+2026-12-31T06:19:19.5318307Z +[INFO] 
+2026-12-31T06:19:19.5318649Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2796: trailing whitespace.
+2026-12-31T06:19:19.5319111Z +[INFO] 
+2026-12-31T06:19:19.5328222Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2801: trailing whitespace.
+2026-12-31T06:19:19.5328647Z +[INFO] 
+2026-12-31T06:19:19.5328951Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2804: trailing whitespace.
+2026-12-31T06:19:19.5329515Z +[INFO] 
+2026-12-31T06:19:19.5329789Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2807: trailing whitespace.
+2026-12-31T06:19:19.5330107Z +[INFO] 
+2026-12-31T06:19:19.5330365Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2810: trailing whitespace.
+2026-12-31T06:19:19.5330690Z +[INFO] 
+2026-12-31T06:19:19.5330949Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2813: trailing whitespace.
+2026-12-31T06:19:19.5331387Z +[INFO] 
+2026-12-31T06:19:19.5331660Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2816: trailing whitespace.
+2026-12-31T06:19:19.5331975Z +[INFO] 
+2026-12-31T06:19:19.5332235Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2851: trailing whitespace.
+2026-12-31T06:19:19.5332544Z +[INFO] 
+2026-12-31T06:19:19.5332803Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2853: trailing whitespace.
+2026-12-31T06:19:19.5333113Z +[INFO] 
+2026-12-31T06:19:19.5333379Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2855: trailing whitespace.
+2026-12-31T06:19:19.5333826Z +[INFO] 
+2026-12-31T06:19:19.5334094Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2856: trailing whitespace.
+2026-12-31T06:19:19.5334415Z +[INFO] 
+2026-12-31T06:19:19.5334684Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2861: trailing whitespace.
+2026-12-31T06:19:19.5335005Z +[INFO] 
+2026-12-31T06:19:19.5335278Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2864: trailing whitespace.
+2026-12-31T06:19:19.5335356Z +[INFO] 
+2026-12-31T06:19:19.5335533Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2867: trailing whitespace.
+2026-12-31T06:19:19.5335611Z +[INFO] 
+2026-12-31T06:19:19.5335784Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2870: trailing whitespace.
+2026-12-31T06:19:19.5335859Z +[INFO] 
+2026-12-31T06:19:19.5336037Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2873: trailing whitespace.
+2026-12-31T06:19:19.5336112Z +[INFO] 
+2026-12-31T06:19:19.5336294Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2876: trailing whitespace.
+2026-12-31T06:19:19.5336363Z +[INFO] 
+2026-12-31T06:19:19.5336547Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2911: trailing whitespace.
+2026-12-31T06:19:19.5336623Z +[INFO] 
+2026-12-31T06:19:19.5336794Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2913: trailing whitespace.
+2026-12-31T06:19:19.5336870Z +[INFO] 
+2026-12-31T06:19:19.5337131Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2915: trailing whitespace.
+2026-12-31T06:19:19.5337208Z +[INFO] 
+2026-12-31T06:19:19.5337386Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2916: trailing whitespace.
+2026-12-31T06:19:19.5337453Z +[INFO] 
+2026-12-31T06:19:19.5337632Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2921: trailing whitespace.
+2026-12-31T06:19:19.5337697Z +[INFO] 
+2026-12-31T06:19:19.5337877Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2924: trailing whitespace.
+2026-12-31T06:19:19.5337946Z +[INFO] 
+2026-12-31T06:19:19.5338126Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2927: trailing whitespace.
+2026-12-31T06:19:19.5338200Z +[INFO] 
+2026-12-31T06:19:19.5338372Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2930: trailing whitespace.
+2026-12-31T06:19:19.5338445Z +[INFO] 
+2026-12-31T06:19:19.5338619Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2933: trailing whitespace.
+2026-12-31T06:19:19.5338700Z +[INFO] 
+2026-12-31T06:19:19.5338871Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2936: trailing whitespace.
+2026-12-31T06:19:19.5338945Z +[INFO] 
+2026-12-31T06:19:19.5339122Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2971: trailing whitespace.
+2026-12-31T06:19:19.5339188Z +[INFO] 
+2026-12-31T06:19:19.5339370Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2973: trailing whitespace.
+2026-12-31T06:19:19.5339436Z +[INFO] 
+2026-12-31T06:19:19.5339617Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2975: trailing whitespace.
+2026-12-31T06:19:19.5339805Z +[INFO] 
+2026-12-31T06:19:19.5339988Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2976: trailing whitespace.
+2026-12-31T06:19:19.5340061Z +[INFO] 
+2026-12-31T06:19:19.5340236Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2981: trailing whitespace.
+2026-12-31T06:19:19.5340309Z +[INFO] 
+2026-12-31T06:19:19.5340582Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2984: trailing whitespace.
+2026-12-31T06:19:19.5340661Z +[INFO] 
+2026-12-31T06:19:19.5340836Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2987: trailing whitespace.
+2026-12-31T06:19:19.5340913Z +[INFO] 
+2026-12-31T06:19:19.5341089Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2990: trailing whitespace.
+2026-12-31T06:19:19.5341158Z +[INFO] 
+2026-12-31T06:19:19.5341336Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2993: trailing whitespace.
+2026-12-31T06:19:19.5341404Z +[INFO] 
+2026-12-31T06:19:19.5341592Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:2996: trailing whitespace.
+2026-12-31T06:19:19.5341660Z +[INFO] 
+2026-12-31T06:19:19.5341845Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3031: trailing whitespace.
+2026-12-31T06:19:19.5341917Z +[INFO] 
+2026-12-31T06:19:19.5342089Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3033: trailing whitespace.
+2026-12-31T06:19:19.5342170Z +[INFO] 
+2026-12-31T06:19:19.5342339Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3035: trailing whitespace.
+2026-12-31T06:19:19.5342416Z +[INFO] 
+2026-12-31T06:19:19.5342588Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3036: trailing whitespace.
+2026-12-31T06:19:19.5342661Z +[INFO] 
+2026-12-31T06:19:19.5342841Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3041: trailing whitespace.
+2026-12-31T06:19:19.5342909Z +[INFO] 
+2026-12-31T06:19:19.5343089Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3044: trailing whitespace.
+2026-12-31T06:19:19.5343162Z +[INFO] 
+2026-12-31T06:19:19.5343341Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3047: trailing whitespace.
+2026-12-31T06:19:19.5343501Z +[INFO] 
+2026-12-31T06:19:19.5343687Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3050: trailing whitespace.
+2026-12-31T06:19:19.5343762Z +[INFO] 
+2026-12-31T06:19:19.5343937Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3053: trailing whitespace.
+2026-12-31T06:19:19.5344020Z +[INFO] 
+2026-12-31T06:19:19.5344193Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3056: trailing whitespace.
+2026-12-31T06:19:19.5344268Z +[INFO] 
+2026-12-31T06:19:19.5344441Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3070: trailing whitespace.
+2026-12-31T06:19:19.5344516Z +[INFO] 
+2026-12-31T06:19:19.5344693Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3072: trailing whitespace.
+2026-12-31T06:19:19.5344760Z +[INFO] 
+2026-12-31T06:19:19.5344936Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3074: trailing whitespace.
+2026-12-31T06:19:19.5345008Z +[INFO] 
+2026-12-31T06:19:19.5345195Z docs/engineering/INIT-05/evidence/S5-01/maven-baseline.log:3077: trailing whitespace.
+2026-12-31T06:19:19.5345263Z +[INFO] 
+2026-12-31T06:19:19.5351219Z ##[error]Process completed with exit code 2.

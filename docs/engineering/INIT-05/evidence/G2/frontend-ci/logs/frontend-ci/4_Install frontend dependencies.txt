@@ -1,0 +1,28 @@
+﻿2026-12-31T06:19:18.1963611Z ##[group]Run set -euo pipefail
+2026-12-31T06:19:18.1964077Z [36;1mset -euo pipefail[0m
+2026-12-31T06:19:18.1964407Z [36;1mmkdir -p build-logs[0m
+2026-12-31T06:19:18.1964882Z [36;1mnpm --prefix frontend ci 2>&1 | tee build-logs/frontend-ci-install.log[0m
+2026-12-31T06:19:18.2015540Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:19:18.2016015Z ##[endgroup]
+2026-12-31T06:19:20.3037464Z npm warn deprecated urix@0.1.0: Please see https://github.com/lydell/urix#deprecated
+2026-12-31T06:19:21.0740399Z npm warn deprecated stable@0.1.8: Modern JS already guarantees Array#sort() is a stable sort, so this library is deprecated. See the compatibility table on MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#browser_compatibility
+2026-12-31T06:19:21.1723415Z npm warn deprecated source-map-url@0.4.1: See https://github.com/lydell/source-map-url#deprecated
+2026-12-31T06:19:21.1741385Z npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead
+2026-12-31T06:19:21.1860808Z npm warn deprecated source-map-resolve@0.5.3: See https://github.com/lydell/source-map-resolve#deprecated
+2026-12-31T06:19:21.8544894Z npm warn deprecated resolve-url@0.2.1: https://github.com/lydell/resolve-url#deprecated
+2026-12-31T06:19:23.2708691Z npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+2026-12-31T06:19:30.7345688Z 
+2026-12-31T06:19:30.7346645Z added 543 packages, and audited 544 packages in 12s
+2026-12-31T06:19:30.7347653Z 
+2026-12-31T06:19:30.7348000Z 134 packages are looking for funding
+2026-12-31T06:19:30.7348770Z   run `npm fund` for details
+2026-12-31T06:19:30.7490810Z 
+2026-12-31T06:19:30.7491649Z 20 vulnerabilities (5 moderate, 15 high)
+2026-12-31T06:19:30.7492224Z 
+2026-12-31T06:19:30.7492988Z To address issues that do not require attention, run:
+2026-12-31T06:19:30.7493754Z   npm audit fix
+2026-12-31T06:19:30.7494139Z 
+2026-12-31T06:19:30.7494829Z To address all issues (including breaking changes), run:
+2026-12-31T06:19:30.7495666Z   npm audit fix --force
+2026-12-31T06:19:30.7496104Z 
+2026-12-31T06:19:30.7503239Z Run `npm audit` for details.

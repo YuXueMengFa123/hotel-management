@@ -1,0 +1,209 @@
+﻿2026-12-31T06:19:30.8099432Z ##[group]Run set -euo pipefail
+2026-12-31T06:19:30.8099803Z [36;1mset -euo pipefail[0m
+2026-12-31T06:19:30.8100065Z [36;1mmkdir -p build-logs[0m
+2026-12-31T06:19:30.8100487Z [36;1mnpm --prefix frontend run build:prod 2>&1 | tee build-logs/frontend-ci-build.log[0m
+2026-12-31T06:19:30.8140536Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:19:30.8140911Z ##[endgroup]
+2026-12-31T06:19:30.9171799Z 
+2026-12-31T06:19:30.9172852Z > ruoyi@3.6.9 build:prod
+2026-12-31T06:19:30.9173404Z > vite build
+2026-12-31T06:19:30.9173589Z 
+2026-12-31T06:19:31.9968282Z [36mvite v6.4.6 [32mbuilding for production...[36m[39m
+2026-12-31T06:19:32.2703392Z [33m[1m(!) %VITE_APP_TITLE% is not defined in env variables found in /index.html. Is the variable mistyped?[22m[39m
+2026-12-31T06:19:32.3080937Z transforming...
+2026-12-31T06:19:34.6077240Z [33mnode_modules/element-plus/node_modules/@vueuse/core/dist/index.js (3362:0): A comment
+2026-12-31T06:19:34.6077963Z 
+2026-12-31T06:19:34.6078199Z "/* #__PURE__ */"
+2026-12-31T06:19:34.6078511Z 
+2026-12-31T06:19:34.6080339Z in "node_modules/element-plus/node_modules/@vueuse/core/dist/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+2026-12-31T06:19:34.6174563Z [33mnode_modules/element-plus/node_modules/@vueuse/core/dist/index.js (5780:22): A comment
+2026-12-31T06:19:34.6175628Z 
+2026-12-31T06:19:34.6178941Z "/* #__PURE__ */"
+2026-12-31T06:19:44.5798522Z 
+2026-12-31T06:19:44.5801210Z in "node_modules/element-plus/node_modules/@vueuse/core/dist/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+2026-12-31T06:19:44.5803338Z [32m✓[39m 2237 modules transformed.
+2026-12-31T06:19:45.3554390Z rendering chunks...
+2026-12-31T06:19:46.0481880Z computing gzip size...
+2026-12-31T06:19:46.1904582Z [2mdist/[22m[32mstatic/png/404_cloud-CPexjtDj.png                                                           [39m[1m[2m    4.77 kB[22m[1m[22m
+2026-12-31T06:19:46.1933819Z [2mdist/[22m[32mindex.html                                                                                  [39m[1m[2m    5.39 kB[22m[1m[22m[2m │ gzip:   1.39 kB[22m
+2026-12-31T06:19:46.1963833Z [2mdist/[22m[32mstatic/png/logo-BjsPc2xl.png                                                                [39m[1m[2m    5.66 kB[22m[1m[22m
+2026-12-31T06:19:46.1993916Z [2mdist/[22m[32mstatic/jpg/profile-DruvkrZU.jpg                                                             [39m[1m[2m   81.13 kB[22m[1m[22m
+2026-12-31T06:19:46.2014018Z [2mdist/[22m[32mstatic/png/404-N4aRkdWY.png                                                                 [39m[1m[2m   98.07 kB[22m[1m[22m
+2026-12-31T06:19:46.2015900Z [2mdist/[22m[32mstatic/png/pay-2ZbgPnxn.png                                                                 [39m[1m[2m  140.72 kB[22m[1m[22m
+2026-12-31T06:19:46.2043727Z [2mdist/[22m[32mstatic/gif/401-HGF6Q5qM.gif                                                                 [39m[1m[2m  164.23 kB[22m[1m[22m
+2026-12-31T06:19:46.2073746Z [2mdist/[22m[32mstatic/jpg/login-background-Yn3y1TP_.jpg                                                    [39m[1m[2m  521.28 kB[22m[1m[22m
+2026-12-31T06:19:46.2103892Z [2mdist/[22m[35mstatic/css/detail-p4h07N74.css                                                              [39m[1m[2m    0.04 kB[22m[1m[22m[2m │ gzip:   0.06 kB[22m
+2026-12-31T06:19:46.2144030Z [2mdist/[22m[35mstatic/css/ReadUsers-DLR940-N.css                                                           [39m[1m[2m    0.15 kB[22m[1m[22m[2m │ gzip:   0.13 kB[22m
+2026-12-31T06:19:46.2163883Z [2mdist/[22m[35mstatic/css/401-D4pobeJI.css                                                                 [39m[1m[2m    0.75 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+2026-12-31T06:19:46.2193852Z [2mdist/[22m[35mstatic/css/views-CkPrrnE-.css                                                               [39m[1m[2m    0.87 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+2026-12-31T06:19:46.2196465Z [2mdist/[22m[35mstatic/css/IconsDialog-BE0z0ajF.css                                                         [39m[1m[2m    0.87 kB[22m[1m[22m[2m │ gzip:   0.40 kB[22m
+2026-12-31T06:19:46.2225771Z [2mdist/[22m[35mstatic/css/register-CTYT-sOd.css                                                            [39m[1m[2m    1.00 kB[22m[1m[22m[2m │ gzip:   0.45 kB[22m
+2026-12-31T06:19:46.2253917Z [2mdist/[22m[35mstatic/css/menu-D8X_c9ag.css                                                                [39m[1m[2m    1.16 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m
+2026-12-31T06:19:46.2283871Z [2mdist/[22m[35mstatic/css/login-B8toG8lX.css                                                               [39m[1m[2m    1.25 kB[22m[1m[22m[2m │ gzip:   0.54 kB[22m
+2026-12-31T06:19:46.2304636Z [2mdist/[22m[35mstatic/css/RightPanel-7khNIJpA.css                                                          [39m[1m[2m    1.93 kB[22m[1m[22m[2m │ gzip:   0.70 kB[22m
+2026-12-31T06:19:46.2323837Z [2mdist/[22m[35mstatic/css/detail-DWJt5MNS.css                                                              [39m[1m[2m    2.03 kB[22m[1m[22m[2m │ gzip:   0.61 kB[22m
+2026-12-31T06:19:46.2343872Z [2mdist/[22m[35mstatic/css/job-CvF5PnAT.css                                                                 [39m[1m[2m    2.52 kB[22m[1m[22m[2m │ gzip:   0.63 kB[22m
+2026-12-31T06:19:46.2373792Z [2mdist/[22m[35mstatic/css/404-r0escAwi.css                                                                 [39m[1m[2m    2.85 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+2026-12-31T06:19:46.2403831Z [2mdist/[22m[35mstatic/css/user-BuxMpYC-.css                                                                [39m[1m[2m    3.30 kB[22m[1m[22m[2m │ gzip:   0.91 kB[22m
+2026-12-31T06:19:46.2405783Z [2mdist/[22m[35mstatic/css/lock-BFj5iMIL.css                                                                [39m[1m[2m    3.31 kB[22m[1m[22m[2m │ gzip:   1.11 kB[22m
+2026-12-31T06:19:46.2433974Z [2mdist/[22m[35mstatic/css/userAvatar-UNNaPRrZ.css                                                          [39m[1m[2m    3.57 kB[22m[1m[22m[2m │ gzip:   1.11 kB[22m
+2026-12-31T06:19:46.2463949Z [2mdist/[22m[35mstatic/css/build-CSchXVDV.css                                                               [39m[1m[2m    9.04 kB[22m[1m[22m[2m │ gzip:   1.44 kB[22m
+2026-12-31T06:19:46.2503934Z [2mdist/[22m[35mstatic/css/index-DwRB0Yck.css                                                               [39m[1m[2m  477.28 kB[22m[1m[22m[2m │ gzip:  66.51 kB[22m
+2026-12-31T06:19:46.2523852Z [2mdist/[22m[36mstatic/js/detail-B4QMAttP.js                                                                [39m[1m[2m    0.13 kB[22m[1m[22m[2m │ gzip:   0.13 kB[22m
+2026-12-31T06:19:46.2525767Z [2mdist/[22m[36mstatic/js/basicInfoForm-C3_rgqa8.js                                                         [39m[1m[2m    0.13 kB[22m[1m[22m[2m │ gzip:   0.14 kB[22m
+2026-12-31T06:19:46.2527795Z [2mdist/[22m[36mstatic/js/CodeTypeDialog-BhqTwBV5.js                                                        [39m[1m[2m    0.14 kB[22m[1m[22m[2m │ gzip:   0.14 kB[22m
+2026-12-31T06:19:46.2529621Z [2mdist/[22m[36mstatic/js/TreeNodeDialog-756nYR-a.js                                                        [39m[1m[2m    0.14 kB[22m[1m[22m[2m │ gzip:   0.14 kB[22m
+2026-12-31T06:19:46.2531405Z [2mdist/[22m[36mstatic/js/view-CuTliKbr.js                                                                  [39m[1m[2m    0.15 kB[22m[1m[22m[2m │ gzip:   0.15 kB[22m
+2026-12-31T06:19:46.2563503Z [2mdist/[22m[36mstatic/js/userInfo-CTAhmZOI.js                                                              [39m[1m[2m    0.16 kB[22m[1m[22m[2m │ gzip:   0.14 kB[22m
+2026-12-31T06:19:46.2565453Z [2mdist/[22m[36mstatic/js/importTable-DyMkQTqj.js                                                           [39m[1m[2m    0.16 kB[22m[1m[22m[2m │ gzip:   0.15 kB[22m
+2026-12-31T06:19:46.2567917Z [2mdist/[22m[36mstatic/js/genInfoForm-DMg4FPGV.js                                                           [39m[1m[2m    0.16 kB[22m[1m[22m[2m │ gzip:   0.15 kB[22m
+2026-12-31T06:19:46.2570141Z [2mdist/[22m[36mstatic/js/selectUser-D9goBzYA.js                                                            [39m[1m[2m    0.17 kB[22m[1m[22m[2m │ gzip:   0.16 kB[22m
+2026-12-31T06:19:46.2572343Z [2mdist/[22m[36mstatic/js/DraggableItem-0Eo1fVRo.js                                                         [39m[1m[2m    0.18 kB[22m[1m[22m[2m │ gzip:   0.16 kB[22m
+2026-12-31T06:19:46.2574388Z [2mdist/[22m[36mstatic/js/resetPwd-DVtuWOyF.js                                                              [39m[1m[2m    0.19 kB[22m[1m[22m[2m │ gzip:   0.17 kB[22m
+2026-12-31T06:19:46.2576229Z [2mdist/[22m[36mstatic/js/redirect-Daguuygi.js                                                              [39m[1m[2m    0.24 kB[22m[1m[22m[2m │ gzip:   0.20 kB[22m
+2026-12-31T06:19:46.2578116Z [2mdist/[22m[36mstatic/js/chart-BsLMrzXU.js                                                                 [39m[1m[2m    0.26 kB[22m[1m[22m[2m │ gzip:   0.21 kB[22m
+2026-12-31T06:19:46.2579954Z [2mdist/[22m[36mstatic/js/size-ZHpVw-nA.js                                                                  [39m[1m[2m    0.31 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m
+2026-12-31T06:19:46.2581779Z [2mdist/[22m[36mstatic/js/link-C93f4PgI.js                                                                  [39m[1m[2m    0.38 kB[22m[1m[22m[2m │ gzip:   0.27 kB[22m
+2026-12-31T06:19:46.2583785Z [2mdist/[22m[36mstatic/js/guide-DZWUPi2j.js                                                                 [39m[1m[2m    0.42 kB[22m[1m[22m[2m │ gzip:   0.31 kB[22m
+2026-12-31T06:19:46.2585607Z [2mdist/[22m[36mstatic/js/money-B1qqPuhn.js                                                                 [39m[1m[2m    0.43 kB[22m[1m[22m[2m │ gzip:   0.31 kB[22m
+2026-12-31T06:19:46.2587451Z [2mdist/[22m[36mstatic/js/drag-BG1_I1vT.js                                                                  [39m[1m[2m    0.45 kB[22m[1m[22m[2m │ gzip:   0.31 kB[22m
+2026-12-31T06:19:46.2589279Z [2mdist/[22m[36mstatic/js/email-Dig28Vt2.js                                                                 [39m[1m[2m    0.48 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+2026-12-31T06:19:46.2591155Z [2mdist/[22m[36mstatic/js/documentation-uH9BvL5U.js                                                         [39m[1m[2m    0.52 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+2026-12-31T06:19:46.2623278Z [2mdist/[22m[36mstatic/js/fullscreen-0JHt5yWX.js                                                            [39m[1m[2m    0.55 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+2026-12-31T06:19:46.2625192Z [2mdist/[22m[36mstatic/js/excel-D3hj5F35.js                                                                 [39m[1m[2m    0.56 kB[22m[1m[22m[2m │ gzip:   0.32 kB[22m
+2026-12-31T06:19:46.2627036Z [2mdist/[22m[36mstatic/js/user-DqMuW5cU.js                                                                  [39m[1m[2m    0.57 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+2026-12-31T06:19:46.2628890Z [2mdist/[22m[36mstatic/js/lock-Bexeb9hp.js                                                                  [39m[1m[2m    0.57 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+2026-12-31T06:19:46.2630749Z [2mdist/[22m[36mstatic/js/type-Bek5nXlB.js                                                                  [39m[1m[2m    0.60 kB[22m[1m[22m[2m │ gzip:   0.23 kB[22m
+2026-12-31T06:19:46.2632723Z [2mdist/[22m[36mstatic/js/job-B8qpSYX5.js                                                                   [39m[1m[2m    0.62 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m
+2026-12-31T06:19:46.2634565Z [2mdist/[22m[36mstatic/js/example-CnLLAFb9.js                                                               [39m[1m[2m    0.63 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+2026-12-31T06:19:46.2636650Z [2mdist/[22m[36mstatic/js/menu-CG8Gp7P8.js                                                                  [39m[1m[2m    0.65 kB[22m[1m[22m[2m │ gzip:   0.24 kB[22m
+2026-12-31T06:19:46.2638491Z [2mdist/[22m[36mstatic/js/table-5PRh60AQ.js                                                                 [39m[1m[2m    0.70 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m
+2026-12-31T06:19:46.2640493Z [2mdist/[22m[36mstatic/js/gen-7ZRB2VLx.js                                                                   [39m[1m[2m    0.71 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m
+2026-12-31T06:19:46.2642344Z [2mdist/[22m[36mstatic/js/star-kST8a72V.js                                                                  [39m[1m[2m    0.71 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+2026-12-31T06:19:46.2644384Z [2mdist/[22m[36mstatic/js/slider-BGfehM6X.js                                                                [39m[1m[2m    0.73 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+2026-12-31T06:19:46.2646286Z [2mdist/[22m[36mstatic/js/education-47KsSYIl.js                                                             [39m[1m[2m    0.76 kB[22m[1m[22m[2m │ gzip:   0.46 kB[22m
+2026-12-31T06:19:46.2648154Z [2mdist/[22m[36mstatic/js/search-CUfclCsR.js                                                                [39m[1m[2m    0.79 kB[22m[1m[22m[2m │ gzip:   0.42 kB[22m
+2026-12-31T06:19:46.2650010Z [2mdist/[22m[36mstatic/js/tab-nA3f0aBt.js                                                                   [39m[1m[2m    0.80 kB[22m[1m[22m[2m │ gzip:   0.37 kB[22m
+2026-12-31T06:19:46.2651818Z [2mdist/[22m[36mstatic/js/moon-BOcjHwCq.js                                                                  [39m[1m[2m    0.81 kB[22m[1m[22m[2m │ gzip:   0.47 kB[22m
+2026-12-31T06:19:46.2683928Z [2mdist/[22m[36mstatic/js/message-UkR-VIBB.js                                                               [39m[1m[2m    0.85 kB[22m[1m[22m[2m │ gzip:   0.39 kB[22m
+2026-12-31T06:19:46.2685775Z [2mdist/[22m[36mstatic/js/code-DgJ8cT4a.js                                                                  [39m[1m[2m    0.88 kB[22m[1m[22m[2m │ gzip:   0.51 kB[22m
+2026-12-31T06:19:46.2687628Z [2mdist/[22m[36mstatic/js/theme-CyGq941x.js                                                                 [39m[1m[2m    0.88 kB[22m[1m[22m[2m │ gzip:   0.48 kB[22m
+2026-12-31T06:19:46.2689493Z [2mdist/[22m[36mstatic/js/switch-CvaargRJ.js                                                                [39m[1m[2m    0.90 kB[22m[1m[22m[2m │ gzip:   0.48 kB[22m
+2026-12-31T06:19:46.2691398Z [2mdist/[22m[36mstatic/js/peoples-BRYsIqmI.js                                                               [39m[1m[2m    0.91 kB[22m[1m[22m[2m │ gzip:   0.50 kB[22m
+2026-12-31T06:19:46.2693596Z [2mdist/[22m[36mstatic/js/bell-ugFdmrQn.js                                                                  [39m[1m[2m    0.93 kB[22m[1m[22m[2m │ gzip:   0.55 kB[22m
+2026-12-31T06:19:46.2695432Z [2mdist/[22m[36mstatic/js/druid-BybW_S_B.js                                                                 [39m[1m[2m    0.93 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+2026-12-31T06:19:46.2697248Z [2mdist/[22m[36mstatic/js/input-BJoPMnBW.js                                                                 [39m[1m[2m    0.96 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
+2026-12-31T06:19:46.2699087Z [2mdist/[22m[36mstatic/js/edit-D0DI9pAq.js                                                                  [39m[1m[2m    1.00 kB[22m[1m[22m[2m │ gzip:   0.51 kB[22m
+2026-12-31T06:19:46.2700895Z [2mdist/[22m[36mstatic/js/nested-B4d5u3hW.js                                                                [39m[1m[2m    1.01 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+2026-12-31T06:19:46.2703152Z [2mdist/[22m[36mstatic/js/textarea-CJWXlgbJ.js                                                              [39m[1m[2m    1.02 kB[22m[1m[22m[2m │ gzip:   0.54 kB[22m
+2026-12-31T06:19:46.2704964Z [2mdist/[22m[36mstatic/js/server-unS7EyF7.js                                                                [39m[1m[2m    1.02 kB[22m[1m[22m[2m │ gzip:   0.50 kB[22m
+2026-12-31T06:19:46.2706747Z [2mdist/[22m[36mstatic/js/row-CRXKIHjm.js                                                                   [39m[1m[2m    1.05 kB[22m[1m[22m[2m │ gzip:   0.57 kB[22m
+2026-12-31T06:19:46.2708791Z [2mdist/[22m[36mstatic/js/time-BVERp0sU.js                                                                  [39m[1m[2m    1.05 kB[22m[1m[22m[2m │ gzip:   0.56 kB[22m
+2026-12-31T06:19:46.2710555Z [2mdist/[22m[36mstatic/js/monitor-gwnnVq4l.js                                                               [39m[1m[2m    1.09 kB[22m[1m[22m[2m │ gzip:   0.65 kB[22m
+2026-12-31T06:19:46.2712312Z [2mdist/[22m[36mstatic/js/role-DUwmuV9r.js                                                                  [39m[1m[2m    1.14 kB[22m[1m[22m[2m │ gzip:   0.32 kB[22m
+2026-12-31T06:19:46.2744451Z [2mdist/[22m[36mstatic/js/tree-table-CnOS99I9.js                                                            [39m[1m[2m    1.15 kB[22m[1m[22m[2m │ gzip:   0.46 kB[22m
+2026-12-31T06:19:46.2746279Z [2mdist/[22m[36mstatic/js/eye-DqRz4sMZ.js                                                                   [39m[1m[2m    1.15 kB[22m[1m[22m[2m │ gzip:   0.59 kB[22m
+2026-12-31T06:19:46.2748115Z [2mdist/[22m[36mstatic/js/clipboard-DaV3cn7f.js                                                             [39m[1m[2m    1.19 kB[22m[1m[22m[2m │ gzip:   0.57 kB[22m
+2026-12-31T06:19:46.2750050Z [2mdist/[22m[36mstatic/js/build-2jMyI6eP.js                                                                 [39m[1m[2m    1.20 kB[22m[1m[22m[2m │ gzip:   0.61 kB[22m
+2026-12-31T06:19:46.2751846Z [2mdist/[22m[36mstatic/js/401-DewHhA-5.js                                                                   [39m[1m[2m    1.23 kB[22m[1m[22m[2m │ gzip:   0.83 kB[22m
+2026-12-31T06:19:46.2753812Z [2mdist/[22m[36mstatic/js/list-C7O8B4zW.js                                                                  [39m[1m[2m    1.24 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+2026-12-31T06:19:46.2755633Z [2mdist/[22m[36mstatic/js/user-8xGB2maT.js                                                                  [39m[1m[2m    1.29 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+2026-12-31T06:19:46.2757509Z [2mdist/[22m[36mstatic/js/icon-BtMv6Od8.js                                                                  [39m[1m[2m    1.29 kB[22m[1m[22m[2m │ gzip:   0.64 kB[22m
+2026-12-31T06:19:46.2759283Z [2mdist/[22m[36mstatic/js/404-DhNFOz0z.js                                                                   [39m[1m[2m    1.30 kB[22m[1m[22m[2m │ gzip:   0.77 kB[22m
+2026-12-31T06:19:46.2761139Z [2mdist/[22m[36mstatic/js/enter-KOZ0bgqJ.js                                                                 [39m[1m[2m    1.34 kB[22m[1m[22m[2m │ gzip:   0.66 kB[22m
+2026-12-31T06:19:46.2763112Z [2mdist/[22m[36mstatic/js/more-up-u2qZwiNm.js                                                               [39m[1m[2m    1.34 kB[22m[1m[22m[2m │ gzip:   0.59 kB[22m
+2026-12-31T06:19:46.2764940Z [2mdist/[22m[36mstatic/js/download-DeIzgQWH.js                                                              [39m[1m[2m    1.36 kB[22m[1m[22m[2m │ gzip:   0.64 kB[22m
+2026-12-31T06:19:46.2766750Z [2mdist/[22m[36mstatic/js/skill-B8f_I4m_.js                                                                 [39m[1m[2m    1.40 kB[22m[1m[22m[2m │ gzip:   0.71 kB[22m
+2026-12-31T06:19:46.2768657Z [2mdist/[22m[36mstatic/js/international-CmzG1OHg.js                                                         [39m[1m[2m    1.43 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+2026-12-31T06:19:46.2770801Z [2mdist/[22m[36mstatic/js/question-CvYWQbyW.js                                                              [39m[1m[2m    1.46 kB[22m[1m[22m[2m │ gzip:   0.58 kB[22m
+2026-12-31T06:19:46.2802876Z [2mdist/[22m[36mstatic/js/wechat-lmQOcPZu.js                                                                [39m[1m[2m    1.46 kB[22m[1m[22m[2m │ gzip:   0.65 kB[22m
+2026-12-31T06:19:46.2804784Z [2mdist/[22m[36mstatic/js/people-CdGMHN63.js                                                                [39m[1m[2m    1.49 kB[22m[1m[22m[2m │ gzip:   0.69 kB[22m
+2026-12-31T06:19:46.2806882Z [2mdist/[22m[36mstatic/js/checkbox-Bpiun3bf.js                                                              [39m[1m[2m    1.52 kB[22m[1m[22m[2m │ gzip:   0.68 kB[22m
+2026-12-31T06:19:46.2808694Z [2mdist/[22m[36mstatic/js/post-DrLDyPY9.js                                                                  [39m[1m[2m    1.52 kB[22m[1m[22m[2m │ gzip:   0.68 kB[22m
+2026-12-31T06:19:46.2810529Z [2mdist/[22m[36mstatic/js/IconsDialog-BqwspGQQ.js                                                           [39m[1m[2m    1.53 kB[22m[1m[22m[2m │ gzip:   0.94 kB[22m
+2026-12-31T06:19:46.2812384Z [2mdist/[22m[36mstatic/js/language-CaW1LMEk.js                                                              [39m[1m[2m    1.55 kB[22m[1m[22m[2m │ gzip:   0.69 kB[22m
+2026-12-31T06:19:46.2814399Z [2mdist/[22m[36mstatic/js/eye-open-BxlshWqB.js                                                              [39m[1m[2m    1.55 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+2026-12-31T06:19:46.2816252Z [2mdist/[22m[36mstatic/js/passwordRule-BunbQUEq.js                                                          [39m[1m[2m    1.59 kB[22m[1m[22m[2m │ gzip:   0.71 kB[22m
+2026-12-31T06:19:46.2818083Z [2mdist/[22m[36mstatic/js/radio-B0t9wPBQ.js                                                                 [39m[1m[2m    1.61 kB[22m[1m[22m[2m │ gzip:   0.76 kB[22m
+2026-12-31T06:19:46.2819926Z [2mdist/[22m[36mstatic/js/select-DhuHHMxz.js                                                                [39m[1m[2m    1.62 kB[22m[1m[22m[2m │ gzip:   0.73 kB[22m
+2026-12-31T06:19:46.2821750Z [2mdist/[22m[36mstatic/js/validCode-COB1iLxa.js                                                             [39m[1m[2m    1.66 kB[22m[1m[22m[2m │ gzip:   0.87 kB[22m
+2026-12-31T06:19:46.2824163Z [2mdist/[22m[36mstatic/js/zip-DIOSZc69.js                                                                   [39m[1m[2m    1.66 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
+2026-12-31T06:19:46.2825926Z [2mdist/[22m[36mstatic/js/404-Dy3nURRX.js                                                                   [39m[1m[2m    1.73 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
+2026-12-31T06:19:46.2827697Z [2mdist/[22m[36mstatic/js/upload-BueI-Il1.js                                                                [39m[1m[2m    1.75 kB[22m[1m[22m[2m │ gzip:   0.85 kB[22m
+2026-12-31T06:19:46.2829500Z [2mdist/[22m[36mstatic/js/phone-BpAUIz0g.js                                                                 [39m[1m[2m    1.82 kB[22m[1m[22m[2m │ gzip:   0.87 kB[22m
+2026-12-31T06:19:46.2831303Z [2mdist/[22m[36mstatic/js/sunny-DvkHW8g8.js                                                                 [39m[1m[2m    1.83 kB[22m[1m[22m[2m │ gzip:   0.63 kB[22m
+2026-12-31T06:19:46.2833219Z [2mdist/[22m[36mstatic/js/nacos-CmARyran.js                                                                 [39m[1m[2m    1.84 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
+2026-12-31T06:19:46.2834995Z [2mdist/[22m[36mstatic/js/bug-10dePVta.js                                                                   [39m[1m[2m    1.88 kB[22m[1m[22m[2m │ gzip:   0.85 kB[22m
+2026-12-31T06:19:46.2836761Z [2mdist/[22m[36mstatic/js/log-CF2F-nSs.js                                                                   [39m[1m[2m    1.89 kB[22m[1m[22m[2m │ gzip:   0.96 kB[22m
+2026-12-31T06:19:46.2864721Z [2mdist/[22m[36mstatic/js/github-AJ0WQBa2.js                                                                [39m[1m[2m    1.96 kB[22m[1m[22m[2m │ gzip:   0.85 kB[22m
+2026-12-31T06:19:46.2866717Z [2mdist/[22m[36mstatic/js/resetPwd.vue_vue_type_script_setup_true_lang-BTp3--1_.js                          [39m[1m[2m    1.98 kB[22m[1m[22m[2m │ gzip:   0.89 kB[22m
+2026-12-31T06:19:46.2868889Z [2mdist/[22m[36mstatic/js/CodeTypeDialog.vue_vue_type_script_setup_true_lang-BAclSavn.js                    [39m[1m[2m    1.98 kB[22m[1m[22m[2m │ gzip:   1.04 kB[22m
+2026-12-31T06:19:46.2871299Z [2mdist/[22m[36mstatic/js/basicInfoForm.vue_vue_type_script_setup_true_lang-CtuuMLXW.js                     [39m[1m[2m    1.99 kB[22m[1m[22m[2m │ gzip:   0.68 kB[22m
+2026-12-31T06:19:46.2873458Z [2mdist/[22m[36mstatic/js/pdf-CD9mOGjJ.js                                                                   [39m[1m[2m    2.01 kB[22m[1m[22m[2m │ gzip:   1.00 kB[22m
+2026-12-31T06:19:46.2875288Z [2mdist/[22m[36mstatic/js/rate-CgnHQvKS.js                                                                  [39m[1m[2m    2.03 kB[22m[1m[22m[2m │ gzip:   0.97 kB[22m
+2026-12-31T06:19:46.2877108Z [2mdist/[22m[36mstatic/js/job-BcmuINx7.js                                                                   [39m[1m[2m    2.11 kB[22m[1m[22m[2m │ gzip:   0.70 kB[22m
+2026-12-31T06:19:46.2878978Z [2mdist/[22m[36mstatic/js/exit-fullscreen-dXhGKlQm.js                                                       [39m[1m[2m    2.13 kB[22m[1m[22m[2m │ gzip:   0.98 kB[22m
+2026-12-31T06:19:46.2880864Z [2mdist/[22m[36mstatic/js/swagger-BHGXZ2Jt.js                                                               [39m[1m[2m    2.13 kB[22m[1m[22m[2m │ gzip:   0.79 kB[22m
+2026-12-31T06:19:46.2912927Z [2mdist/[22m[36mstatic/js/logininfor-Bm9ZYYR7.js                                                            [39m[1m[2m    2.16 kB[22m[1m[22m[2m │ gzip:   0.61 kB[22m
+2026-12-31T06:19:46.2914868Z [2mdist/[22m[36mstatic/js/tree-BCtS3oPD.js                                                                  [39m[1m[2m    2.16 kB[22m[1m[22m[2m │ gzip:   0.91 kB[22m
+2026-12-31T06:19:46.2916731Z [2mdist/[22m[36mstatic/js/password-DfGvqQpB.js                                                              [39m[1m[2m    2.19 kB[22m[1m[22m[2m │ gzip:   1.07 kB[22m
+2026-12-31T06:19:46.2918718Z [2mdist/[22m[36mstatic/js/userInfo.vue_vue_type_script_setup_true_lang-CouqGld7.js                          [39m[1m[2m    2.30 kB[22m[1m[22m[2m │ gzip:   1.03 kB[22m
+2026-12-31T06:19:46.2920892Z [2mdist/[22m[36mstatic/js/TreeNodeDialog.vue_vue_type_script_setup_true_lang-DAFDkhXr.js                    [39m[1m[2m    2.39 kB[22m[1m[22m[2m │ gzip:   1.14 kB[22m
+2026-12-31T06:19:46.2923099Z [2mdist/[22m[36mstatic/js/date-range-B8MgYLb1.js                                                            [39m[1m[2m    2.44 kB[22m[1m[22m[2m │ gzip:   0.83 kB[22m
+2026-12-31T06:19:46.2925050Z [2mdist/[22m[36mstatic/js/cascader-CXIOcY1C.js                                                              [39m[1m[2m    2.59 kB[22m[1m[22m[2m │ gzip:   0.93 kB[22m
+2026-12-31T06:19:46.2926904Z [2mdist/[22m[36mstatic/js/profile-DvACm3YE.js                                                               [39m[1m[2m    2.71 kB[22m[1m[22m[2m │ gzip:   1.23 kB[22m
+2026-12-31T06:19:46.2928769Z [2mdist/[22m[36mstatic/js/shopping-CU1IRvxM.js                                                              [39m[1m[2m    2.75 kB[22m[1m[22m[2m │ gzip:   1.16 kB[22m
+2026-12-31T06:19:46.2930633Z [2mdist/[22m[36mstatic/js/dashboard-Dy7qt_a2.js                                                             [39m[1m[2m    2.80 kB[22m[1m[22m[2m │ gzip:   0.90 kB[22m
+2026-12-31T06:19:46.2932642Z [2mdist/[22m[36mstatic/js/button-BlSCM_GH.js                                                                [39m[1m[2m    2.86 kB[22m[1m[22m[2m │ gzip:   1.18 kB[22m
+2026-12-31T06:19:46.2934726Z [2mdist/[22m[36mstatic/js/client-BuZkq35_.js                                                                [39m[1m[2m    2.92 kB[22m[1m[22m[2m │ gzip:   0.91 kB[22m
+2026-12-31T06:19:46.2936567Z [2mdist/[22m[36mstatic/js/ReadUsers-BTLSJ5pK.js                                                             [39m[1m[2m    2.93 kB[22m[1m[22m[2m │ gzip:   1.47 kB[22m
+2026-12-31T06:19:46.2938414Z [2mdist/[22m[36mstatic/js/component-Djp9s69L.js                                                             [39m[1m[2m    2.96 kB[22m[1m[22m[2m │ gzip:   1.25 kB[22m
+2026-12-31T06:19:46.2940671Z [2mdist/[22m[36mstatic/js/importTable.vue_vue_type_script_setup_true_lang-CGKU8nT5.js                       [39m[1m[2m    2.98 kB[22m[1m[22m[2m │ gzip:   1.42 kB[22m
+2026-12-31T06:19:46.2972896Z [2mdist/[22m[36mstatic/js/online-D0EZ2zBX.js                                                                [39m[1m[2m    3.00 kB[22m[1m[22m[2m │ gzip:   1.43 kB[22m
+2026-12-31T06:19:46.2974803Z [2mdist/[22m[36mstatic/js/form-BDTA_i-I.js                                                                  [39m[1m[2m    3.01 kB[22m[1m[22m[2m │ gzip:   1.27 kB[22m
+2026-12-31T06:19:46.2976623Z [2mdist/[22m[36mstatic/js/tool-D8kXk1l-.js                                                                  [39m[1m[2m    3.04 kB[22m[1m[22m[2m │ gzip:   1.16 kB[22m
+2026-12-31T06:19:46.2978475Z [2mdist/[22m[36mstatic/js/sentinel-sIU9HpHS.js                                                              [39m[1m[2m    3.13 kB[22m[1m[22m[2m │ gzip:   1.40 kB[22m
+2026-12-31T06:19:46.2980379Z [2mdist/[22m[36mstatic/js/authRole-D7JtnGoo.js                                                              [39m[1m[2m    3.15 kB[22m[1m[22m[2m │ gzip:   1.52 kB[22m
+2026-12-31T06:19:46.2982219Z [2mdist/[22m[36mstatic/js/redis-D4ECyT6a.js                                                                 [39m[1m[2m    3.22 kB[22m[1m[22m[2m │ gzip:   1.24 kB[22m
+2026-12-31T06:19:46.2984238Z [2mdist/[22m[36mstatic/js/detail-5TTPKB2B.js                                                                [39m[1m[2m    3.25 kB[22m[1m[22m[2m │ gzip:   1.46 kB[22m
+2026-12-31T06:19:46.2986097Z [2mdist/[22m[36mstatic/js/time-range-D3dxgtLj.js                                                            [39m[1m[2m    3.35 kB[22m[1m[22m[2m │ gzip:   1.40 kB[22m
+2026-12-31T06:19:46.2987949Z [2mdist/[22m[36mstatic/js/lock-COFGGJHo.js                                                                  [39m[1m[2m    3.37 kB[22m[1m[22m[2m │ gzip:   1.87 kB[22m
+2026-12-31T06:19:46.2989773Z [2mdist/[22m[36mstatic/js/dict-Bi_GqSXR.js                                                                  [39m[1m[2m    3.43 kB[22m[1m[22m[2m │ gzip:   1.46 kB[22m
+2026-12-31T06:19:46.2991802Z [2mdist/[22m[36mstatic/js/selectUser.vue_vue_type_script_setup_true_name_SelectUser_lang-DFQkJ8Uk.js        [39m[1m[2m    3.44 kB[22m[1m[22m[2m │ gzip:   1.59 kB[22m
+2026-12-31T06:19:46.2994020Z [2mdist/[22m[36mstatic/js/system-DcNSH_Fq.js                                                                [39m[1m[2m    3.44 kB[22m[1m[22m[2m │ gzip:   1.57 kB[22m
+2026-12-31T06:19:46.2995870Z [2mdist/[22m[36mstatic/js/number-D4hB_nHC.js                                                                [39m[1m[2m    3.67 kB[22m[1m[22m[2m │ gzip:   1.69 kB[22m
+2026-12-31T06:19:46.2997733Z [2mdist/[22m[36mstatic/js/register-BPrrpF3f.js                                                              [39m[1m[2m    3.71 kB[22m[1m[22m[2m │ gzip:   1.66 kB[22m
+2026-12-31T06:19:46.2999599Z [2mdist/[22m[36mstatic/js/date-B1FSITvi.js                                                                  [39m[1m[2m    3.72 kB[22m[1m[22m[2m │ gzip:   0.88 kB[22m
+2026-12-31T06:19:46.3001414Z [2mdist/[22m[36mstatic/js/qq-D8j4O83Y.js                                                                    [39m[1m[2m    3.98 kB[22m[1m[22m[2m │ gzip:   1.81 kB[22m
+2026-12-31T06:19:46.3033729Z [2mdist/[22m[36mstatic/js/online-C2ZP8pdY.js                                                                [39m[1m[2m    4.25 kB[22m[1m[22m[2m │ gzip:   1.88 kB[22m
+2026-12-31T06:19:46.3035601Z [2mdist/[22m[36mstatic/js/authUser-BKqpgpWG.js                                                              [39m[1m[2m    4.56 kB[22m[1m[22m[2m │ gzip:   1.98 kB[22m
+2026-12-31T06:19:46.3037443Z [2mdist/[22m[36mstatic/js/color-y1Sshoou.js                                                                 [39m[1m[2m    4.58 kB[22m[1m[22m[2m │ gzip:   1.65 kB[22m
+2026-12-31T06:19:46.3039768Z [2mdist/[22m[36mstatic/js/DraggableItem.vue_vue_type_script_setup_true_name_DraggableItem_lang-Cha01dwU.js  [39m[1m[2m    5.15 kB[22m[1m[22m[2m │ gzip:   2.28 kB[22m
+2026-12-31T06:19:46.3041973Z [2mdist/[22m[36mstatic/js/view.vue_vue_type_script_setup_true_lang-Bxqw_zKl.js                              [39m[1m[2m    5.41 kB[22m[1m[22m[2m │ gzip:   1.65 kB[22m
+2026-12-31T06:19:46.3044232Z [2mdist/[22m[36mstatic/js/detail.vue_vue_type_script_setup_true_lang-C-5LeE92.js                            [39m[1m[2m    5.89 kB[22m[1m[22m[2m │ gzip:   1.99 kB[22m
+2026-12-31T06:19:46.3046190Z [2mdist/[22m[36mstatic/js/logininfor-BVhBP9d3.js                                                            [39m[1m[2m    6.07 kB[22m[1m[22m[2m │ gzip:   2.37 kB[22m
+2026-12-31T06:19:46.3048001Z [2mdist/[22m[36mstatic/js/log-CCdoGl7k.js                                                                   [39m[1m[2m    6.38 kB[22m[1m[22m[2m │ gzip:   2.53 kB[22m
+2026-12-31T06:19:46.3049864Z [2mdist/[22m[36mstatic/js/editTable-I4okgbfN.js                                                             [39m[1m[2m    6.66 kB[22m[1m[22m[2m │ gzip:   2.39 kB[22m
+2026-12-31T06:19:46.3051705Z [2mdist/[22m[36mstatic/js/operlog-CoKpc06L.js                                                               [39m[1m[2m    7.30 kB[22m[1m[22m[2m │ gzip:   2.69 kB[22m
+2026-12-31T06:19:46.3053712Z [2mdist/[22m[36mstatic/js/post-DkDQso-p.js                                                                  [39m[1m[2m    7.87 kB[22m[1m[22m[2m │ gzip:   2.71 kB[22m
+2026-12-31T06:19:46.3055564Z [2mdist/[22m[36mstatic/js/notice-L9qUNqi-.js                                                                [39m[1m[2m    8.03 kB[22m[1m[22m[2m │ gzip:   2.78 kB[22m
+2026-12-31T06:19:46.3057360Z [2mdist/[22m[36mstatic/js/gen-B2kiO00s.js                                                                   [39m[1m[2m    8.06 kB[22m[1m[22m[2m │ gzip:   3.09 kB[22m
+2026-12-31T06:19:46.3059212Z [2mdist/[22m[36mstatic/js/config-DLTTf53e.js                                                                [39m[1m[2m    8.48 kB[22m[1m[22m[2m │ gzip:   2.84 kB[22m
+2026-12-31T06:19:46.3061041Z [2mdist/[22m[36mstatic/js/dict-C8YN0q9J.js                                                                  [39m[1m[2m    8.89 kB[22m[1m[22m[2m │ gzip:   3.15 kB[22m
+2026-12-31T06:19:46.3093096Z [2mdist/[22m[36mstatic/js/dept-DwIiZnBy.js                                                                  [39m[1m[2m    9.11 kB[22m[1m[22m[2m │ gzip:   3.13 kB[22m
+2026-12-31T06:19:46.3095018Z [2mdist/[22m[36mstatic/js/detail-BsSYBYmJ.js                                                                [39m[1m[2m    9.17 kB[22m[1m[22m[2m │ gzip:   2.47 kB[22m
+2026-12-31T06:19:46.3096852Z [2mdist/[22m[36mstatic/js/data-Ca-SNiJB.js                                                                  [39m[1m[2m    9.71 kB[22m[1m[22m[2m │ gzip:   3.27 kB[22m
+2026-12-31T06:19:46.3098836Z [2mdist/[22m[36mstatic/js/genInfoForm.vue_vue_type_script_setup_true_lang-CCmMT5Xu.js                       [39m[1m[2m   10.39 kB[22m[1m[22m[2m │ gzip:   2.75 kB[22m
+2026-12-31T06:19:46.3100819Z [2mdist/[22m[36mstatic/js/role-BXOYmefO.js                                                                  [39m[1m[2m   14.36 kB[22m[1m[22m[2m │ gzip:   4.53 kB[22m
+2026-12-31T06:19:46.3103068Z [2mdist/[22m[36mstatic/js/menu-BOuDLs4Q.js                                                                  [39m[1m[2m   23.62 kB[22m[1m[22m[2m │ gzip:   6.77 kB[22m
+2026-12-31T06:19:46.3104859Z [2mdist/[22m[36mstatic/js/user-zMKc4AV1.js                                                                  [39m[1m[2m   25.34 kB[22m[1m[22m[2m │ gzip:   8.33 kB[22m
+2026-12-31T06:19:46.3106716Z [2mdist/[22m[36mstatic/js/userAvatar-DT-SbRkZ.js                                                            [39m[1m[2m   33.60 kB[22m[1m[22m[2m │ gzip:   9.50 kB[22m
+2026-12-31T06:19:46.3108798Z [2mdist/[22m[36mstatic/js/RightPanel-B6F515Hx.js                                                            [39m[1m[2m   39.47 kB[22m[1m[22m[2m │ gzip:   8.69 kB[22m
+2026-12-31T06:19:46.3110639Z [2mdist/[22m[36mstatic/js/job-C7M-3Grb.js                                                                   [39m[1m[2m   47.52 kB[22m[1m[22m[2m │ gzip:  10.77 kB[22m
+2026-12-31T06:19:46.3112624Z [2mdist/[22m[36mstatic/js/views-C206wxjk.js                                                                 [39m[1m[2m   54.13 kB[22m[1m[22m[2m │ gzip:  16.30 kB[22m
+2026-12-31T06:19:46.3114458Z [2mdist/[22m[36mstatic/js/login-BGkWJnsh.js                                                                 [39m[1m[2m   61.91 kB[22m[1m[22m[2m │ gzip:  20.31 kB[22m
+2026-12-31T06:19:46.3116263Z [2mdist/[22m[36mstatic/js/build-DeWxJk7e.js                                                                 [39m[1m[2m  133.86 kB[22m[1m[22m[2m │ gzip:  36.30 kB[22m
+2026-12-31T06:19:46.3118085Z [2mdist/[22m[36mstatic/js/quill-DIOMvhCN.js                                                                 [39m[1m[2m  147.90 kB[22m[1m[22m[2m │ gzip:  42.28 kB[22m
+2026-12-31T06:19:46.3119901Z [2mdist/[22m[36mstatic/js/index-BPsb53MP.js                                                                 [39m[1m[2m  150.70 kB[22m[1m[22m[2m │ gzip:  55.09 kB[22m
+2026-12-31T06:19:46.3121753Z [2mdist/[22m[36mstatic/js/index-CzD4bsw0.js                                                                 [39m[1m[2m1,647.50 kB[22m[1m[22m[2m │ gzip: 547.73 kB[22m
+2026-12-31T06:19:46.3152989Z [32m✓ built in 14.17s[39m

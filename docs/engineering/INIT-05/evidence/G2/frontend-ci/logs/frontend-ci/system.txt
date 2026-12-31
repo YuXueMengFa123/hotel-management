@@ -1,0 +1,8 @@
+2026-12-31T06:19:07.5480000Z Requested labels: ubuntu-latest
+2026-12-31T06:19:07.5480000Z Job defined at: YuXueMengFa123/hotel-management/.github/workflows/frontend-ci.yml@refs/heads/feature/init-05-platform-base
+2026-12-31T06:19:07.5480000Z Waiting for a runner to pick up this job...
+2026-12-31T06:19:07.5450000Z Evaluating frontend-ci.if
+2026-12-31T06:19:07.5450000Z Evaluating: success()
+2026-12-31T06:19:07.5450000Z Result: true
+2026-12-31T06:19:07.9090000Z Job is about to start running on the hosted runner: GitHub Actions 1000000061
+2026-12-31T06:19:07.9100000Z Job is waiting for a hosted runner to come online.

@@ -1,0 +1,422 @@
+﻿2026-12-31T06:19:15.3775142Z Current runner version: '2.338.2'
+2026-12-31T06:19:15.3799664Z ##[group]Runner Image Provisioner
+2026-12-31T06:19:15.3800629Z Hosted Compute Agent
+2026-12-31T06:19:15.3801267Z Version: 20261207.648
+2026-12-31T06:19:15.3802006Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-31T06:19:15.3802944Z Build Date: 2026-12-07T12:11:09Z
+2026-12-31T06:19:15.3803685Z Worker ID: {86a5eb30-9c59-4601-bda9-988dc0dccfcd}
+2026-12-31T06:19:15.3804490Z Region: northcentralus
+2026-12-31T06:19:15.3805093Z Cloud: Azure
+2026-12-31T06:19:15.3805759Z ##[endgroup]
+2026-12-31T06:19:15.3807252Z ##[group]Operating System
+2026-12-31T06:19:15.3807906Z Ubuntu
+2026-12-31T06:19:15.3808526Z 26.04.1
+2026-12-31T06:19:15.3809064Z LTS
+2026-12-31T06:19:15.3809610Z ##[endgroup]
+2026-12-31T06:19:15.3810247Z ##[group]Runner Image
+2026-12-31T06:19:15.3810857Z Image: ubuntu-26.04
+2026-12-31T06:19:15.3811500Z Version: 20261214.36.1
+2026-12-31T06:19:15.3813161Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-31T06:19:15.3814881Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-31T06:19:15.3815896Z ##[endgroup]
+2026-12-31T06:19:15.3817103Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T06:19:15.3819240Z Contents: read
+2026-12-31T06:19:15.3820025Z Metadata: read
+2026-12-31T06:19:15.3820608Z ##[endgroup]
+2026-12-31T06:19:15.3822927Z Secret source: Actions
+2026-12-31T06:19:15.3824008Z Cache mode: write
+2026-12-31T06:19:15.3824971Z Prepare workflow directory
+2026-12-31T06:19:15.4187495Z Prepare all required actions
+2026-12-31T06:19:15.4261436Z Getting action download info
+2026-12-31T06:19:15.7108049Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T06:19:15.8274645Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-31T06:19:15.9023532Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T06:19:16.0927298Z Complete job name: frontend-ci
+2026-12-31T06:19:16.1815955Z ##[group]Run actions/checkout@v4
+2026-12-31T06:19:16.1816868Z with:
+2026-12-31T06:19:16.1817387Z   repository: YuXueMengFa123/hotel-management
+2026-12-31T06:19:16.1821481Z   token: ***
+2026-12-31T06:19:16.1821954Z   ssh-strict: true
+2026-12-31T06:19:16.1822580Z   ssh-user: git
+2026-12-31T06:19:16.1823059Z   persist-credentials: true
+2026-12-31T06:19:16.1823573Z   clean: true
+2026-12-31T06:19:16.1824037Z   sparse-checkout-cone-mode: true
+2026-12-31T06:19:16.1824583Z   fetch-depth: 1
+2026-12-31T06:19:16.1825026Z   fetch-tags: false
+2026-12-31T06:19:16.1825485Z   show-progress: true
+2026-12-31T06:19:16.1825964Z   lfs: false
+2026-12-31T06:19:16.1826410Z   submodules: false
+2026-12-31T06:19:16.1826886Z   set-safe-directory: true
+2026-12-31T06:19:16.1827433Z   allow-unsafe-pr-checkout: false
+2026-12-31T06:19:16.1828231Z ##[endgroup]
+2026-12-31T06:19:16.2967730Z Syncing repository: YuXueMengFa123/hotel-management
+2026-12-31T06:19:16.2971067Z ##[group]Getting Git version info
+2026-12-31T06:19:16.2972787Z Working directory is '/home/runner/work/hotel-management/hotel-management'
+2026-12-31T06:19:16.2974858Z [command]/usr/bin/git version
+2026-12-31T06:19:16.2975777Z git version 2.56.1
+2026-12-31T06:19:16.2978594Z ##[endgroup]
+2026-12-31T06:19:16.2991344Z Temporarily overriding HOME='/home/runner/work/_temp/5380f58b-f5ea-4bd9-b3dd-5f744639a1d0' before making global git config changes
+2026-12-31T06:19:16.2993893Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T06:19:16.2995187Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hotel-management/hotel-management
+2026-12-31T06:19:16.3071771Z Deleting the contents of '/home/runner/work/hotel-management/hotel-management'
+2026-12-31T06:19:16.3075631Z ##[group]Initializing the repository
+2026-12-31T06:19:16.3081807Z [command]/usr/bin/git init /home/runner/work/hotel-management/hotel-management
+2026-12-31T06:19:16.3314297Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T06:19:16.3316233Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T06:19:16.3318044Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T06:19:16.3320053Z hint: call:
+2026-12-31T06:19:16.3321288Z hint:
+2026-12-31T06:19:16.3322653Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T06:19:16.3323776Z hint:
+2026-12-31T06:19:16.3324797Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T06:19:16.3326472Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T06:19:16.3327776Z hint:
+2026-12-31T06:19:16.3328498Z hint: 	git branch -m <name>
+2026-12-31T06:19:16.3329305Z hint:
+2026-12-31T06:19:16.3330372Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T06:19:16.3337746Z Initialized empty Git repository in /home/runner/work/hotel-management/hotel-management/.git/
+2026-12-31T06:19:16.3353474Z [command]/usr/bin/git remote add origin https://github.com/YuXueMengFa123/hotel-management
+2026-12-31T06:19:16.3460088Z ##[endgroup]
+2026-12-31T06:19:16.3460933Z ##[group]Disabling automatic garbage collection
+2026-12-31T06:19:16.3461708Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T06:19:16.3515652Z ##[endgroup]
+2026-12-31T06:19:16.3517385Z ##[group]Setting up auth
+2026-12-31T06:19:16.3543988Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T06:19:16.3593292Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T06:19:16.4933916Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T06:19:16.4970096Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T06:19:16.5248145Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T06:19:16.5286986Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T06:19:16.5563856Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T06:19:16.5604041Z ##[endgroup]
+2026-12-31T06:19:16.5604865Z ##[group]Fetching the repository
+2026-12-31T06:19:16.5614118Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a67964b00d116e55e47f03f64c30b105baf9dfd0:refs/remotes/origin/feature/init-05-platform-base
+2026-12-31T06:19:17.2090697Z From https://github.com/YuXueMengFa123/hotel-management
+2026-12-31T06:19:17.2104953Z  * [new ref]         a67964b00d116e55e47f03f64c30b105baf9dfd0 -> origin/feature/init-05-platform-base
+2026-12-31T06:19:17.2108672Z ##[endgroup]
+2026-12-31T06:19:17.2110116Z ##[group]Determining the checkout info
+2026-12-31T06:19:17.2111657Z ##[endgroup]
+2026-12-31T06:19:17.2112877Z [command]/usr/bin/git sparse-checkout disable
+2026-12-31T06:19:17.2169678Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T06:19:17.2208935Z ##[group]Checking out the ref
+2026-12-31T06:19:17.2210238Z [command]/usr/bin/git checkout --progress --force -B feature/init-05-platform-base refs/remotes/origin/feature/init-05-platform-base
+2026-12-31T06:19:17.3144898Z Switched to a new branch 'feature/init-05-platform-base'
+2026-12-31T06:19:17.3153886Z branch 'feature/init-05-platform-base' set up to track 'origin/feature/init-05-platform-base'.
+2026-12-31T06:19:17.3158249Z ##[endgroup]
+2026-12-31T06:19:17.3207517Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T06:19:17.3232282Z a67964b00d116e55e47f03f64c30b105baf9dfd0
+2026-12-31T06:19:17.3696085Z ##[group]Run actions/setup-node@v4
+2026-12-31T06:19:17.3697500Z with:
+2026-12-31T06:19:17.3698517Z   node-version: 22
+2026-12-31T06:19:17.3699595Z   cache: npm
+2026-12-31T06:19:17.3700855Z   cache-dependency-path: frontend/package-lock.json
+2026-12-31T06:19:17.3702392Z   always-auth: false
+2026-12-31T06:19:17.3703692Z   check-latest: false
+2026-12-31T06:19:17.3714765Z   token: ***
+2026-12-31T06:19:17.3715827Z ##[endgroup]
+2026-12-31T06:19:17.5197527Z (node:2342) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:19:17.5201979Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:19:17.5207430Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2026-12-31T06:19:17.5210800Z ##[group]Environment details
+2026-12-31T06:19:17.9463500Z node: v22.24.0
+2026-12-31T06:19:17.9464379Z npm: 10.9.9
+2026-12-31T06:19:17.9464919Z yarn: 1.22.22
+2026-12-31T06:19:17.9465760Z ##[endgroup]
+2026-12-31T06:19:17.9487564Z [command]/opt/hostedtoolcache/node/22.24.0/x64/bin/npm config get cache
+2026-12-31T06:19:18.0689433Z /home/runner/.npm
+2026-12-31T06:19:18.1815311Z npm cache is not found
+2026-12-31T06:19:18.1963634Z ##[group]Run set -euo pipefail
+2026-12-31T06:19:18.1964080Z [36;1mset -euo pipefail[0m
+2026-12-31T06:19:18.1964411Z [36;1mmkdir -p build-logs[0m
+2026-12-31T06:19:18.1964886Z [36;1mnpm --prefix frontend ci 2>&1 | tee build-logs/frontend-ci-install.log[0m
+2026-12-31T06:19:18.2015560Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:19:18.2016018Z ##[endgroup]
+2026-12-31T06:19:20.3037527Z npm warn deprecated urix@0.1.0: Please see https://github.com/lydell/urix#deprecated
+2026-12-31T06:19:21.0740452Z npm warn deprecated stable@0.1.8: Modern JS already guarantees Array#sort() is a stable sort, so this library is deprecated. See the compatibility table on MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#browser_compatibility
+2026-12-31T06:19:21.1723465Z npm warn deprecated source-map-url@0.4.1: See https://github.com/lydell/source-map-url#deprecated
+2026-12-31T06:19:21.1741506Z npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead
+2026-12-31T06:19:21.1860830Z npm warn deprecated source-map-resolve@0.5.3: See https://github.com/lydell/source-map-resolve#deprecated
+2026-12-31T06:19:21.8544950Z npm warn deprecated resolve-url@0.2.1: https://github.com/lydell/resolve-url#deprecated
+2026-12-31T06:19:23.2708753Z npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+2026-12-31T06:19:30.7345756Z 
+2026-12-31T06:19:30.7346656Z added 543 packages, and audited 544 packages in 12s
+2026-12-31T06:19:30.7347665Z 
+2026-12-31T06:19:30.7348008Z 134 packages are looking for funding
+2026-12-31T06:19:30.7348778Z   run `npm fund` for details
+2026-12-31T06:19:30.7490860Z 
+2026-12-31T06:19:30.7491659Z 20 vulnerabilities (5 moderate, 15 high)
+2026-12-31T06:19:30.7492258Z 
+2026-12-31T06:19:30.7492999Z To address issues that do not require attention, run:
+2026-12-31T06:19:30.7493772Z   npm audit fix
+2026-12-31T06:19:30.7494147Z 
+2026-12-31T06:19:30.7494869Z To address all issues (including breaking changes), run:
+2026-12-31T06:19:30.7495676Z   npm audit fix --force
+2026-12-31T06:19:30.7496113Z 
+2026-12-31T06:19:30.7503258Z Run `npm audit` for details.
+2026-12-31T06:19:30.8099444Z ##[group]Run set -euo pipefail
+2026-12-31T06:19:30.8099806Z [36;1mset -euo pipefail[0m
+2026-12-31T06:19:30.8100068Z [36;1mmkdir -p build-logs[0m
+2026-12-31T06:19:30.8100491Z [36;1mnpm --prefix frontend run build:prod 2>&1 | tee build-logs/frontend-ci-build.log[0m
+2026-12-31T06:19:30.8140544Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:19:30.8140914Z ##[endgroup]
+2026-12-31T06:19:30.9171837Z 
+2026-12-31T06:19:30.9172864Z > ruoyi@3.6.9 build:prod
+2026-12-31T06:19:30.9173411Z > vite build
+2026-12-31T06:19:30.9173593Z 
+2026-12-31T06:19:31.9968325Z [36mvite v6.4.6 [32mbuilding for production...[36m[39m
+2026-12-31T06:19:32.2703429Z [33m[1m(!) %VITE_APP_TITLE% is not defined in env variables found in /index.html. Is the variable mistyped?[22m[39m
+2026-12-31T06:19:32.3080973Z transforming...
+2026-12-31T06:19:34.6077289Z [33mnode_modules/element-plus/node_modules/@vueuse/core/dist/index.js (3362:0): A comment
+2026-12-31T06:19:34.6077972Z 
+2026-12-31T06:19:34.6078291Z "/* #__PURE__ */"
+2026-12-31T06:19:34.6078516Z 
+2026-12-31T06:19:34.6080350Z in "node_modules/element-plus/node_modules/@vueuse/core/dist/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+2026-12-31T06:19:34.6174585Z [33mnode_modules/element-plus/node_modules/@vueuse/core/dist/index.js (5780:22): A comment
+2026-12-31T06:19:34.6175636Z 
+2026-12-31T06:19:34.6178956Z "/* #__PURE__ */"
+2026-12-31T06:19:44.5798571Z 
+2026-12-31T06:19:44.5801226Z in "node_modules/element-plus/node_modules/@vueuse/core/dist/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+2026-12-31T06:19:44.5803350Z [32m✓[39m 2237 modules transformed.
+2026-12-31T06:19:45.3554435Z rendering chunks...
+2026-12-31T06:19:46.0481923Z computing gzip size...
+2026-12-31T06:19:46.1904658Z [2mdist/[22m[32mstatic/png/404_cloud-CPexjtDj.png                                                           [39m[1m[2m    4.77 kB[22m[1m[22m
+2026-12-31T06:19:46.1933854Z [2mdist/[22m[32mindex.html                                                                                  [39m[1m[2m    5.39 kB[22m[1m[22m[2m │ gzip:   1.39 kB[22m
+2026-12-31T06:19:46.1963860Z [2mdist/[22m[32mstatic/png/logo-BjsPc2xl.png                                                                [39m[1m[2m    5.66 kB[22m[1m[22m
+2026-12-31T06:19:46.1993937Z [2mdist/[22m[32mstatic/jpg/profile-DruvkrZU.jpg                                                             [39m[1m[2m   81.13 kB[22m[1m[22m
+2026-12-31T06:19:46.2014047Z [2mdist/[22m[32mstatic/png/404-N4aRkdWY.png                                                                 [39m[1m[2m   98.07 kB[22m[1m[22m
+2026-12-31T06:19:46.2015916Z [2mdist/[22m[32mstatic/png/pay-2ZbgPnxn.png                                                                 [39m[1m[2m  140.72 kB[22m[1m[22m
+2026-12-31T06:19:46.2043766Z [2mdist/[22m[32mstatic/gif/401-HGF6Q5qM.gif                                                                 [39m[1m[2m  164.23 kB[22m[1m[22m
+2026-12-31T06:19:46.2073755Z [2mdist/[22m[32mstatic/jpg/login-background-Yn3y1TP_.jpg                                                    [39m[1m[2m  521.28 kB[22m[1m[22m
+2026-12-31T06:19:46.2103903Z [2mdist/[22m[35mstatic/css/detail-p4h07N74.css                                                              [39m[1m[2m    0.04 kB[22m[1m[22m[2m │ gzip:   0.06 kB[22m
+2026-12-31T06:19:46.2144048Z [2mdist/[22m[35mstatic/css/ReadUsers-DLR940-N.css                                                           [39m[1m[2m    0.15 kB[22m[1m[22m[2m │ gzip:   0.13 kB[22m
+2026-12-31T06:19:46.2163894Z [2mdist/[22m[35mstatic/css/401-D4pobeJI.css                                                                 [39m[1m[2m    0.75 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+2026-12-31T06:19:46.2194416Z [2mdist/[22m[35mstatic/css/views-CkPrrnE-.css                                                               [39m[1m[2m    0.87 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+2026-12-31T06:19:46.2196471Z [2mdist/[22m[35mstatic/css/IconsDialog-BE0z0ajF.css                                                         [39m[1m[2m    0.87 kB[22m[1m[22m[2m │ gzip:   0.40 kB[22m
+2026-12-31T06:19:46.2225787Z [2mdist/[22m[35mstatic/css/register-CTYT-sOd.css                                                            [39m[1m[2m    1.00 kB[22m[1m[22m[2m │ gzip:   0.45 kB[22m
+2026-12-31T06:19:46.2253927Z [2mdist/[22m[35mstatic/css/menu-D8X_c9ag.css                                                                [39m[1m[2m    1.16 kB[22m[1m[22m[2m │ gzip:   0.38 kB[22m
+2026-12-31T06:19:46.2283882Z [2mdist/[22m[35mstatic/css/login-B8toG8lX.css                                                               [39m[1m[2m    1.25 kB[22m[1m[22m[2m │ gzip:   0.54 kB[22m
+2026-12-31T06:19:46.2304669Z [2mdist/[22m[35mstatic/css/RightPanel-7khNIJpA.css                                                          [39m[1m[2m    1.93 kB[22m[1m[22m[2m │ gzip:   0.70 kB[22m
+2026-12-31T06:19:46.2323849Z [2mdist/[22m[35mstatic/css/detail-DWJt5MNS.css                                                              [39m[1m[2m    2.03 kB[22m[1m[22m[2m │ gzip:   0.61 kB[22m
+2026-12-31T06:19:46.2343879Z [2mdist/[22m[35mstatic/css/job-CvF5PnAT.css                                                                 [39m[1m[2m    2.52 kB[22m[1m[22m[2m │ gzip:   0.63 kB[22m
+2026-12-31T06:19:46.2373799Z [2mdist/[22m[35mstatic/css/404-r0escAwi.css                                                                 [39m[1m[2m    2.85 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+2026-12-31T06:19:46.2403838Z [2mdist/[22m[35mstatic/css/user-BuxMpYC-.css                                                                [39m[1m[2m    3.30 kB[22m[1m[22m[2m │ gzip:   0.91 kB[22m
+2026-12-31T06:19:46.2405805Z [2mdist/[22m[35mstatic/css/lock-BFj5iMIL.css                                                                [39m[1m[2m    3.31 kB[22m[1m[22m[2m │ gzip:   1.11 kB[22m
+2026-12-31T06:19:46.2433983Z [2mdist/[22m[35mstatic/css/userAvatar-UNNaPRrZ.css                                                          [39m[1m[2m    3.57 kB[22m[1m[22m[2m │ gzip:   1.11 kB[22m
+2026-12-31T06:19:46.2463962Z [2mdist/[22m[35mstatic/css/build-CSchXVDV.css                                                               [39m[1m[2m    9.04 kB[22m[1m[22m[2m │ gzip:   1.44 kB[22m
+2026-12-31T06:19:46.2503951Z [2mdist/[22m[35mstatic/css/index-DwRB0Yck.css                                                               [39m[1m[2m  477.28 kB[22m[1m[22m[2m │ gzip:  66.51 kB[22m
+2026-12-31T06:19:46.2523864Z [2mdist/[22m[36mstatic/js/detail-B4QMAttP.js                                                                [39m[1m[2m    0.13 kB[22m[1m[22m[2m │ gzip:   0.13 kB[22m
+2026-12-31T06:19:46.2525801Z [2mdist/[22m[36mstatic/js/basicInfoForm-C3_rgqa8.js                                                         [39m[1m[2m    0.13 kB[22m[1m[22m[2m │ gzip:   0.14 kB[22m
+2026-12-31T06:19:46.2527800Z [2mdist/[22m[36mstatic/js/CodeTypeDialog-BhqTwBV5.js                                                        [39m[1m[2m    0.14 kB[22m[1m[22m[2m │ gzip:   0.14 kB[22m
+2026-12-31T06:19:46.2529626Z [2mdist/[22m[36mstatic/js/TreeNodeDialog-756nYR-a.js                                                        [39m[1m[2m    0.14 kB[22m[1m[22m[2m │ gzip:   0.14 kB[22m
+2026-12-31T06:19:46.2531411Z [2mdist/[22m[36mstatic/js/view-CuTliKbr.js                                                                  [39m[1m[2m    0.15 kB[22m[1m[22m[2m │ gzip:   0.15 kB[22m
+2026-12-31T06:19:46.2563513Z [2mdist/[22m[36mstatic/js/userInfo-CTAhmZOI.js                                                              [39m[1m[2m    0.16 kB[22m[1m[22m[2m │ gzip:   0.14 kB[22m
+2026-12-31T06:19:46.2565987Z [2mdist/[22m[36mstatic/js/importTable-DyMkQTqj.js                                                           [39m[1m[2m    0.16 kB[22m[1m[22m[2m │ gzip:   0.15 kB[22m
+2026-12-31T06:19:46.2567929Z [2mdist/[22m[36mstatic/js/genInfoForm-DMg4FPGV.js                                                           [39m[1m[2m    0.16 kB[22m[1m[22m[2m │ gzip:   0.15 kB[22m
+2026-12-31T06:19:46.2570147Z [2mdist/[22m[36mstatic/js/selectUser-D9goBzYA.js                                                            [39m[1m[2m    0.17 kB[22m[1m[22m[2m │ gzip:   0.16 kB[22m
+2026-12-31T06:19:46.2572349Z [2mdist/[22m[36mstatic/js/DraggableItem-0Eo1fVRo.js                                                         [39m[1m[2m    0.18 kB[22m[1m[22m[2m │ gzip:   0.16 kB[22m
+2026-12-31T06:19:46.2574394Z [2mdist/[22m[36mstatic/js/resetPwd-DVtuWOyF.js                                                              [39m[1m[2m    0.19 kB[22m[1m[22m[2m │ gzip:   0.17 kB[22m
+2026-12-31T06:19:46.2576249Z [2mdist/[22m[36mstatic/js/redirect-Daguuygi.js                                                              [39m[1m[2m    0.24 kB[22m[1m[22m[2m │ gzip:   0.20 kB[22m
+2026-12-31T06:19:46.2578121Z [2mdist/[22m[36mstatic/js/chart-BsLMrzXU.js                                                                 [39m[1m[2m    0.26 kB[22m[1m[22m[2m │ gzip:   0.21 kB[22m
+2026-12-31T06:19:46.2579959Z [2mdist/[22m[36mstatic/js/size-ZHpVw-nA.js                                                                  [39m[1m[2m    0.31 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m
+2026-12-31T06:19:46.2581783Z [2mdist/[22m[36mstatic/js/link-C93f4PgI.js                                                                  [39m[1m[2m    0.38 kB[22m[1m[22m[2m │ gzip:   0.27 kB[22m
+2026-12-31T06:19:46.2583791Z [2mdist/[22m[36mstatic/js/guide-DZWUPi2j.js                                                                 [39m[1m[2m    0.42 kB[22m[1m[22m[2m │ gzip:   0.31 kB[22m
+2026-12-31T06:19:46.2585626Z [2mdist/[22m[36mstatic/js/money-B1qqPuhn.js                                                                 [39m[1m[2m    0.43 kB[22m[1m[22m[2m │ gzip:   0.31 kB[22m
+2026-12-31T06:19:46.2587456Z [2mdist/[22m[36mstatic/js/drag-BG1_I1vT.js                                                                  [39m[1m[2m    0.45 kB[22m[1m[22m[2m │ gzip:   0.31 kB[22m
+2026-12-31T06:19:46.2589284Z [2mdist/[22m[36mstatic/js/email-Dig28Vt2.js                                                                 [39m[1m[2m    0.48 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+2026-12-31T06:19:46.2591159Z [2mdist/[22m[36mstatic/js/documentation-uH9BvL5U.js                                                         [39m[1m[2m    0.52 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+2026-12-31T06:19:46.2623285Z [2mdist/[22m[36mstatic/js/fullscreen-0JHt5yWX.js                                                            [39m[1m[2m    0.55 kB[22m[1m[22m[2m │ gzip:   0.34 kB[22m
+2026-12-31T06:19:46.2625213Z [2mdist/[22m[36mstatic/js/excel-D3hj5F35.js                                                                 [39m[1m[2m    0.56 kB[22m[1m[22m[2m │ gzip:   0.32 kB[22m
+2026-12-31T06:19:46.2627040Z [2mdist/[22m[36mstatic/js/user-DqMuW5cU.js                                                                  [39m[1m[2m    0.57 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+2026-12-31T06:19:46.2628895Z [2mdist/[22m[36mstatic/js/lock-Bexeb9hp.js                                                                  [39m[1m[2m    0.57 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+2026-12-31T06:19:46.2630759Z [2mdist/[22m[36mstatic/js/type-Bek5nXlB.js                                                                  [39m[1m[2m    0.60 kB[22m[1m[22m[2m │ gzip:   0.23 kB[22m
+2026-12-31T06:19:46.2632729Z [2mdist/[22m[36mstatic/js/job-B8qpSYX5.js                                                                   [39m[1m[2m    0.62 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m
+2026-12-31T06:19:46.2634815Z [2mdist/[22m[36mstatic/js/example-CnLLAFb9.js                                                               [39m[1m[2m    0.63 kB[22m[1m[22m[2m │ gzip:   0.35 kB[22m
+2026-12-31T06:19:46.2636656Z [2mdist/[22m[36mstatic/js/menu-CG8Gp7P8.js                                                                  [39m[1m[2m    0.65 kB[22m[1m[22m[2m │ gzip:   0.24 kB[22m
+2026-12-31T06:19:46.2638496Z [2mdist/[22m[36mstatic/js/table-5PRh60AQ.js                                                                 [39m[1m[2m    0.70 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m
+2026-12-31T06:19:46.2640498Z [2mdist/[22m[36mstatic/js/gen-7ZRB2VLx.js                                                                   [39m[1m[2m    0.71 kB[22m[1m[22m[2m │ gzip:   0.25 kB[22m
+2026-12-31T06:19:46.2642361Z [2mdist/[22m[36mstatic/js/star-kST8a72V.js                                                                  [39m[1m[2m    0.71 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+2026-12-31T06:19:46.2644389Z [2mdist/[22m[36mstatic/js/slider-BGfehM6X.js                                                                [39m[1m[2m    0.73 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+2026-12-31T06:19:46.2646292Z [2mdist/[22m[36mstatic/js/education-47KsSYIl.js                                                             [39m[1m[2m    0.76 kB[22m[1m[22m[2m │ gzip:   0.46 kB[22m
+2026-12-31T06:19:46.2648159Z [2mdist/[22m[36mstatic/js/search-CUfclCsR.js                                                                [39m[1m[2m    0.79 kB[22m[1m[22m[2m │ gzip:   0.42 kB[22m
+2026-12-31T06:19:46.2650014Z [2mdist/[22m[36mstatic/js/tab-nA3f0aBt.js                                                                   [39m[1m[2m    0.80 kB[22m[1m[22m[2m │ gzip:   0.37 kB[22m
+2026-12-31T06:19:46.2651837Z [2mdist/[22m[36mstatic/js/moon-BOcjHwCq.js                                                                  [39m[1m[2m    0.81 kB[22m[1m[22m[2m │ gzip:   0.47 kB[22m
+2026-12-31T06:19:46.2683935Z [2mdist/[22m[36mstatic/js/message-UkR-VIBB.js                                                               [39m[1m[2m    0.85 kB[22m[1m[22m[2m │ gzip:   0.39 kB[22m
+2026-12-31T06:19:46.2685779Z [2mdist/[22m[36mstatic/js/code-DgJ8cT4a.js                                                                  [39m[1m[2m    0.88 kB[22m[1m[22m[2m │ gzip:   0.51 kB[22m
+2026-12-31T06:19:46.2687633Z [2mdist/[22m[36mstatic/js/theme-CyGq941x.js                                                                 [39m[1m[2m    0.88 kB[22m[1m[22m[2m │ gzip:   0.48 kB[22m
+2026-12-31T06:19:46.2689503Z [2mdist/[22m[36mstatic/js/switch-CvaargRJ.js                                                                [39m[1m[2m    0.90 kB[22m[1m[22m[2m │ gzip:   0.48 kB[22m
+2026-12-31T06:19:46.2691414Z [2mdist/[22m[36mstatic/js/peoples-BRYsIqmI.js                                                               [39m[1m[2m    0.91 kB[22m[1m[22m[2m │ gzip:   0.50 kB[22m
+2026-12-31T06:19:46.2693602Z [2mdist/[22m[36mstatic/js/bell-ugFdmrQn.js                                                                  [39m[1m[2m    0.93 kB[22m[1m[22m[2m │ gzip:   0.55 kB[22m
+2026-12-31T06:19:46.2695437Z [2mdist/[22m[36mstatic/js/druid-BybW_S_B.js                                                                 [39m[1m[2m    0.93 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+2026-12-31T06:19:46.2697254Z [2mdist/[22m[36mstatic/js/input-BJoPMnBW.js                                                                 [39m[1m[2m    0.96 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
+2026-12-31T06:19:46.2699092Z [2mdist/[22m[36mstatic/js/edit-D0DI9pAq.js                                                                  [39m[1m[2m    1.00 kB[22m[1m[22m[2m │ gzip:   0.51 kB[22m
+2026-12-31T06:19:46.2701128Z [2mdist/[22m[36mstatic/js/nested-B4d5u3hW.js                                                                [39m[1m[2m    1.01 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+2026-12-31T06:19:46.2703158Z [2mdist/[22m[36mstatic/js/textarea-CJWXlgbJ.js                                                              [39m[1m[2m    1.02 kB[22m[1m[22m[2m │ gzip:   0.54 kB[22m
+2026-12-31T06:19:46.2704969Z [2mdist/[22m[36mstatic/js/server-unS7EyF7.js                                                                [39m[1m[2m    1.02 kB[22m[1m[22m[2m │ gzip:   0.50 kB[22m
+2026-12-31T06:19:46.2706752Z [2mdist/[22m[36mstatic/js/row-CRXKIHjm.js                                                                   [39m[1m[2m    1.05 kB[22m[1m[22m[2m │ gzip:   0.57 kB[22m
+2026-12-31T06:19:46.2708797Z [2mdist/[22m[36mstatic/js/time-BVERp0sU.js                                                                  [39m[1m[2m    1.05 kB[22m[1m[22m[2m │ gzip:   0.56 kB[22m
+2026-12-31T06:19:46.2710573Z [2mdist/[22m[36mstatic/js/monitor-gwnnVq4l.js                                                               [39m[1m[2m    1.09 kB[22m[1m[22m[2m │ gzip:   0.65 kB[22m
+2026-12-31T06:19:46.2712317Z [2mdist/[22m[36mstatic/js/role-DUwmuV9r.js                                                                  [39m[1m[2m    1.14 kB[22m[1m[22m[2m │ gzip:   0.32 kB[22m
+2026-12-31T06:19:46.2744460Z [2mdist/[22m[36mstatic/js/tree-table-CnOS99I9.js                                                            [39m[1m[2m    1.15 kB[22m[1m[22m[2m │ gzip:   0.46 kB[22m
+2026-12-31T06:19:46.2746285Z [2mdist/[22m[36mstatic/js/eye-DqRz4sMZ.js                                                                   [39m[1m[2m    1.15 kB[22m[1m[22m[2m │ gzip:   0.59 kB[22m
+2026-12-31T06:19:46.2748121Z [2mdist/[22m[36mstatic/js/clipboard-DaV3cn7f.js                                                             [39m[1m[2m    1.19 kB[22m[1m[22m[2m │ gzip:   0.57 kB[22m
+2026-12-31T06:19:46.2750069Z [2mdist/[22m[36mstatic/js/build-2jMyI6eP.js                                                                 [39m[1m[2m    1.20 kB[22m[1m[22m[2m │ gzip:   0.61 kB[22m
+2026-12-31T06:19:46.2751851Z [2mdist/[22m[36mstatic/js/401-DewHhA-5.js                                                                   [39m[1m[2m    1.23 kB[22m[1m[22m[2m │ gzip:   0.83 kB[22m
+2026-12-31T06:19:46.2753824Z [2mdist/[22m[36mstatic/js/list-C7O8B4zW.js                                                                  [39m[1m[2m    1.24 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+2026-12-31T06:19:46.2755638Z [2mdist/[22m[36mstatic/js/user-8xGB2maT.js                                                                  [39m[1m[2m    1.29 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+2026-12-31T06:19:46.2757514Z [2mdist/[22m[36mstatic/js/icon-BtMv6Od8.js                                                                  [39m[1m[2m    1.29 kB[22m[1m[22m[2m │ gzip:   0.64 kB[22m
+2026-12-31T06:19:46.2759299Z [2mdist/[22m[36mstatic/js/404-DhNFOz0z.js                                                                   [39m[1m[2m    1.30 kB[22m[1m[22m[2m │ gzip:   0.77 kB[22m
+2026-12-31T06:19:46.2761143Z [2mdist/[22m[36mstatic/js/enter-KOZ0bgqJ.js                                                                 [39m[1m[2m    1.34 kB[22m[1m[22m[2m │ gzip:   0.66 kB[22m
+2026-12-31T06:19:46.2763117Z [2mdist/[22m[36mstatic/js/more-up-u2qZwiNm.js                                                               [39m[1m[2m    1.34 kB[22m[1m[22m[2m │ gzip:   0.59 kB[22m
+2026-12-31T06:19:46.2764945Z [2mdist/[22m[36mstatic/js/download-DeIzgQWH.js                                                              [39m[1m[2m    1.36 kB[22m[1m[22m[2m │ gzip:   0.64 kB[22m
+2026-12-31T06:19:46.2766755Z [2mdist/[22m[36mstatic/js/skill-B8f_I4m_.js                                                                 [39m[1m[2m    1.40 kB[22m[1m[22m[2m │ gzip:   0.71 kB[22m
+2026-12-31T06:19:46.2768905Z [2mdist/[22m[36mstatic/js/international-CmzG1OHg.js                                                         [39m[1m[2m    1.43 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+2026-12-31T06:19:46.2770806Z [2mdist/[22m[36mstatic/js/question-CvYWQbyW.js                                                              [39m[1m[2m    1.46 kB[22m[1m[22m[2m │ gzip:   0.58 kB[22m
+2026-12-31T06:19:46.2802884Z [2mdist/[22m[36mstatic/js/wechat-lmQOcPZu.js                                                                [39m[1m[2m    1.46 kB[22m[1m[22m[2m │ gzip:   0.65 kB[22m
+2026-12-31T06:19:46.2804790Z [2mdist/[22m[36mstatic/js/people-CdGMHN63.js                                                                [39m[1m[2m    1.49 kB[22m[1m[22m[2m │ gzip:   0.69 kB[22m
+2026-12-31T06:19:46.2806888Z [2mdist/[22m[36mstatic/js/checkbox-Bpiun3bf.js                                                              [39m[1m[2m    1.52 kB[22m[1m[22m[2m │ gzip:   0.68 kB[22m
+2026-12-31T06:19:46.2808710Z [2mdist/[22m[36mstatic/js/post-DrLDyPY9.js                                                                  [39m[1m[2m    1.52 kB[22m[1m[22m[2m │ gzip:   0.68 kB[22m
+2026-12-31T06:19:46.2810534Z [2mdist/[22m[36mstatic/js/IconsDialog-BqwspGQQ.js                                                           [39m[1m[2m    1.53 kB[22m[1m[22m[2m │ gzip:   0.94 kB[22m
+2026-12-31T06:19:46.2812395Z [2mdist/[22m[36mstatic/js/language-CaW1LMEk.js                                                              [39m[1m[2m    1.55 kB[22m[1m[22m[2m │ gzip:   0.69 kB[22m
+2026-12-31T06:19:46.2814405Z [2mdist/[22m[36mstatic/js/eye-open-BxlshWqB.js                                                              [39m[1m[2m    1.55 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+2026-12-31T06:19:46.2816257Z [2mdist/[22m[36mstatic/js/passwordRule-BunbQUEq.js                                                          [39m[1m[2m    1.59 kB[22m[1m[22m[2m │ gzip:   0.71 kB[22m
+2026-12-31T06:19:46.2818099Z [2mdist/[22m[36mstatic/js/radio-B0t9wPBQ.js                                                                 [39m[1m[2m    1.61 kB[22m[1m[22m[2m │ gzip:   0.76 kB[22m
+2026-12-31T06:19:46.2819931Z [2mdist/[22m[36mstatic/js/select-DhuHHMxz.js                                                                [39m[1m[2m    1.62 kB[22m[1m[22m[2m │ gzip:   0.73 kB[22m
+2026-12-31T06:19:46.2821756Z [2mdist/[22m[36mstatic/js/validCode-COB1iLxa.js                                                             [39m[1m[2m    1.66 kB[22m[1m[22m[2m │ gzip:   0.87 kB[22m
+2026-12-31T06:19:46.2824171Z [2mdist/[22m[36mstatic/js/zip-DIOSZc69.js                                                                   [39m[1m[2m    1.66 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
+2026-12-31T06:19:46.2825931Z [2mdist/[22m[36mstatic/js/404-Dy3nURRX.js                                                                   [39m[1m[2m    1.73 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
+2026-12-31T06:19:46.2827712Z [2mdist/[22m[36mstatic/js/upload-BueI-Il1.js                                                                [39m[1m[2m    1.75 kB[22m[1m[22m[2m │ gzip:   0.85 kB[22m
+2026-12-31T06:19:46.2829505Z [2mdist/[22m[36mstatic/js/phone-BpAUIz0g.js                                                                 [39m[1m[2m    1.82 kB[22m[1m[22m[2m │ gzip:   0.87 kB[22m
+2026-12-31T06:19:46.2831309Z [2mdist/[22m[36mstatic/js/sunny-DvkHW8g8.js                                                                 [39m[1m[2m    1.83 kB[22m[1m[22m[2m │ gzip:   0.63 kB[22m
+2026-12-31T06:19:46.2833226Z [2mdist/[22m[36mstatic/js/nacos-CmARyran.js                                                                 [39m[1m[2m    1.84 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
+2026-12-31T06:19:46.2835000Z [2mdist/[22m[36mstatic/js/bug-10dePVta.js                                                                   [39m[1m[2m    1.88 kB[22m[1m[22m[2m │ gzip:   0.85 kB[22m
+2026-12-31T06:19:46.2862724Z [2mdist/[22m[36mstatic/js/log-CF2F-nSs.js                                                                   [39m[1m[2m    1.89 kB[22m[1m[22m[2m │ gzip:   0.96 kB[22m
+2026-12-31T06:19:46.2864727Z [2mdist/[22m[36mstatic/js/github-AJ0WQBa2.js                                                                [39m[1m[2m    1.96 kB[22m[1m[22m[2m │ gzip:   0.85 kB[22m
+2026-12-31T06:19:46.2866722Z [2mdist/[22m[36mstatic/js/resetPwd.vue_vue_type_script_setup_true_lang-BTp3--1_.js                          [39m[1m[2m    1.98 kB[22m[1m[22m[2m │ gzip:   0.89 kB[22m
+2026-12-31T06:19:46.2868895Z [2mdist/[22m[36mstatic/js/CodeTypeDialog.vue_vue_type_script_setup_true_lang-BAclSavn.js                    [39m[1m[2m    1.98 kB[22m[1m[22m[2m │ gzip:   1.04 kB[22m
+2026-12-31T06:19:46.2871305Z [2mdist/[22m[36mstatic/js/basicInfoForm.vue_vue_type_script_setup_true_lang-CtuuMLXW.js                     [39m[1m[2m    1.99 kB[22m[1m[22m[2m │ gzip:   0.68 kB[22m
+2026-12-31T06:19:46.2873476Z [2mdist/[22m[36mstatic/js/pdf-CD9mOGjJ.js                                                                   [39m[1m[2m    2.01 kB[22m[1m[22m[2m │ gzip:   1.00 kB[22m
+2026-12-31T06:19:46.2875300Z [2mdist/[22m[36mstatic/js/rate-CgnHQvKS.js                                                                  [39m[1m[2m    2.03 kB[22m[1m[22m[2m │ gzip:   0.97 kB[22m
+2026-12-31T06:19:46.2877114Z [2mdist/[22m[36mstatic/js/job-BcmuINx7.js                                                                   [39m[1m[2m    2.11 kB[22m[1m[22m[2m │ gzip:   0.70 kB[22m
+2026-12-31T06:19:46.2878984Z [2mdist/[22m[36mstatic/js/exit-fullscreen-dXhGKlQm.js                                                       [39m[1m[2m    2.13 kB[22m[1m[22m[2m │ gzip:   0.98 kB[22m
+2026-12-31T06:19:46.2880870Z [2mdist/[22m[36mstatic/js/swagger-BHGXZ2Jt.js                                                               [39m[1m[2m    2.13 kB[22m[1m[22m[2m │ gzip:   0.79 kB[22m
+2026-12-31T06:19:46.2912949Z [2mdist/[22m[36mstatic/js/logininfor-Bm9ZYYR7.js                                                            [39m[1m[2m    2.16 kB[22m[1m[22m[2m │ gzip:   0.61 kB[22m
+2026-12-31T06:19:46.2914874Z [2mdist/[22m[36mstatic/js/tree-BCtS3oPD.js                                                                  [39m[1m[2m    2.16 kB[22m[1m[22m[2m │ gzip:   0.91 kB[22m
+2026-12-31T06:19:46.2916737Z [2mdist/[22m[36mstatic/js/password-DfGvqQpB.js                                                              [39m[1m[2m    2.19 kB[22m[1m[22m[2m │ gzip:   1.07 kB[22m
+2026-12-31T06:19:46.2918723Z [2mdist/[22m[36mstatic/js/userInfo.vue_vue_type_script_setup_true_lang-CouqGld7.js                          [39m[1m[2m    2.30 kB[22m[1m[22m[2m │ gzip:   1.03 kB[22m
+2026-12-31T06:19:46.2920898Z [2mdist/[22m[36mstatic/js/TreeNodeDialog.vue_vue_type_script_setup_true_lang-DAFDkhXr.js                    [39m[1m[2m    2.39 kB[22m[1m[22m[2m │ gzip:   1.14 kB[22m
+2026-12-31T06:19:46.2923117Z [2mdist/[22m[36mstatic/js/date-range-B8MgYLb1.js                                                            [39m[1m[2m    2.44 kB[22m[1m[22m[2m │ gzip:   0.83 kB[22m
+2026-12-31T06:19:46.2925055Z [2mdist/[22m[36mstatic/js/cascader-CXIOcY1C.js                                                              [39m[1m[2m    2.59 kB[22m[1m[22m[2m │ gzip:   0.93 kB[22m
+2026-12-31T06:19:46.2926910Z [2mdist/[22m[36mstatic/js/profile-DvACm3YE.js                                                               [39m[1m[2m    2.71 kB[22m[1m[22m[2m │ gzip:   1.23 kB[22m
+2026-12-31T06:19:46.2928773Z [2mdist/[22m[36mstatic/js/shopping-CU1IRvxM.js                                                              [39m[1m[2m    2.75 kB[22m[1m[22m[2m │ gzip:   1.16 kB[22m
+2026-12-31T06:19:46.2930638Z [2mdist/[22m[36mstatic/js/dashboard-Dy7qt_a2.js                                                             [39m[1m[2m    2.80 kB[22m[1m[22m[2m │ gzip:   0.90 kB[22m
+2026-12-31T06:19:46.2932861Z [2mdist/[22m[36mstatic/js/button-BlSCM_GH.js                                                                [39m[1m[2m    2.86 kB[22m[1m[22m[2m │ gzip:   1.18 kB[22m
+2026-12-31T06:19:46.2934738Z [2mdist/[22m[36mstatic/js/client-BuZkq35_.js                                                                [39m[1m[2m    2.92 kB[22m[1m[22m[2m │ gzip:   0.91 kB[22m
+2026-12-31T06:19:46.2936572Z [2mdist/[22m[36mstatic/js/ReadUsers-BTLSJ5pK.js                                                             [39m[1m[2m    2.93 kB[22m[1m[22m[2m │ gzip:   1.47 kB[22m
+2026-12-31T06:19:46.2938420Z [2mdist/[22m[36mstatic/js/component-Djp9s69L.js                                                             [39m[1m[2m    2.96 kB[22m[1m[22m[2m │ gzip:   1.25 kB[22m
+2026-12-31T06:19:46.2940677Z [2mdist/[22m[36mstatic/js/importTable.vue_vue_type_script_setup_true_lang-CGKU8nT5.js                       [39m[1m[2m    2.98 kB[22m[1m[22m[2m │ gzip:   1.42 kB[22m
+2026-12-31T06:19:46.2972925Z [2mdist/[22m[36mstatic/js/online-D0EZ2zBX.js                                                                [39m[1m[2m    3.00 kB[22m[1m[22m[2m │ gzip:   1.43 kB[22m
+2026-12-31T06:19:46.2974808Z [2mdist/[22m[36mstatic/js/form-BDTA_i-I.js                                                                  [39m[1m[2m    3.01 kB[22m[1m[22m[2m │ gzip:   1.27 kB[22m
+2026-12-31T06:19:46.2976628Z [2mdist/[22m[36mstatic/js/tool-D8kXk1l-.js                                                                  [39m[1m[2m    3.04 kB[22m[1m[22m[2m │ gzip:   1.16 kB[22m
+2026-12-31T06:19:46.2978480Z [2mdist/[22m[36mstatic/js/sentinel-sIU9HpHS.js                                                              [39m[1m[2m    3.13 kB[22m[1m[22m[2m │ gzip:   1.40 kB[22m
+2026-12-31T06:19:46.2980384Z [2mdist/[22m[36mstatic/js/authRole-D7JtnGoo.js                                                              [39m[1m[2m    3.15 kB[22m[1m[22m[2m │ gzip:   1.52 kB[22m
+2026-12-31T06:19:46.2982235Z [2mdist/[22m[36mstatic/js/redis-D4ECyT6a.js                                                                 [39m[1m[2m    3.22 kB[22m[1m[22m[2m │ gzip:   1.24 kB[22m
+2026-12-31T06:19:46.2984244Z [2mdist/[22m[36mstatic/js/detail-5TTPKB2B.js                                                                [39m[1m[2m    3.25 kB[22m[1m[22m[2m │ gzip:   1.46 kB[22m
+2026-12-31T06:19:46.2986103Z [2mdist/[22m[36mstatic/js/time-range-D3dxgtLj.js                                                            [39m[1m[2m    3.35 kB[22m[1m[22m[2m │ gzip:   1.40 kB[22m
+2026-12-31T06:19:46.2987954Z [2mdist/[22m[36mstatic/js/lock-COFGGJHo.js                                                                  [39m[1m[2m    3.37 kB[22m[1m[22m[2m │ gzip:   1.87 kB[22m
+2026-12-31T06:19:46.2989778Z [2mdist/[22m[36mstatic/js/dict-Bi_GqSXR.js                                                                  [39m[1m[2m    3.43 kB[22m[1m[22m[2m │ gzip:   1.46 kB[22m
+2026-12-31T06:19:46.2991818Z [2mdist/[22m[36mstatic/js/selectUser.vue_vue_type_script_setup_true_name_SelectUser_lang-DFQkJ8Uk.js        [39m[1m[2m    3.44 kB[22m[1m[22m[2m │ gzip:   1.59 kB[22m
+2026-12-31T06:19:46.2994026Z [2mdist/[22m[36mstatic/js/system-DcNSH_Fq.js                                                                [39m[1m[2m    3.44 kB[22m[1m[22m[2m │ gzip:   1.57 kB[22m
+2026-12-31T06:19:46.2995875Z [2mdist/[22m[36mstatic/js/number-D4hB_nHC.js                                                                [39m[1m[2m    3.67 kB[22m[1m[22m[2m │ gzip:   1.69 kB[22m
+2026-12-31T06:19:46.2997738Z [2mdist/[22m[36mstatic/js/register-BPrrpF3f.js                                                              [39m[1m[2m    3.71 kB[22m[1m[22m[2m │ gzip:   1.66 kB[22m
+2026-12-31T06:19:46.2999604Z [2mdist/[22m[36mstatic/js/date-B1FSITvi.js                                                                  [39m[1m[2m    3.72 kB[22m[1m[22m[2m │ gzip:   0.88 kB[22m
+2026-12-31T06:19:46.3001668Z [2mdist/[22m[36mstatic/js/qq-D8j4O83Y.js                                                                    [39m[1m[2m    3.98 kB[22m[1m[22m[2m │ gzip:   1.81 kB[22m
+2026-12-31T06:19:46.3033738Z [2mdist/[22m[36mstatic/js/online-C2ZP8pdY.js                                                                [39m[1m[2m    4.25 kB[22m[1m[22m[2m │ gzip:   1.88 kB[22m
+2026-12-31T06:19:46.3035607Z [2mdist/[22m[36mstatic/js/authUser-BKqpgpWG.js                                                              [39m[1m[2m    4.56 kB[22m[1m[22m[2m │ gzip:   1.98 kB[22m
+2026-12-31T06:19:46.3037449Z [2mdist/[22m[36mstatic/js/color-y1Sshoou.js                                                                 [39m[1m[2m    4.58 kB[22m[1m[22m[2m │ gzip:   1.65 kB[22m
+2026-12-31T06:19:46.3039774Z [2mdist/[22m[36mstatic/js/DraggableItem.vue_vue_type_script_setup_true_name_DraggableItem_lang-Cha01dwU.js  [39m[1m[2m    5.15 kB[22m[1m[22m[2m │ gzip:   2.28 kB[22m
+2026-12-31T06:19:46.3041992Z [2mdist/[22m[36mstatic/js/view.vue_vue_type_script_setup_true_lang-Bxqw_zKl.js                              [39m[1m[2m    5.41 kB[22m[1m[22m[2m │ gzip:   1.65 kB[22m
+2026-12-31T06:19:46.3044239Z [2mdist/[22m[36mstatic/js/detail.vue_vue_type_script_setup_true_lang-C-5LeE92.js                            [39m[1m[2m    5.89 kB[22m[1m[22m[2m │ gzip:   1.99 kB[22m
+2026-12-31T06:19:46.3046195Z [2mdist/[22m[36mstatic/js/logininfor-BVhBP9d3.js                                                            [39m[1m[2m    6.07 kB[22m[1m[22m[2m │ gzip:   2.37 kB[22m
+2026-12-31T06:19:46.3048007Z [2mdist/[22m[36mstatic/js/log-CCdoGl7k.js                                                                   [39m[1m[2m    6.38 kB[22m[1m[22m[2m │ gzip:   2.53 kB[22m
+2026-12-31T06:19:46.3049869Z [2mdist/[22m[36mstatic/js/editTable-I4okgbfN.js                                                             [39m[1m[2m    6.66 kB[22m[1m[22m[2m │ gzip:   2.39 kB[22m
+2026-12-31T06:19:46.3051721Z [2mdist/[22m[36mstatic/js/operlog-CoKpc06L.js                                                               [39m[1m[2m    7.30 kB[22m[1m[22m[2m │ gzip:   2.69 kB[22m
+2026-12-31T06:19:46.3053718Z [2mdist/[22m[36mstatic/js/post-DkDQso-p.js                                                                  [39m[1m[2m    7.87 kB[22m[1m[22m[2m │ gzip:   2.71 kB[22m
+2026-12-31T06:19:46.3055569Z [2mdist/[22m[36mstatic/js/notice-L9qUNqi-.js                                                                [39m[1m[2m    8.03 kB[22m[1m[22m[2m │ gzip:   2.78 kB[22m
+2026-12-31T06:19:46.3057365Z [2mdist/[22m[36mstatic/js/gen-B2kiO00s.js                                                                   [39m[1m[2m    8.06 kB[22m[1m[22m[2m │ gzip:   3.09 kB[22m
+2026-12-31T06:19:46.3059236Z [2mdist/[22m[36mstatic/js/config-DLTTf53e.js                                                                [39m[1m[2m    8.48 kB[22m[1m[22m[2m │ gzip:   2.84 kB[22m
+2026-12-31T06:19:46.3061057Z [2mdist/[22m[36mstatic/js/dict-C8YN0q9J.js                                                                  [39m[1m[2m    8.89 kB[22m[1m[22m[2m │ gzip:   3.15 kB[22m
+2026-12-31T06:19:46.3093106Z [2mdist/[22m[36mstatic/js/dept-DwIiZnBy.js                                                                  [39m[1m[2m    9.11 kB[22m[1m[22m[2m │ gzip:   3.13 kB[22m
+2026-12-31T06:19:46.3095024Z [2mdist/[22m[36mstatic/js/detail-BsSYBYmJ.js                                                                [39m[1m[2m    9.17 kB[22m[1m[22m[2m │ gzip:   2.47 kB[22m
+2026-12-31T06:19:46.3096857Z [2mdist/[22m[36mstatic/js/data-Ca-SNiJB.js                                                                  [39m[1m[2m    9.71 kB[22m[1m[22m[2m │ gzip:   3.27 kB[22m
+2026-12-31T06:19:46.3098847Z [2mdist/[22m[36mstatic/js/genInfoForm.vue_vue_type_script_setup_true_lang-CCmMT5Xu.js                       [39m[1m[2m   10.39 kB[22m[1m[22m[2m │ gzip:   2.75 kB[22m
+2026-12-31T06:19:46.3101097Z [2mdist/[22m[36mstatic/js/role-BXOYmefO.js                                                                  [39m[1m[2m   14.36 kB[22m[1m[22m[2m │ gzip:   4.53 kB[22m
+2026-12-31T06:19:46.3103074Z [2mdist/[22m[36mstatic/js/menu-BOuDLs4Q.js                                                                  [39m[1m[2m   23.62 kB[22m[1m[22m[2m │ gzip:   6.77 kB[22m
+2026-12-31T06:19:46.3104865Z [2mdist/[22m[36mstatic/js/user-zMKc4AV1.js                                                                  [39m[1m[2m   25.34 kB[22m[1m[22m[2m │ gzip:   8.33 kB[22m
+2026-12-31T06:19:46.3106721Z [2mdist/[22m[36mstatic/js/userAvatar-DT-SbRkZ.js                                                            [39m[1m[2m   33.60 kB[22m[1m[22m[2m │ gzip:   9.50 kB[22m
+2026-12-31T06:19:46.3108804Z [2mdist/[22m[36mstatic/js/RightPanel-B6F515Hx.js                                                            [39m[1m[2m   39.47 kB[22m[1m[22m[2m │ gzip:   8.69 kB[22m
+2026-12-31T06:19:46.3110658Z [2mdist/[22m[36mstatic/js/job-C7M-3Grb.js                                                                   [39m[1m[2m   47.52 kB[22m[1m[22m[2m │ gzip:  10.77 kB[22m
+2026-12-31T06:19:46.3112631Z [2mdist/[22m[36mstatic/js/views-C206wxjk.js                                                                 [39m[1m[2m   54.13 kB[22m[1m[22m[2m │ gzip:  16.30 kB[22m
+2026-12-31T06:19:46.3114463Z [2mdist/[22m[36mstatic/js/login-BGkWJnsh.js                                                                 [39m[1m[2m   61.91 kB[22m[1m[22m[2m │ gzip:  20.31 kB[22m
+2026-12-31T06:19:46.3116270Z [2mdist/[22m[36mstatic/js/build-DeWxJk7e.js                                                                 [39m[1m[2m  133.86 kB[22m[1m[22m[2m │ gzip:  36.30 kB[22m
+2026-12-31T06:19:46.3118091Z [2mdist/[22m[36mstatic/js/quill-DIOMvhCN.js                                                                 [39m[1m[2m  147.90 kB[22m[1m[22m[2m │ gzip:  42.28 kB[22m
+2026-12-31T06:19:46.3119917Z [2mdist/[22m[36mstatic/js/index-BPsb53MP.js                                                                 [39m[1m[2m  150.70 kB[22m[1m[22m[2m │ gzip:  55.09 kB[22m
+2026-12-31T06:19:46.3121758Z [2mdist/[22m[36mstatic/js/index-CzD4bsw0.js                                                                 [39m[1m[2m1,647.50 kB[22m[1m[22m[2m │ gzip: 547.73 kB[22m
+2026-12-31T06:19:46.3152997Z [32m✓ built in 14.17s[39m
+2026-12-31T06:19:46.5416880Z ##[group]Run set -euo pipefail
+2026-12-31T06:19:46.5417230Z [36;1mset -euo pipefail[0m
+2026-12-31T06:19:46.5417505Z [36;1mtest -s frontend/dist/index.html[0m
+2026-12-31T06:19:46.5417975Z [36;1mecho "frontend dist index verified: $(wc -c < frontend/dist/index.html) bytes"[0m
+2026-12-31T06:19:46.5455684Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:19:46.5456047Z ##[endgroup]
+2026-12-31T06:19:46.5552210Z frontend dist index verified: 5394 bytes
+2026-12-31T06:19:46.5636350Z ##[group]Run actions/upload-artifact@v4
+2026-12-31T06:19:46.5636658Z with:
+2026-12-31T06:19:46.5636872Z   name: frontend-ci-artifacts
+2026-12-31T06:19:46.5637186Z   path: build-logs/frontend-ci-*.log
+frontend/dist/**
+
+2026-12-31T06:19:46.5637523Z   if-no-files-found: warn
+2026-12-31T06:19:46.5637764Z   retention-days: 14
+2026-12-31T06:19:46.5637992Z   compression-level: 6
+2026-12-31T06:19:46.5638222Z   overwrite: false
+2026-12-31T06:19:46.5638443Z   include-hidden-files: false
+2026-12-31T06:19:46.5638690Z ##[endgroup]
+2026-12-31T06:19:46.7302613Z (node:2481) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:19:46.7304153Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:19:46.7673926Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-31T06:19:46.7676839Z The least common ancestor is /home/runner/work/hotel-management/hotel-management. This will be the root directory of the artifact
+2026-12-31T06:19:46.7678231Z With the provided path, there will be 185 files uploaded
+2026-12-31T06:19:46.7682332Z Artifact name is valid!
+2026-12-31T06:19:46.7683776Z Root directory input is valid!
+2026-12-31T06:19:47.0187787Z Beginning upload of artifact content to blob storage
+2026-12-31T06:19:47.2936407Z (node:2481) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T06:19:47.5652312Z Uploaded bytes 1988534
+2026-12-31T06:19:47.5988379Z Finished uploading artifact content to blob storage!
+2026-12-31T06:19:47.5989759Z SHA256 digest of uploaded artifact zip is 37f45fc6113fc97a300d095d2e21975ffab11a601cc8a1eec16784d4f166666e
+2026-12-31T06:19:47.5991825Z Finalizing artifact upload
+2026-12-31T06:19:47.9865504Z Artifact frontend-ci-artifacts.zip successfully finalized. Artifact ID 18308792862
+2026-12-31T06:19:47.9867130Z Artifact frontend-ci-artifacts has been successfully uploaded! Final size is 1988534 bytes. Artifact ID is 18308792862
+2026-12-31T06:19:47.9873980Z Artifact download URL: https://github.com/YuXueMengFa123/hotel-management/actions/runs/52914857998/artifacts/18308792862
+2026-12-31T06:19:48.0073805Z Post job cleanup.
+2026-12-31T06:19:48.1354085Z (node:2493) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:19:48.1355175Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:19:48.1601755Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/hotel-management/hotel-management --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T06:19:48.5065199Z (node:2493) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T06:19:49.3179904Z Sent 63845774 of 63845774 (100.0%), 74.3 MBs/sec
+2026-12-31T06:19:49.4835549Z Cache saved with the key: node-cache-Linux-x64-npm-d6cba411dfe380807413ed413e1afdc5f8b4a55a37000531fe7c59bf5cd25702
+2026-12-31T06:19:49.5063404Z Post job cleanup.
+2026-12-31T06:19:49.5975409Z [command]/usr/bin/git version
+2026-12-31T06:19:49.6023121Z git version 2.56.1
+2026-12-31T06:19:49.6077055Z Temporarily overriding HOME='/home/runner/work/_temp/1cf7334d-b728-4a28-b173-8e53f8f41d24' before making global git config changes
+2026-12-31T06:19:49.6083997Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T06:19:49.6094211Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hotel-management/hotel-management
+2026-12-31T06:19:49.6131016Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T06:19:49.6179820Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T06:19:49.6615900Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T06:19:49.6653247Z http.https://github.com/.extraheader
+2026-12-31T06:19:49.6673590Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T06:19:49.6712376Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T06:19:49.7025565Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T06:19:49.7070268Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T06:19:49.7510716Z Cleaning up orphan processes
+2026-12-31T06:19:49.7933876Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

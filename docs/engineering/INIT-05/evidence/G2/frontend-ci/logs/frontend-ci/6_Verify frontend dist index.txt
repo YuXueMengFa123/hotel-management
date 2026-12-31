@@ -1,0 +1,7 @@
+﻿2026-12-31T06:19:46.5416865Z ##[group]Run set -euo pipefail
+2026-12-31T06:19:46.5417227Z [36;1mset -euo pipefail[0m
+2026-12-31T06:19:46.5417502Z [36;1mtest -s frontend/dist/index.html[0m
+2026-12-31T06:19:46.5417972Z [36;1mecho "frontend dist index verified: $(wc -c < frontend/dist/index.html) bytes"[0m
+2026-12-31T06:19:46.5455677Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:19:46.5456044Z ##[endgroup]
+2026-12-31T06:19:46.5552196Z frontend dist index verified: 5394 bytes
