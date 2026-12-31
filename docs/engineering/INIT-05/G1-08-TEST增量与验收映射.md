@@ -1,13 +1,13 @@
-# INIT-05 G1-08 TEST 增量与验收映射 V1.1（待批准）
+# INIT-05 G1-08 TEST 增量与验收映射 V1.2（已批准）
 
 | 项目 | 内容 |
 | --- | --- |
-| 文档版本 | V1.1-g1-draft（待批准） |
+| 文档版本 | V1.2（已批准） |
 | 编制日期 | 2026-12-31 |
 | 基线 | TEST V1.0、INIT-05 任务书 V1.1 §9/§10/§12、G1-01～G1-07、G1-09 |
-| 状态 | 待项目负责人审批；本文件只定义测试设计，不新增已实现测试或依赖 |
+| 状态 | 已批准（2026-12-31）；G1-D-01 要求 G2 补前端 CI；本文件不新增已实现测试或依赖 |
 
-修订记录：V1.1-g1-draft（2026-12-31）冻结测试分层、合成数据、执行命令、32 个用例组、B5/T5/S5 证据映射与零容忍通过标准。
+修订记录：V1.1（2026-12-31）冻结测试分层、合成数据、执行命令、32 个用例组、B5/T5/S5 证据映射与零容忍通过标准；V1.2（2026-12-31）按项目负责人 G1-D-01 决定补入 G2 前端 CI 工作流设计、工具/依赖范围与 TC-CI-03/TC-BLD-02 验收口径。
 
 ## 1. 测试策略与分层
 
@@ -17,7 +17,7 @@
 | 服务/集成测试 | Spring Boot Test；优先复用现有 H2/MySQL 兼容测试配置；需真实 MySQL 8/Redis 的用例在经批准集成环境执行同一脚本 | 本地事务+审计+Outbox 原子性、CAS 并发、唯一索引、消费者幂等、超时扫描、版本失效 | 不用 mock 替代 DB 约束、MQ/Outbox 或真实授权过滤器 |
 | 接口契约与权限对抗 | Spring MVC 测试/真实服务 HTTP；使用合成 JWT/服务身份经过实际认证与租户上下文过滤器 | 路径/方法/字段/错误码、跨租户/跨商户/跨门店/字段越权、旧 Token、内部接口信任边界 | 不绕过认证/授权过滤器；不以 200 代替数据范围断言 |
 | 事件与故障注入 | 真实 Outbox 表与消费者调用；测试事务失败钩子、受控消费者异常、停用测试依赖、受控时钟/配置 | 重复/并发/迟到/乱序、发布失败、8 次失败 DLQ、超时扫描、重启恢复 | 不加入生产后门、不长 sleep 等状态、不做无界等待 |
-| 前端验证 | 现有构建（npm ci + build:prod）与经批准测试工具/浏览器；当前基线无 E2E 测试脚本 | 路由/菜单/按钮/字段、校验/加载/空/错误/无权限/确认/轮询、请求与后端断言 | 不新增未批准测试依赖；不把人工演示当自动化断言替代 |
+| 前端验证 | 现有构建（npm ci + build:prod）、G2 新增的 `frontend-ci.yml` 构建门禁（§3.1）与经批准测试工具/浏览器；当前基线无 E2E 测试脚本 | 路由/菜单/按钮/字段、校验/加载/空/错误/无权限/确认/轮询、请求与后端断言；远端 CI 运行日志与 dist 产物 | 不新增未批准测试依赖；不用本机构建替代远端 CI；不把人工演示当自动化断言替代 |
 | 安全与门禁 | 现有 Maven/CI/依赖扫描工具；无新增依赖则记录现有工具版本与结果 | 零容忍越权、敏感信息、真实密钥/客户数据、依赖漏洞、构建与九 JAR 产物 | 不删减/跳过既有测试制造通过；高风险/严重漏洞不得豁免 |
 
 - 执行顺序：S5-01 基线证据（已 G0）→ S5-04～S5-12 各任务单元/集成/契约测试与持续权限/Trace 验证（S5-10、S5-12 贯穿）→ S5-13 对抗/故障注入/回归汇总 → S5-14 验收/CI/非作者评审/签署。S5-03A 批准并关闭前不得启动 S5-04～S5-12 编码。
@@ -46,8 +46,27 @@ npm --prefix frontend run build:prod
 - `BASE_SHA` 必须替换为 S5-01 登记的集成分支/当前 HEAD 的 merge-base 实际提交，不得原样执行占位符。以上命令退出码、完整日志、工作目录、工具版本、起始提交和摘要必须留档。
 - 后端现有基线：`mvn test` 通过（G0 证据）；`clean package` 生成九个 `hotel-*.jar`；后续 S5 维护测试用例数不减少、不隐藏失败。前端仅有 `build:prod` 脚本、无测试脚本；`npm --prefix frontend ci` 必须遵守 `package-lock.json`，不擅自引入新依赖。
 - `vue-tsc --noEmit` 已知上游/基线类型错误：S5-01 已登记；要求新增/修改代码不增加诊断、不得删除或屏蔽检查制造通过；除非项目负责人批准前端类型/测试门禁，否则 S5-14 如实说明前端以构建/批准验证证据验收，不宣称全量 typecheck 通过。
-- CI 基线 `.github/workflows/backend-ci.yml`（Java 17、validate/clean package/test、九 JAR 校验）须运行并留证；前端当前无 CI 门禁时不宣称有，采用构建报告+`TC-UI` 证据，新增前端 CI 须审批。
+- CI 基线 `.github/workflows/backend-ci.yml`（Java 17、validate/clean package/test、九 JAR 校验）须运行并留证；`G1-D-01` 已要求 G2 新增独立前端 CI（§3.1）。工作流落地前不得宣称前端有 CI，落地后实际远端运行未通过前亦不得宣称前端 CI 通过。
 - 任何故障注入只能通过测试/预发批准测试缝（受控异常钩子、测试配置、停用测试依赖）实施，记录注入与恢复步骤，不绕过真实授权、不污染其他环境、不向生产开放入口。
+
+### 3.1 前端 CI 工作流设计（G1-D-01 批准口径，G2-FE-CI 落地）
+
+本节是项目负责人 2026-12-31 选择“要求在 G2 补前端 CI”后的工作流、工具与依赖范围冻结；由 G2 首项工作落地并验证，不修改既有后端工作流。
+
+| 项 | 批准口径 |
+| --- | --- |
+| 工作流文件 | 新增 `.github/workflows/frontend-ci.yml`；不修改、不替代、不删除 `.github/workflows/backend-ci.yml` |
+| 触发 | 与后端工作流一致：`pull_request`（`main`、`develop`）、`push`（`main`、`develop`、`feature/**`、`fix/**`）、`workflow_dispatch` |
+| 权限与并发 | `permissions: contents: read`；`concurrency.group: frontend-ci-${{ github.workflow }}-${{ github.ref }}`，`cancel-in-progress: true` |
+| Job/运行器 | 单 job `frontend-ci`；`runs-on: ubuntu-latest`；`timeout-minutes: 20` |
+| CI 工具（Actions） | 复用 `actions/checkout@v4`、`actions/upload-artifact@v4`；前端构建使用 `actions/setup-node@v4`（`node-version: '22'`、`cache: npm`、`cache-dependency-path: frontend/package-lock.json`）。这是唯一新增的 CI Action，不引入第三方 GitHub Action |
+| 项目依赖与脚本 | 不修改 `frontend/package.json`/`package-lock.json`，不新增 npm 依赖，不新增 lint、typecheck、E2E 或单元测试脚本；CI 使用 Node 22，由 `npm ci` 严格按 `package-lock.json` 安装锁定依赖 |
+| 执行命令 | 每一步 `set -euo pipefail` 并将输出 `tee` 到 `build-logs/`：`npm --prefix frontend ci`（日志 `frontend-ci-install.log`）→ `npm --prefix frontend run build:prod`（日志 `frontend-ci-build.log`） |
+| 产物与校验 | 校验 `frontend/dist/index.html` 存在且非空；`actions/upload-artifact@v4` 在 `if: always()` 上传 `build-logs/frontend-ci-*.log` 与 `frontend/dist/**`，接口名 `frontend-ci-artifacts`，保留 14 天 |
+| 不在范围 | 不执行 `vue-tsc` 门禁、lint、E2E/单元测试、部署/发布、密钥注入；不修改分支保护或仓库 Ruleset |
+| 关闭 G0-ISS-04 条件 | 工作流提交并推送后，在真实 GitHub Actions 上至少一次运行成功，归档运行 URL/run id、日志、dist 产物摘要；仅提交 YAML、本地 `npm ci`/`build:prod` 通过均不能关闭 |
+
+落地验收顺序：G2 新增工作流并做 YAML/配置静态核对 → 远端真实运行成功并留证 → 更新 G0-ISS-04 状态为关闭；前端功能页面的 S5-11 回归与 S5-14 验收继续保留本机构建、联调与截图证据。
 
 ## 4. 用例组总览与 T5/B5/S5 追踪
 
@@ -395,7 +414,7 @@ npm --prefix frontend run build:prod
 #### TC-BLD-01～03（T5-16/18，B5-018/020）
 
 - 01：后端 `mvn -B -f backend/pom.xml -DskipTests validate` 与 `clean package` 退出码 0，生成九个 `hotel-*.jar`，记录日志/产物清单/与 G0 数量核对。
-- 02：前端 `npm --prefix frontend ci` 成功且锁文件无意外变更，`npm --prefix frontend run build:prod` 退出码 0、生成构建产物；`vue-tsc` 诊断不高于 G0 基线，不删除/屏蔽检查。
+- 02：前端 `npm --prefix frontend ci` 成功且锁文件无意外变更，`npm --prefix frontend run build:prod` 退出码 0、生成 `frontend/dist/index.html` 及构建产物；`vue-tsc` 诊断不高于 G0 基线，不删除/屏蔽检查；前端 CI 按 TC-CI-03 另有独立远端运行证据。
 - 03：`git diff --check BASE_SHA HEAD` 无输出（退出码 0）；`mvn -B -f backend/pom.xml test` 退出码 0、既有测试数不减少、跳过项（7 个 Redis IT 等）说明与 G0 一致；构建/测试日志完整可复核。
 
 #### TC-SEC-01～08（T5-17，B5-019）
@@ -420,7 +439,7 @@ npm --prefix frontend run build:prod
 
 - 01：PR/MR 从正确目标分支（当前集成分支/受保护分支）切出，包含本轮批准范围与合并基准，无未登记提交/生成物污染。
 - 02：实际 CI（后端 `backend-ci.yml` 的 validate/clean package/test/九 JAR 校验）通过并留日志/退出码；若 CI 配置或环境被修改记录审批，不能只引用本地结果。
-- 03：前端构建（及批准的前端 CI/检查，若有）通过并留日志；前端无 CI 时按任务书记录构建报告与经批准 UI 验证证据，不虚称有 CI。
+- 03：G2 落地的前端 CI（`.github/workflows/frontend-ci.yml`，§3.1）在真实 GitHub Actions 运行通过并留运行 URL/run id、安装与构建日志、`frontend/dist` 产物摘要和退出码；本机构建或仅提交 YAML 均不能替代；工作流配置变更按 G1 变更控制审批。
 - 04：非作者评审记录（PR/MR 评论/结论），评审人不是实现作者，覆盖范围/权限/事件/审计/测试；评审意见已闭环或登记。
 - 05：合并 SHA、证据索引、测试报告、D5-01～D5-17、G0/G1 记录、CI 日志、审批签署一致可追溯；工作区最终干净。
 
@@ -435,4 +454,4 @@ npm --prefix frontend run build:prod
 1. **通过条件**：T5-01～T5-18 全部执行且结果有原始证据；B5-001～B5-020 全部满足；零容忍项为 0；构建/CI/评审/签署闭环；本文件所列所有组 01..N 用例全部通过或经 §12 正式处理（零容忍项不得豁免）。任一强制项失败、缺证据、测试被跳过（无批准）不得宣称完成/通过。
 2. **失败处理**：记录用例 ID/断言/环境/起始提交/原始日志/复现步骤；修复后提交新 commit 回归受影响用例+相关回归组；不能用重跑偶然通过覆盖首次失败记录，应保留失败与复测证据。
 3. **证据索引建议**：`docs/engineering/INIT-05/` 下按 D5-01～D5-17/S5-xx/用例组保存报告与日志摘要链接；原始大日志可存证据目录并保证路径/哈希可复核（禁止提交真实密钥/个人数据）。最终 `S5-14` 证据索引须把本文件每组映射到测试类/报告与执行记录。
-4. **变更控制**：本文件为 G1 待批准草案；实现中如需变更用例、放宽断言、跳过测试或新增测试依赖，须提交 `G1-CR-xx` 更新受影响 G1 文档并重新审批；不得在实现测试中删除/弱化零容忍断言。批准后按批准的 G1 版本冻结。
+4. **变更控制**：本文件为 2026-12-31 项目负责人批准的 G1 V1.2 基线；实现中如需变更用例、放宽断言、跳过测试或新增测试依赖，须提交 `G1-CR-xx` 更新受影响 G1 文档并重新审批；不得在实现测试中删除/弱化零容忍断言。
