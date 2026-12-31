@@ -1,0 +1,343 @@
+started=2026-12-31T11:08:28.5908423+08:00
+npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+npm warn deprecated stable@0.1.8: Modern JS already guarantees Array#sort() is a stable sort, so this library is deprecated. See the compatibility table on MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#browser_compatibility
+npm warn deprecated source-map-url@0.4.1: See https://github.com/lydell/source-map-url#deprecated
+npm warn deprecated urix@0.1.0: Please see https://github.com/lydell/urix#deprecated
+npm warn deprecated source-map-resolve@0.5.3: See https://github.com/lydell/source-map-resolve#deprecated
+npm warn deprecated resolve-url@0.2.1: https://github.com/lydell/resolve-url#deprecated
+npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead
+
+added 541 packages in 42s
+
+133 packages are looking for funding
+  run `npm fund` for details
+NPM_CI_EXIT=0
+
+> ruoyi@3.6.9 build:prod
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+node_modules/element-plus/node_modules/@vueuse/core/dist/index.js (3362:0): A comment
+
+"/* #__PURE__ */"
+
+in "node_modules/element-plus/node_modules/@vueuse/core/dist/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/element-plus/node_modules/@vueuse/core/dist/index.js (5780:22): A comment
+
+"/* #__PURE__ */"
+
+in "node_modules/element-plus/node_modules/@vueuse/core/dist/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 2237 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/static/png/404_cloud-CPexjtDj.png                                                               4.77 kB
+dist/index.html                                                                                      5.42 kB │ gzip:   1.40 kB
+dist/static/png/logo-BjsPc2xl.png                                                                    5.66 kB
+dist/static/jpg/profile-DruvkrZU.jpg                                                                81.13 kB
+dist/static/png/404-N4aRkdWY.png                                                                    98.07 kB
+dist/static/png/pay-2ZbgPnxn.png                                                                   140.72 kB
+dist/static/gif/401-HGF6Q5qM.gif                                                                   164.23 kB
+dist/static/jpg/login-background-Yn3y1TP_.jpg                                                      521.28 kB
+dist/static/css/detail-DJnQcQ0a.css                                                                  0.04 kB │ gzip:   0.06 kB
+dist/static/css/ReadUsers-wTINAiSd.css                                                               0.15 kB │ gzip:   0.13 kB
+dist/static/css/401-BhvU2cBW.css                                                                     0.75 kB │ gzip:   0.30 kB
+dist/static/css/views-BoSYUfny.css                                                                   0.87 kB │ gzip:   0.36 kB
+dist/static/css/IconsDialog-DuynqoBf.css                                                             0.87 kB │ gzip:   0.40 kB
+dist/static/css/register-DjhOjeCW.css                                                                1.00 kB │ gzip:   0.45 kB
+dist/static/css/menu-Dtdga2He.css                                                                    1.16 kB │ gzip:   0.38 kB
+dist/static/css/login-BdpYBc2x.css                                                                   1.25 kB │ gzip:   0.54 kB
+dist/static/css/RightPanel-XYghpQ_V.css                                                              1.93 kB │ gzip:   0.70 kB
+dist/static/css/detail-DGlvJrvQ.css                                                                  2.03 kB │ gzip:   0.61 kB
+dist/static/css/job-8inUJ_CG.css                                                                     2.52 kB │ gzip:   0.63 kB
+dist/static/css/404-BTGp7qin.css                                                                     2.85 kB │ gzip:   0.74 kB
+dist/static/css/user-59FjJM7y.css                                                                    3.30 kB │ gzip:   0.91 kB
+dist/static/css/lock-BlT03XIg.css                                                                    3.31 kB │ gzip:   1.10 kB
+dist/static/css/userAvatar-DG7wM5B8.css                                                              3.57 kB │ gzip:   1.11 kB
+dist/static/css/build-CSchXVDV.css                                                                   9.04 kB │ gzip:   1.44 kB
+dist/static/css/index-B1MzUshZ.css                                                                 477.28 kB │ gzip:  66.52 kB
+dist/static/js/detail-DY4ak_oJ.js                                                                    0.13 kB │ gzip:   0.13 kB
+dist/static/js/basicInfoForm-Cs7MCYqu.js                                                             0.13 kB │ gzip:   0.14 kB
+dist/static/js/CodeTypeDialog-BQ1KPDL6.js                                                            0.14 kB │ gzip:   0.14 kB
+dist/static/js/TreeNodeDialog-DZJUzjh4.js                                                            0.14 kB │ gzip:   0.14 kB
+dist/static/js/view-C-2u-ZIl.js                                                                      0.15 kB │ gzip:   0.14 kB
+dist/static/js/userInfo-BGySfZCZ.js                                                                  0.16 kB │ gzip:   0.15 kB
+dist/static/js/importTable-j1PjzVoW.js                                                               0.16 kB │ gzip:   0.15 kB
+dist/static/js/genInfoForm-Cw_BRCUm.js                                                               0.16 kB │ gzip:   0.15 kB
+dist/static/js/selectUser-CZUvX9ev.js                                                                0.17 kB │ gzip:   0.16 kB
+dist/static/js/DraggableItem-CL0b4vus.js                                                             0.18 kB │ gzip:   0.16 kB
+dist/static/js/resetPwd-C1WwNFU-.js                                                                  0.19 kB │ gzip:   0.17 kB
+dist/static/js/redirect-CG74wGAU.js                                                                  0.24 kB │ gzip:   0.20 kB
+dist/static/js/chart-BsLMrzXU.js                                                                     0.26 kB │ gzip:   0.21 kB
+dist/static/js/size-ZHpVw-nA.js                                                                      0.31 kB │ gzip:   0.25 kB
+dist/static/js/link-C93f4PgI.js                                                                      0.38 kB │ gzip:   0.27 kB
+dist/static/js/guide-DZWUPi2j.js                                                                     0.42 kB │ gzip:   0.31 kB
+dist/static/js/money-B1qqPuhn.js                                                                     0.43 kB │ gzip:   0.31 kB
+dist/static/js/drag-BG1_I1vT.js                                                                      0.45 kB │ gzip:   0.31 kB
+dist/static/js/email-Dig28Vt2.js                                                                     0.48 kB │ gzip:   0.30 kB
+dist/static/js/documentation-uH9BvL5U.js                                                             0.52 kB │ gzip:   0.35 kB
+dist/static/js/fullscreen-0JHt5yWX.js                                                                0.55 kB │ gzip:   0.34 kB
+dist/static/js/excel-D3hj5F35.js                                                                     0.56 kB │ gzip:   0.32 kB
+dist/static/js/user-DqMuW5cU.js                                                                      0.57 kB │ gzip:   0.35 kB
+dist/static/js/lock-Bexeb9hp.js                                                                      0.57 kB │ gzip:   0.35 kB
+dist/static/js/type-OC6C_mUM.js                                                                      0.60 kB │ gzip:   0.23 kB
+dist/static/js/job-CjrCWXGP.js                                                                       0.62 kB │ gzip:   0.25 kB
+dist/static/js/example-CnLLAFb9.js                                                                   0.63 kB │ gzip:   0.35 kB
+dist/static/js/menu-B5Kt8p-m.js                                                                      0.65 kB │ gzip:   0.24 kB
+dist/static/js/table-5PRh60AQ.js                                                                     0.70 kB │ gzip:   0.25 kB
+dist/static/js/gen-D15SpjFl.js                                                                       0.71 kB │ gzip:   0.25 kB
+dist/static/js/star-kST8a72V.js                                                                      0.71 kB │ gzip:   0.43 kB
+dist/static/js/slider-BGfehM6X.js                                                                    0.73 kB │ gzip:   0.44 kB
+dist/static/js/education-47KsSYIl.js                                                                 0.76 kB │ gzip:   0.46 kB
+dist/static/js/search-CUfclCsR.js                                                                    0.79 kB │ gzip:   0.42 kB
+dist/static/js/tab-nA3f0aBt.js                                                                       0.80 kB │ gzip:   0.37 kB
+dist/static/js/moon-BOcjHwCq.js                                                                      0.81 kB │ gzip:   0.47 kB
+dist/static/js/message-UkR-VIBB.js                                                                   0.85 kB │ gzip:   0.39 kB
+dist/static/js/code-DgJ8cT4a.js                                                                      0.88 kB │ gzip:   0.51 kB
+dist/static/js/theme-CyGq941x.js                                                                     0.88 kB │ gzip:   0.48 kB
+dist/static/js/switch-CvaargRJ.js                                                                    0.90 kB │ gzip:   0.48 kB
+dist/static/js/peoples-BRYsIqmI.js                                                                   0.91 kB │ gzip:   0.50 kB
+dist/static/js/bell-ugFdmrQn.js                                                                      0.93 kB │ gzip:   0.55 kB
+dist/static/js/druid-BybW_S_B.js                                                                     0.93 kB │ gzip:   0.53 kB
+dist/static/js/input-BJoPMnBW.js                                                                     0.96 kB │ gzip:   0.52 kB
+dist/static/js/edit-D0DI9pAq.js                                                                      1.00 kB │ gzip:   0.51 kB
+dist/static/js/nested-B4d5u3hW.js                                                                    1.01 kB │ gzip:   0.43 kB
+dist/static/js/textarea-CJWXlgbJ.js                                                                  1.02 kB │ gzip:   0.54 kB
+dist/static/js/server-unS7EyF7.js                                                                    1.02 kB │ gzip:   0.50 kB
+dist/static/js/row-CRXKIHjm.js                                                                       1.05 kB │ gzip:   0.57 kB
+dist/static/js/time-BVERp0sU.js                                                                      1.05 kB │ gzip:   0.56 kB
+dist/static/js/monitor-gwnnVq4l.js                                                                   1.09 kB │ gzip:   0.65 kB
+dist/static/js/role-CigzJFDK.js                                                                      1.14 kB │ gzip:   0.32 kB
+dist/static/js/tree-table-CnOS99I9.js                                                                1.15 kB │ gzip:   0.46 kB
+dist/static/js/eye-DqRz4sMZ.js                                                                       1.15 kB │ gzip:   0.59 kB
+dist/static/js/clipboard-DaV3cn7f.js                                                                 1.19 kB │ gzip:   0.57 kB
+dist/static/js/build-2jMyI6eP.js                                                                     1.20 kB │ gzip:   0.61 kB
+dist/static/js/401-0faNytzo.js                                                                       1.24 kB │ gzip:   0.83 kB
+dist/static/js/list-C7O8B4zW.js                                                                      1.24 kB │ gzip:   0.44 kB
+dist/static/js/user-BF7aGGwY.js                                                                      1.29 kB │ gzip:   0.41 kB
+dist/static/js/icon-BtMv6Od8.js                                                                      1.29 kB │ gzip:   0.64 kB
+dist/static/js/404-DrkKaHoi.js                                                                       1.30 kB │ gzip:   0.77 kB
+dist/static/js/enter-KOZ0bgqJ.js                                                                     1.34 kB │ gzip:   0.66 kB
+dist/static/js/more-up-u2qZwiNm.js                                                                   1.34 kB │ gzip:   0.59 kB
+dist/static/js/download-DeIzgQWH.js                                                                  1.36 kB │ gzip:   0.64 kB
+dist/static/js/skill-B8f_I4m_.js                                                                     1.40 kB │ gzip:   0.71 kB
+dist/static/js/international-CmzG1OHg.js                                                             1.43 kB │ gzip:   0.67 kB
+dist/static/js/question-CvYWQbyW.js                                                                  1.46 kB │ gzip:   0.58 kB
+dist/static/js/wechat-lmQOcPZu.js                                                                    1.46 kB │ gzip:   0.65 kB
+dist/static/js/people-CdGMHN63.js                                                                    1.49 kB │ gzip:   0.69 kB
+dist/static/js/checkbox-Bpiun3bf.js                                                                  1.52 kB │ gzip:   0.68 kB
+dist/static/js/post-DrLDyPY9.js                                                                      1.52 kB │ gzip:   0.68 kB
+dist/static/js/IconsDialog-BJWnN6KU.js                                                               1.53 kB │ gzip:   0.94 kB
+dist/static/js/language-CaW1LMEk.js                                                                  1.55 kB │ gzip:   0.69 kB
+dist/static/js/eye-open-BxlshWqB.js                                                                  1.55 kB │ gzip:   0.74 kB
+dist/static/js/passwordRule-DPv89htB.js                                                              1.59 kB │ gzip:   0.71 kB
+dist/static/js/radio-B0t9wPBQ.js                                                                     1.61 kB │ gzip:   0.76 kB
+dist/static/js/select-DhuHHMxz.js                                                                    1.62 kB │ gzip:   0.73 kB
+dist/static/js/validCode-COB1iLxa.js                                                                 1.66 kB │ gzip:   0.87 kB
+dist/static/js/zip-DIOSZc69.js                                                                       1.66 kB │ gzip:   0.84 kB
+dist/static/js/404-Dy3nURRX.js                                                                       1.73 kB │ gzip:   0.84 kB
+dist/static/js/upload-BueI-Il1.js                                                                    1.75 kB │ gzip:   0.85 kB
+dist/static/js/phone-BpAUIz0g.js                                                                     1.82 kB │ gzip:   0.87 kB
+dist/static/js/sunny-DvkHW8g8.js                                                                     1.83 kB │ gzip:   0.63 kB
+dist/static/js/nacos-CmARyran.js                                                                     1.84 kB │ gzip:   0.84 kB
+dist/static/js/bug-10dePVta.js                                                                       1.88 kB │ gzip:   0.85 kB
+dist/static/js/log-CF2F-nSs.js                                                                       1.89 kB │ gzip:   0.96 kB
+dist/static/js/github-AJ0WQBa2.js                                                                    1.96 kB │ gzip:   0.85 kB
+dist/static/js/resetPwd.vue_vue_type_script_setup_true_lang-CqOWpSGL.js                              1.98 kB │ gzip:   0.89 kB
+dist/static/js/CodeTypeDialog.vue_vue_type_script_setup_true_lang-o-m_2YoZ.js                        1.98 kB │ gzip:   1.04 kB
+dist/static/js/basicInfoForm.vue_vue_type_script_setup_true_lang-DZSQblw6.js                         1.99 kB │ gzip:   0.68 kB
+dist/static/js/pdf-CD9mOGjJ.js                                                                       2.01 kB │ gzip:   1.00 kB
+dist/static/js/rate-CgnHQvKS.js                                                                      2.03 kB │ gzip:   0.97 kB
+dist/static/js/job-BcmuINx7.js                                                                       2.11 kB │ gzip:   0.70 kB
+dist/static/js/exit-fullscreen-dXhGKlQm.js                                                           2.13 kB │ gzip:   0.98 kB
+dist/static/js/swagger-BHGXZ2Jt.js                                                                   2.13 kB │ gzip:   0.79 kB
+dist/static/js/logininfor-Bm9ZYYR7.js                                                                2.16 kB │ gzip:   0.61 kB
+dist/static/js/tree-BCtS3oPD.js                                                                      2.16 kB │ gzip:   0.91 kB
+dist/static/js/password-DfGvqQpB.js                                                                  2.19 kB │ gzip:   1.07 kB
+dist/static/js/userInfo.vue_vue_type_script_setup_true_lang-ByZCUVN5.js                              2.30 kB │ gzip:   1.03 kB
+dist/static/js/TreeNodeDialog.vue_vue_type_script_setup_true_lang-B25UfSVU.js                        2.39 kB │ gzip:   1.14 kB
+dist/static/js/date-range-B8MgYLb1.js                                                                2.44 kB │ gzip:   0.83 kB
+dist/static/js/cascader-CXIOcY1C.js                                                                  2.59 kB │ gzip:   0.93 kB
+dist/static/js/profile-eVDBVM_O.js                                                                   2.71 kB │ gzip:   1.23 kB
+dist/static/js/shopping-CU1IRvxM.js                                                                  2.75 kB │ gzip:   1.16 kB
+dist/static/js/dashboard-Dy7qt_a2.js                                                                 2.80 kB │ gzip:   0.90 kB
+dist/static/js/button-BlSCM_GH.js                                                                    2.86 kB │ gzip:   1.18 kB
+dist/static/js/client-BuZkq35_.js                                                                    2.92 kB │ gzip:   0.91 kB
+dist/static/js/ReadUsers-ClfLbWJQ.js                                                                 2.93 kB │ gzip:   1.47 kB
+dist/static/js/component-Djp9s69L.js                                                                 2.96 kB │ gzip:   1.25 kB
+dist/static/js/importTable.vue_vue_type_script_setup_true_lang-ysnaiNYt.js                           2.98 kB │ gzip:   1.42 kB
+dist/static/js/online-BZBXKhoj.js                                                                    3.00 kB │ gzip:   1.43 kB
+dist/static/js/form-BDTA_i-I.js                                                                      3.01 kB │ gzip:   1.27 kB
+dist/static/js/tool-D8kXk1l-.js                                                                      3.04 kB │ gzip:   1.16 kB
+dist/static/js/sentinel-sIU9HpHS.js                                                                  3.13 kB │ gzip:   1.40 kB
+dist/static/js/authRole-B42jT6hY.js                                                                  3.15 kB │ gzip:   1.52 kB
+dist/static/js/redis-D4ECyT6a.js                                                                     3.22 kB │ gzip:   1.24 kB
+dist/static/js/detail-DJNFsDUc.js                                                                    3.25 kB │ gzip:   1.46 kB
+dist/static/js/time-range-D3dxgtLj.js                                                                3.35 kB │ gzip:   1.40 kB
+dist/static/js/lock-BX47pNgV.js                                                                      3.37 kB │ gzip:   1.87 kB
+dist/static/js/dict-Bi_GqSXR.js                                                                      3.43 kB │ gzip:   1.46 kB
+dist/static/js/selectUser.vue_vue_type_script_setup_true_name_SelectUser_lang-B66S5N_I.js            3.44 kB │ gzip:   1.59 kB
+dist/static/js/system-DcNSH_Fq.js                                                                    3.44 kB │ gzip:   1.57 kB
+dist/static/js/number-D4hB_nHC.js                                                                    3.67 kB │ gzip:   1.69 kB
+dist/static/js/date-B1FSITvi.js                                                                      3.72 kB │ gzip:   0.88 kB
+dist/static/js/register-m6XTfIrT.js                                                                  3.73 kB │ gzip:   1.68 kB
+dist/static/js/qq-D8j4O83Y.js                                                                        3.98 kB │ gzip:   1.81 kB
+dist/static/js/online-C2ZP8pdY.js                                                                    4.25 kB │ gzip:   1.88 kB
+dist/static/js/authUser-iU6bVcTv.js                                                                  4.56 kB │ gzip:   1.98 kB
+dist/static/js/color-y1Sshoou.js                                                                     4.58 kB │ gzip:   1.65 kB
+dist/static/js/DraggableItem.vue_vue_type_script_setup_true_name_DraggableItem_lang-CkWYXvbM.js      5.15 kB │ gzip:   2.28 kB
+dist/static/js/view.vue_vue_type_script_setup_true_lang-Bbr-P8S-.js                                  5.41 kB │ gzip:   1.65 kB
+dist/static/js/detail.vue_vue_type_script_setup_true_lang-C8px8G3D.js                                5.89 kB │ gzip:   1.99 kB
+dist/static/js/logininfor-919IegYE.js                                                                6.07 kB │ gzip:   2.37 kB
+dist/static/js/log-Pj0F5p27.js                                                                       6.38 kB │ gzip:   2.53 kB
+dist/static/js/editTable-EYJWq_rf.js                                                                 6.66 kB │ gzip:   2.39 kB
+dist/static/js/operlog-C6BK5iyn.js                                                                   7.30 kB │ gzip:   2.68 kB
+dist/static/js/post-DJox24ez.js                                                                      7.87 kB │ gzip:   2.70 kB
+dist/static/js/notice-3sPN0c58.js                                                                    8.03 kB │ gzip:   2.78 kB
+dist/static/js/gen-BDMs1Z8Z.js                                                                       8.06 kB │ gzip:   3.09 kB
+dist/static/js/config-DVNXj5ek.js                                                                    8.48 kB │ gzip:   2.84 kB
+dist/static/js/dict-CMt3oZbo.js                                                                      8.89 kB │ gzip:   3.15 kB
+dist/static/js/dept-BhEDXS59.js                                                                      9.11 kB │ gzip:   3.13 kB
+dist/static/js/detail-SL27p20t.js                                                                    9.17 kB │ gzip:   2.47 kB
+dist/static/js/data-DLA7oO5c.js                                                                      9.71 kB │ gzip:   3.27 kB
+dist/static/js/genInfoForm.vue_vue_type_script_setup_true_lang-B7cK9cgh.js                          10.39 kB │ gzip:   2.75 kB
+dist/static/js/role-C0ppz92a.js                                                                     14.36 kB │ gzip:   4.53 kB
+dist/static/js/menu-CPrXK9Au.js                                                                     23.62 kB │ gzip:   6.77 kB
+dist/static/js/user-LdX_U5yv.js                                                                     25.35 kB │ gzip:   8.33 kB
+dist/static/js/userAvatar-DgZGs2CW.js                                                               33.60 kB │ gzip:   9.50 kB
+dist/static/js/RightPanel-C6-zgI5m.js                                                               39.47 kB │ gzip:   8.69 kB
+dist/static/js/job-c3RmquGF.js                                                                      47.52 kB │ gzip:  10.77 kB
+dist/static/js/views-Dv1gfgOL.js                                                                    54.13 kB │ gzip:  16.30 kB
+dist/static/js/login-D0aagM-J.js                                                                    61.93 kB │ gzip:  20.35 kB
+dist/static/js/build-BA6EMPtz.js                                                                   133.86 kB │ gzip:  36.30 kB
+dist/static/js/quill-BM0lZSub.js                                                                   147.90 kB │ gzip:  42.28 kB
+dist/static/js/index-Cs28M8tC.js                                                                   150.70 kB │ gzip:  55.09 kB
+dist/static/js/index-B6ilRicF.js                                                                 1,647.55 kB │ gzip: 547.82 kB
+✓ built in 20.92s
+
+✨ [vite-plugin-compression]:algorithm=gzip - compressed file successfully: 
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/css/detail-DGlvJrvQ.css.gz                                                               1.98kb / gzip: 0.59kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/css/404-BTGp7qin.css.gz                                                                  2.79kb / gzip: 0.72kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/css/lock-BlT03XIg.css.gz                                                                 3.23kb / gzip: 1.08kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/index.html.gz                                                                                   5.29kb / gzip: 1.37kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/css/build-CSchXVDV.css.gz                                                                8.83kb / gzip: 1.38kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/css/job-8inUJ_CG.css.gz                                                                  2.46kb / gzip: 0.61kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/css/menu-Dtdga2He.css.gz                                                                 1.13kb / gzip: 0.37kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/css/login-BdpYBc2x.css.gz                                                                1.22kb / gzip: 0.53kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/css/user-59FjJM7y.css.gz                                                                 3.22kb / gzip: 0.89kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/css/RightPanel-XYghpQ_V.css.gz                                                           1.89kb / gzip: 0.68kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/404-DrkKaHoi.js.gz                                                                    1.27kb / gzip: 0.76kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/css/userAvatar-DG7wM5B8.css.gz                                                           3.48kb / gzip: 1.08kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/404-Dy3nURRX.js.gz                                                                    1.69kb / gzip: 0.82kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/authUser-iU6bVcTv.js.gz                                                               4.45kb / gzip: 1.93kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/basicInfoForm.vue_vue_type_script_setup_true_lang-DZSQblw6.js.gz                      1.94kb / gzip: 0.67kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/401-0faNytzo.js.gz                                                                    1.21kb / gzip: 0.81kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/button-BlSCM_GH.js.gz                                                                 2.79kb / gzip: 1.15kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/cascader-CXIOcY1C.js.gz                                                               2.53kb / gzip: 0.91kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/build-2jMyI6eP.js.gz                                                                  1.17kb / gzip: 0.59kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/bug-10dePVta.js.gz                                                                    1.83kb / gzip: 0.83kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/authRole-B42jT6hY.js.gz                                                               3.08kb / gzip: 1.48kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/checkbox-Bpiun3bf.js.gz                                                               1.48kb / gzip: 0.67kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/CodeTypeDialog.vue_vue_type_script_setup_true_lang-o-m_2YoZ.js.gz                     1.94kb / gzip: 1.02kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/client-BuZkq35_.js.gz                                                                 2.85kb / gzip: 0.89kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/color-y1Sshoou.js.gz                                                                  4.47kb / gzip: 1.61kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/clipboard-DaV3cn7f.js.gz                                                              1.17kb / gzip: 0.55kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/config-DVNXj5ek.js.gz                                                                 8.29kb / gzip: 2.76kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/dashboard-Dy7qt_a2.js.gz                                                              2.73kb / gzip: 0.88kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/component-Djp9s69L.js.gz                                                              2.89kb / gzip: 1.22kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/date-range-B8MgYLb1.js.gz                                                             2.38kb / gzip: 0.81kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/date-B1FSITvi.js.gz                                                                   3.63kb / gzip: 0.86kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/download-DeIzgQWH.js.gz                                                               1.32kb / gzip: 0.62kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/detail-SL27p20t.js.gz                                                                 8.95kb / gzip: 2.39kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/detail-DJNFsDUc.js.gz                                                                 3.17kb / gzip: 1.43kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/data-DLA7oO5c.js.gz                                                                   9.48kb / gzip: 3.19kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/detail.vue_vue_type_script_setup_true_lang-C8px8G3D.js.gz                             5.75kb / gzip: 1.94kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/dept-BhEDXS59.js.gz                                                                   8.90kb / gzip: 3.05kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/dict-Bi_GqSXR.js.gz                                                                   3.35kb / gzip: 1.42kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/dict-CMt3oZbo.js.gz                                                                   8.69kb / gzip: 3.07kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/editTable-EYJWq_rf.js.gz                                                              6.51kb / gzip: 2.33kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/exit-fullscreen-dXhGKlQm.js.gz                                                        2.08kb / gzip: 0.96kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/eye-open-BxlshWqB.js.gz                                                               1.51kb / gzip: 0.72kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/eye-DqRz4sMZ.js.gz                                                                    1.12kb / gzip: 0.58kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/DraggableItem.vue_vue_type_script_setup_true_name_DraggableItem_lang-CkWYXvbM.js.gz   5.03kb / gzip: 2.23kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/enter-KOZ0bgqJ.js.gz                                                                  1.31kb / gzip: 0.64kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/form-BDTA_i-I.js.gz                                                                   2.94kb / gzip: 1.24kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/gen-BDMs1Z8Z.js.gz                                                                    7.87kb / gzip: 3.01kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/IconsDialog-BJWnN6KU.js.gz                                                            1.49kb / gzip: 0.92kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/github-AJ0WQBa2.js.gz                                                                 1.91kb / gzip: 0.83kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/icon-BtMv6Od8.js.gz                                                                   1.26kb / gzip: 0.62kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/international-CmzG1OHg.js.gz                                                          1.40kb / gzip: 0.66kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/importTable.vue_vue_type_script_setup_true_lang-ysnaiNYt.js.gz                        2.91kb / gzip: 1.38kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/genInfoForm.vue_vue_type_script_setup_true_lang-B7cK9cgh.js.gz                        10.14kb / gzip: 2.68kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/job-BcmuINx7.js.gz                                                                    2.06kb / gzip: 0.68kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/list-C7O8B4zW.js.gz                                                                   1.21kb / gzip: 0.43kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/language-CaW1LMEk.js.gz                                                               1.51kb / gzip: 0.68kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/lock-BX47pNgV.js.gz                                                                   3.29kb / gzip: 1.82kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/log-Pj0F5p27.js.gz                                                                    6.23kb / gzip: 2.47kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/logininfor-Bm9ZYYR7.js.gz                                                             2.11kb / gzip: 0.59kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/log-CF2F-nSs.js.gz                                                                    1.85kb / gzip: 0.93kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/logininfor-919IegYE.js.gz                                                             5.93kb / gzip: 2.32kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/more-up-u2qZwiNm.js.gz                                                                1.31kb / gzip: 0.58kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/nacos-CmARyran.js.gz                                                                  1.79kb / gzip: 0.82kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/menu-CPrXK9Au.js.gz                                                                   23.06kb / gzip: 6.58kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/monitor-gwnnVq4l.js.gz                                                                1.07kb / gzip: 0.64kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/job-c3RmquGF.js.gz                                                                    46.41kb / gzip: 10.47kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/number-D4hB_nHC.js.gz                                                                 3.59kb / gzip: 1.65kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/notice-3sPN0c58.js.gz                                                                 7.84kb / gzip: 2.71kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/password-DfGvqQpB.js.gz                                                               2.14kb / gzip: 1.05kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/online-BZBXKhoj.js.gz                                                                 2.93kb / gzip: 1.39kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/passwordRule-DPv89htB.js.gz                                                           1.56kb / gzip: 0.69kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/operlog-C6BK5iyn.js.gz                                                                7.12kb / gzip: 2.62kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/online-C2ZP8pdY.js.gz                                                                 4.15kb / gzip: 1.84kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/people-CdGMHN63.js.gz                                                                 1.45kb / gzip: 0.67kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/post-DrLDyPY9.js.gz                                                                   1.49kb / gzip: 0.67kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/pdf-CD9mOGjJ.js.gz                                                                    1.96kb / gzip: 0.98kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/phone-BpAUIz0g.js.gz                                                                  1.78kb / gzip: 0.85kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/profile-eVDBVM_O.js.gz                                                                2.65kb / gzip: 1.20kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/post-DJox24ez.js.gz                                                                   7.69kb / gzip: 2.64kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/question-CvYWQbyW.js.gz                                                               1.42kb / gzip: 0.56kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/radio-B0t9wPBQ.js.gz                                                                  1.58kb / gzip: 0.74kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/qq-D8j4O83Y.js.gz                                                                     3.89kb / gzip: 1.77kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/ReadUsers-ClfLbWJQ.js.gz                                                              2.86kb / gzip: 1.43kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/register-m6XTfIrT.js.gz                                                               3.64kb / gzip: 1.64kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/resetPwd.vue_vue_type_script_setup_true_lang-CqOWpSGL.js.gz                           1.93kb / gzip: 0.87kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/rate-CgnHQvKS.js.gz                                                                   1.98kb / gzip: 0.95kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/redis-D4ECyT6a.js.gz                                                                  3.14kb / gzip: 1.21kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/role-CigzJFDK.js.gz                                                                   1.11kb / gzip: 0.31kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/role-C0ppz92a.js.gz                                                                   14.02kb / gzip: 4.42kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/selectUser.vue_vue_type_script_setup_true_name_SelectUser_lang-B66S5N_I.js.gz         3.36kb / gzip: 1.55kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/row-CRXKIHjm.js.gz                                                                    1.03kb / gzip: 0.56kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/RightPanel-C6-zgI5m.js.gz                                                             38.55kb / gzip: 8.47kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/select-DhuHHMxz.js.gz                                                                 1.58kb / gzip: 0.71kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/skill-B8f_I4m_.js.gz                                                                  1.37kb / gzip: 0.70kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/sentinel-sIU9HpHS.js.gz                                                               3.05kb / gzip: 1.37kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/sunny-DvkHW8g8.js.gz                                                                  1.79kb / gzip: 0.62kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/shopping-CU1IRvxM.js.gz                                                               2.69kb / gzip: 1.13kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/system-DcNSH_Fq.js.gz                                                                 3.36kb / gzip: 1.53kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/swagger-BHGXZ2Jt.js.gz                                                                2.08kb / gzip: 0.78kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/tool-D8kXk1l-.js.gz                                                                   2.97kb / gzip: 1.13kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/time-range-D3dxgtLj.js.gz                                                             3.27kb / gzip: 1.36kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/time-BVERp0sU.js.gz                                                                   1.03kb / gzip: 0.54kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/tree-BCtS3oPD.js.gz                                                                   2.11kb / gzip: 0.89kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/upload-BueI-Il1.js.gz                                                                 1.71kb / gzip: 0.83kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/TreeNodeDialog.vue_vue_type_script_setup_true_lang-B25UfSVU.js.gz                     2.34kb / gzip: 1.12kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/tree-table-CnOS99I9.js.gz                                                             1.12kb / gzip: 0.45kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/user-BF7aGGwY.js.gz                                                                   1.25kb / gzip: 0.40kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/userInfo.vue_vue_type_script_setup_true_lang-ByZCUVN5.js.gz                           2.25kb / gzip: 1.01kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/validCode-COB1iLxa.js.gz                                                              1.62kb / gzip: 0.84kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/view.vue_vue_type_script_setup_true_lang-Bbr-P8S-.js.gz                               5.29kb / gzip: 1.61kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/user-LdX_U5yv.js.gz                                                                   24.75kb / gzip: 8.13kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/wechat-lmQOcPZu.js.gz                                                                 1.42kb / gzip: 0.64kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/zip-DIOSZc69.js.gz                                                                    1.62kb / gzip: 0.82kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/userAvatar-DgZGs2CW.js.gz                                                             32.81kb / gzip: 9.22kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/views-Dv1gfgOL.js.gz                                                                  52.86kb / gzip: 15.73kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/login-D0aagM-J.js.gz                                                                  60.47kb / gzip: 19.81kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/build-BA6EMPtz.js.gz                                                                  130.72kb / gzip: 35.31kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/quill-BM0lZSub.js.gz                                                                  144.44kb / gzip: 41.16kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/index-Cs28M8tC.js.gz                                                                  147.17kb / gzip: 53.69kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/css/index-B1MzUshZ.css.gz                                                                466.10kb / gzip: 64.41kb
+dist/D:/02_code/YuXueMengFa123/hotel-management/frontend/static/js/index-B6ilRicF.js.gz                                                                  1608.94kb / gzip: 534.21kb
+
+
+BUILD_PROD_EXIT=0
+finished=2026-12-31T11:09:36.5453717+08:00 ci=0 build=0

@@ -1,0 +1,23 @@
+# SHA256 baseline (2026-12-31 11:11:43 +08:00); relative paths from repo root
+70ffe2f9178053ef7c0d9baac17d9788c8779b7134fbd0674b50209290f1d76f  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/07_批准基线文档/01_软件需求规格说明书_SRS_V2.0.docx
+a1ed76327a464ab54c526e87b629832c28f8e741879b0e7ae7647f6983d19e04  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/07_批准基线文档/SRS_V2.1_租户与商户分层修订稿_已通过.md
+0fd9afd3c98a0530d953f6c75f036c831b05a7ae96b78926824ac16906de8099  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/07_批准基线文档/02_业务流程设计说明书_BPD_V2.0.docx
+3ee3c8041a4274a5038bed40c70fa2904d3123e73372c00faaec88e43934fe95  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/07_批准基线文档/BPD_V2.1_租户与商户分层修订稿_已通过.md
+551deeadf41b84746e0b396a9cb3c77a5f686eab4930e5e7384a83ef23c311e0  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/07_批准基线文档/03_系统概要设计说明书_HLD_V1.0.docx
+7bed924c410d08d55278032f48bd5549f7d7823c6898e4450762363e01a770c4  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/07_批准基线文档/HLD_V1.1_租户架构修订稿_已批准.md
+3210022828423f23a4079425df92638033077c084416758093b0e679e8b8c870  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/07_批准基线文档/08_API与UI设计说明书_V1.0.docx
+b41286cb445e2b3bf737bed96c7fc2889a79adef9e2aebed233d64b89dd531d3  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/07_批准基线文档/10_测试设计说明书_TEST_V1.0.docx
+9c626008c87278069dcebeebc74db2f406168ae452bc0620fd5c748df078ec6d  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/01_工程基线/酒店平台_开发实施准备与工程基线说明书_V1.1_整合版.md
+3e684a706edc136d0aabb8d790e05b72fa5b3724fbc85435f58d1da7b876b92c  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/03_数据库基线_DB_V1.3/酒店平台_DB_V1.3_全量建表DDL.sql
+b253f03bd4f747921a2e08da1d460f13207b45ee49aa8ef044670e0751ebd071  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/03_数据库基线_DB_V1.3/DB_V1.3_租户架构修订设计说明_已通过.md
+6b52443f9c6ed3d00a73eb394bb6e7d2b76ba053c8f1513a5ff380f16e4553f1  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/03_数据库基线_DB_V1.3/DB_V1.3_结构差异校验报告.md
+b29664ecfe757dc150c578a1afbcda4888d67254a42fe10b2312c53cd4aa1b2b  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/03_数据库基线_DB_V1.3/DB_V1.3_01_结构扩展DDL.sql
+57ccd9adc59337a252196f5a0adbd8b8c79760a822423153f1e6571b3b817d8e  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/03_数据库基线_DB_V1.3/DB_V1.3_03_NOT_NULL约束收紧DDL.sql
+23e5e701cebe4a0042c9c8979bb0bed5c3e555bb9e8e47f4672f02186b6630ba  docs/engineering/INIT-03-验收记录-2026-12-29.md
+afed79db9b3feac501085ad481b4ecea140ebd3368ee860240103664f6daf4c8  docs/engineering/INIT-04-验收记录-2026-12-31.md
+b026e487fc47a0354ae9f27895401f7edcdd22b30b75970b4faa51bfc17a4396  docs/engineering/INIT-04-阶段验收报告.md
+4306c2718529ffeafd21c4c597984dd9c361acd879c0e3b0be7d8c77cb056cce  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/02_实施任务书与验收/项目总体实施路线图_V2.1.md
+cdcda25877fad32c750b1c981a01db6eb4f1b40077dcce22392c31825f669fdf  docs/project-deliverables/2026-12-25/酒店平台_项目文档统一交付包_2026-12-25/02_实施任务书与验收/INIT-05_平台基础管理与租户商户门店组织管理实施任务书_V1.1_正式执行版.md
+6066a4b2d23bb6be8336640eb784c6f3208ee8320208f9a8fb10b7ecc7010477  database/baseline/酒店平台_DB_V1.3_全量建表DDL.sql
+5a17d19791b3896f41e489b51b4db5135d330b130827e6509719f2ce5ce6fa23  database/migration/20261228_platform_cross_tenant_permission.sql
+5e92088001c039ea1b4bfc1dded8c464e926af733f63c3d033799df9b68d527a  database/migration/20261228_audit_log_tenant_nullable.sql
