@@ -1,15 +1,33 @@
 package com.ruoyi.common.core.tenant;
 
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
+import com.ruoyi.common.core.constant.Constants;
+
 /**
  * 已验签的内部上下文声明。
  */
 public record HotelContextClaims(int version, String issuer, String audience, String origin,
         PrincipalType principalType, Long tenantId, Long membershipId, Long userId, String traceId,
-        TenantScope scope, String clientSource, long issuedAt, long expiresAt)
+        TenantScope scope, String clientSource, long issuedAt, long expiresAt, Set<String> permissions)
 {
+    public HotelContextClaims
+    {
+        permissions = permissions == null ? Set.of()
+                : permissions.stream().filter(Objects::nonNull).map(String::trim)
+                        .filter(permission -> !permission.isEmpty()).collect(Collectors.toUnmodifiableSet());
+    }
+
     public static Builder builder()
     {
         return new Builder();
+    }
+
+    public boolean hasPermission(String permission)
+    {
+        return permission != null && (permissions.contains(permission)
+                || permissions.contains(Constants.ALL_PERMISSION));
     }
 
     public TenantContext toTenantContext()
@@ -33,6 +51,7 @@ public record HotelContextClaims(int version, String issuer, String audience, St
         private String clientSource;
         private long issuedAt;
         private long expiresAt;
+        private Set<String> permissions = Set.of();
 
         public Builder version(int version)
         {
@@ -112,10 +131,16 @@ public record HotelContextClaims(int version, String issuer, String audience, St
             return this;
         }
 
+        public Builder permissions(Set<String> permissions)
+        {
+            this.permissions = permissions == null ? Set.of() : Set.copyOf(permissions);
+            return this;
+        }
+
         public HotelContextClaims build()
         {
             return new HotelContextClaims(version, issuer, audience, origin, principalType, tenantId,
-                    membershipId, userId, traceId, scope, clientSource, issuedAt, expiresAt);
+                    membershipId, userId, traceId, scope, clientSource, issuedAt, expiresAt, permissions);
         }
     }
 }

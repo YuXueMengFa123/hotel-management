@@ -1,0 +1,2 @@
+{"version": 1, "configKey": "booking.advanceDays", "valueType": "INT", "configValue": "31", "description": "提前预订天数"}
+{"version": 0, "configKey": "hotel.name", "valueType": "STRING", "configValue": "INIT05 验证酒店", "description": "验证平台配置"}

@@ -66,4 +66,38 @@ public class PlatformAuditService
         record(null, operatorId, operatorId == null ? "ANONYMOUS" : "USER", "ACCESS_DENIED", "ACCESS",
                 path, "DENIED", requestId, detail);
     }
+
+    /**
+     * G1-07 拒绝审计：使用调用方已认证租户（平台为 0），仅记录拒绝结果与最小上下文。
+     */
+    public void recordAccessDenied(Long tenantId, Long operatorId, String traceId, String method, String path,
+            String requiredPermission, String errorCode, String reason)
+    {
+        Map<String, Object> detail = new LinkedHashMap<>();
+        detail.put("result", "DENIED");
+        detail.put("reasonCode", errorCode);
+        detail.put("method", method);
+        detail.put("path", path);
+        detail.put("requiredPermission", requiredPermission);
+        detail.put("reason", reason);
+        String requestId = traceId == null || traceId.isBlank() ? UUID.randomUUID().toString() : traceId;
+        record(tenantId, operatorId, operatorId == null ? "ANONYMOUS" : "USER", "ACCESS_DENIED", "ACCESS",
+                path, "DENIED", requestId, detail);
+    }
+
+    /**
+     * G1-07 冲突/状态拒绝审计：调用方已决定返回确定性 4xx，审计失败只由调用方告警、不改写响应。
+     */
+    public void recordRejected(Long tenantId, Long operatorId, String traceId, String actionType, String operation,
+            String method, String path, String businessId, String errorCode)
+    {
+        Map<String, Object> detail = new LinkedHashMap<>();
+        detail.put("result", "DENIED");
+        detail.put("reasonCode", errorCode);
+        detail.put("method", method);
+        detail.put("path", path);
+        String requestId = traceId == null || traceId.isBlank() ? UUID.randomUUID().toString() : traceId;
+        record(tenantId, operatorId, operatorId == null ? "SYSTEM" : "USER", actionType + "_REJECTED", operation,
+                businessId == null ? "0" : businessId, "DENIED", requestId, detail);
+    }
 }

@@ -1,0 +1,3 @@
+{"id": 1, "sort": 1, "status": 1, "version": 0, "cityCode": "110100", "cityName": "北京市", "parentId": 0, "cityLevel": 1}
+{"id": 96327117817989491, "sort": 2, "status": 0, "version": 1, "cityCode": "SH", "cityName": "上海市", "parentId": 0, "cityLevel": 1}
+{"id": 2322697115985006347, "sort": 3, "status": 1, "version": 1, "cityCode": "SH01", "cityName": "上海市浦东新区（更新）", "parentId": 96327117817989491, "cityLevel": 2}

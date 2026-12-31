@@ -1,0 +1,159 @@
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+16:34:31.254 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Starting...
+16:34:31.585 [main] INFO com.zaxxer.hikari.pool.HikariPool -- HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:outbox-auto-config user=SA
+16:34:31.588 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Start completed.
+16:34:31.863 [main] INFO org.springframework.scheduling.config.TaskSchedulerRouter -- No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+16:34:31.956 [pool-2-thread-1] ERROR org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler -- Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [SELECT id, tenant_id, trace_id, event_id, aggregate_type, aggregate_id, event_type,
+payload, retry_count
+ FROM ht_event_outbox WHERE  publish_status = 'PENDING' AND (next_retry_time IS NULL OR next_retry_time <= ?)  ORDER BY create_time, id LIMIT ? FOR UPDATE]
+	at org.springframework.jdbc.support.SQLExceptionSubclassTranslator.doTranslate(SQLExceptionSubclassTranslator.java:112)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:723)
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:754)
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:767)
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:825)
+	at com.ruoyi.common.core.outbox.HotelOutboxRepository.lambda$claimPending$1(HotelOutboxRepository.java:148)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at com.ruoyi.common.core.outbox.HotelOutboxRepository.claimPending(HotelOutboxRepository.java:145)
+	at com.ruoyi.common.core.outbox.HotelOutboxPublisher.publishPending(HotelOutboxPublisher.java:62)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:498)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.config.Task$OutcomeTrackingRunnable.run(Task.java:87)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:358)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "HT_EVENT_OUTBOX" not found (this database is empty); SQL statement:
+SELECT id, tenant_id, trace_id, event_id, aggregate_type, aggregate_id, event_type,
+payload, retry_count
+ FROM ht_event_outbox WHERE  publish_status = 'PENDING' AND (next_retry_time IS NULL OR next_retry_time <= ?)  ORDER BY create_time, id LIMIT ? FOR UPDATE [42104-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.Parser.getTableOrViewNotFoundDbException(Parser.java:7932)
+	at org.h2.command.Parser.getTableOrViewNotFoundDbException(Parser.java:7916)
+	at org.h2.command.Parser.readTableOrView(Parser.java:7895)
+	at org.h2.command.Parser.readTablePrimary(Parser.java:1769)
+	at org.h2.command.Parser.readTableReference(Parser.java:2249)
+	at org.h2.command.Parser.parseSelectFromPart(Parser.java:2702)
+	at org.h2.command.Parser.parseSelect(Parser.java:2810)
+	at org.h2.command.Parser.parseQueryPrimary(Parser.java:2692)
+	at org.h2.command.Parser.parseQueryTerm(Parser.java:2547)
+	at org.h2.command.Parser.parseQueryExpressionBody(Parser.java:2526)
+	at org.h2.command.Parser.parseQueryExpressionBodyAndEndOfQuery(Parser.java:2519)
+	at org.h2.command.Parser.parseQueryExpression(Parser.java:2512)
+	at org.h2.command.Parser.parseQuery(Parser.java:2479)
+	at org.h2.command.Parser.parsePrepared(Parser.java:610)
+	at org.h2.command.Parser.parse(Parser.java:581)
+	at org.h2.command.Parser.parse(Parser.java:556)
+	at org.h2.command.Parser.prepareCommand(Parser.java:484)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:645)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:561)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1164)
+	at org.h2.jdbc.JdbcPreparedStatement.<init>(JdbcPreparedStatement.java:93)
+	at org.h2.jdbc.JdbcConnection.prepareStatement(JdbcConnection.java:315)
+	at com.zaxxer.hikari.pool.ProxyConnection.prepareStatement(ProxyConnection.java:328)
+	at com.zaxxer.hikari.pool.HikariProxyConnection.prepareStatement(HikariProxyConnection.java)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 22 common frames omitted
+16:34:32.074 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Shutdown initiated...
+16:34:32.082 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Shutdown completed.
+16:34:32.235 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-2 - Starting...
+16:34:32.237 [main] INFO com.zaxxer.hikari.pool.HikariPool -- HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:outbox-auto-config user=SA
+16:34:32.237 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-2 - Start completed.
+16:34:32.243 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-2 - Shutdown initiated...
+16:34:32.245 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-2 - Shutdown completed.
+16:34:32.981 [main] ERROR com.ruoyi.common.core.outbox.HotelOutboxPublisher -- Outbox event 4 (MEMBERSHIP_ROLE_GRANTED) reached max retries; marked FAILED for manual replay: broker unavailable
+16:34:32.994 [main] WARN com.ruoyi.common.core.outbox.HotelOutboxPublisher -- Failed to publish outbox event 2 (MEMBERSHIP_ROLE_GRANTED), retry 1 in 2s: broker unavailable
+16:34:33.001 [main] WARN com.ruoyi.common.core.outbox.HotelOutboxPublisher -- Event signer or Outbox transport is unavailable; pending outbox events are kept
+16:34:33.313 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �Ƶ����������ʧ�� path=/internal/membership/user/1 traceId=trace-exception reason=handler failed
+16:34:33.314 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �⻧�������쳣·�������� path=/internal/membership/user/1 traceId=trace-exception
+16:34:33.319 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �⻧��������ǩʧ�� path=/internal/membership/user/1 reason=Hotel context token is malformed
+16:34:33.514 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �Ƶ����������ʧ�� path=/internal/membership/user/1 traceId=trace-1 reason=handler failed
+16:34:33.515 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �⻧�������쳣·�������� path=/internal/membership/user/1 traceId=trace-1
+16:34:33.769 [main] WARN com.ruoyi.common.core.tenant.TenantJdbcTemplate -- �⻧���ݷ��ʱ��ܾ�: �⻧��������Խ�� index=1
+16:34:33.773 [main] WARN com.ruoyi.common.core.tenant.TenantJdbcTemplate -- �⻧���ݷ��ʱ��ܾ�: �⻧�����������Ĳ�һ�� index=3
+16:34:33.775 [main] WARN com.ruoyi.common.core.tenant.TenantJdbcTemplate -- �⻧���ݷ��ʱ��ܾ�: ȱ���⻧������
+16:34:33.778 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:34:33.782 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �������⻧/ȫ�ְ�����: not_a_tenant_table
+16:34:33.786 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ȱ���⻧������
+16:34:33.789 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_message_template
+16:34:33.793 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_message_template
+16:34:33.801 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT �� tenant_id ����Ϊ����
+16:34:33.805 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:34:33.810 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �������⻧/ȫ�ְ�����: ht_tenant
+16:34:33.817 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧ SQL ����������ע��
+16:34:33.817 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧ SQL ����������ע��
+16:34:33.822 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:34:33.830 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:34:33.833 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT ������ʽд�� tenant_id
+16:34:33.835 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT ������ʽд�� tenant_id
+16:34:33.840 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ������ schema/database �޶����⻧��: ht_tenant_role
+16:34:33.842 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ������ schema/database �޶����⻧��: ht_tenant_role
+16:34:33.844 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ������ schema/database �޶����⻧��: ht_tenant_role
+16:34:33.845 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧ SQL ����������ע��
+16:34:33.846 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧ SQL ����������ע��
+16:34:33.855 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ��֧�� INSERT ... ON DUPLICATE KEY UPDATE
+16:34:33.858 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ��֧�� INSERT ... ON DUPLICATE KEY UPDATE
+16:34:33.860 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:34:33.864 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ��֧�� WITH ��ѯ
+16:34:33.869 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ȫ�ֱ�������ͨ���⻧��������: ht_city
+16:34:33.874 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ��֧��Ƕ�ײ�ѯ�� WITH �ڵ��⻧��
+16:34:33.877 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_membership
+16:34:33.879 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT �����ظ�д�� tenant_id
+16:34:33.954 [main] WARN com.ruoyi.common.core.tenant.TenantSqlInterceptor -- MyBatis �⻧ SQL ���ܾ� statement=test.select �⻧�����������Ĳ�һ�� index=2
+16:34:34.182 [main] WARN com.ruoyi.common.core.tenant.TenantSqlInterceptor -- MyBatis �⻧ SQL ���ܾ� statement=test.hotel �⻧�����������Ĳ�һ�� index=1
+16:34:34.191 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:34:34.197 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+16:34:56.138 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 8.0.3.Final
+16:34:56.995 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:34:56.995 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:34:57.001 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 4 ms
+16:34:57.510 [main] WARN com.ruoyi.hotel.platform.service.PlatformRequestSupport -- �ڲ��ӿھܾ��� SERVICE ���� method=GET path=/internal/cities/SH
+16:34:57.553 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:34:57.554 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:34:57.554 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:34:57.572 [main] WARN com.ruoyi.hotel.platform.service.PlatformRequestSupport -- ƽ̨�ӿ���������Ч method=GET path=/platform/cities reason=Hotel context token is malformed
+16:34:57.613 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:34:57.613 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:34:57.614 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:34:57.761 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:34:57.761 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:34:57.761 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:34:57.845 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:34:57.845 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:34:57.845 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:34:58.752 [main] WARN com.ruoyi.hotel.platform.service.PlatformRequestSupport -- ƽ̨�ӿ���������Ч method=GET path=/platform/configs reason=Hotel context header is malformed
+16:34:58.779 [main] WARN com.ruoyi.hotel.platform.service.PlatformRequestSupport -- �ڲ��ӿھܾ��� SERVICE ���� method=GET path=/internal/cities/SH
+16:34:58.817 [main] ERROR com.ruoyi.hotel.platform.service.PlatformRequestSupport -- ƽ̨�ӿ�����ʧ�� method=GET path=/platform/configs status=503
+16:34:58.835 [main] WARN com.ruoyi.hotel.platform.service.PlatformRequestSupport -- ƽ̨�ܾ����д��ʧ�� method=PUT path=/platform/cities/5 errorCode=VERSION_CONFLICT auditError=ServiceException

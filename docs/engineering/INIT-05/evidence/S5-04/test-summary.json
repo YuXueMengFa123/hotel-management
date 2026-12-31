@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-31T16:38:21.6776556+08:00",
+  "note": "Aggregated from Maven Surefire XML reports after final S5-04 edits; hotel-platform run with -am, then gateway run with -am.",
+  "modules": [
+    {
+      "module": "hotel-services/hotel-platform",
+      "suites": 11,
+      "tests": 54,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "executed": 54
+    },
+    {
+      "module": "ruoyi-gateway",
+      "suites": 2,
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "executed": 12
+    },
+    {
+      "module": "ruoyi-common/ruoyi-common-core",
+      "suites": 19,
+      "tests": 111,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "executed": 111
+    },
+    {
+      "module": "ruoyi-common/ruoyi-common-redis",
+      "suites": 4,
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 7,
+      "executed": 12
+    }
+  ]
+}

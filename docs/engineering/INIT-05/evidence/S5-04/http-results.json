@@ -1,0 +1,479 @@
+{
+  "executedAt": "2026-12-31T08:38:14.069Z",
+  "base": "http://127.0.0.1:19301",
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "ids": {
+    "cityId": "96327117817989491",
+    "childCityId": "2322697115985006347"
+  },
+  "results": [
+    {
+      "name": "config-list-platform-read",
+      "method": "GET",
+      "path": "/platform/configs",
+      "traceId": "s504-http-2-1798706289767",
+      "httpStatus": 200,
+      "code": 200,
+      "msg": null,
+      "data": [
+        {
+          "configKey": "booking.advanceDays",
+          "configValue": "30",
+          "valueType": "INT",
+          "description": "提前预订天数",
+          "version": 0,
+          "updateTime": "2026-12-31T08:38:09.604Z"
+        },
+        {
+          "configKey": "hotel.name",
+          "configValue": "INIT05 验证酒店",
+          "valueType": "STRING",
+          "description": "验证平台配置",
+          "version": 0,
+          "updateTime": "2026-12-31T08:22:10.641Z"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "config-sensitive-key-not-disclosed",
+      "method": "GET",
+      "path": "/platform/configs/database.password",
+      "traceId": "s504-http-3-1798706289823",
+      "httpStatus": 200,
+      "code": 404,
+      "msg": "配置项不存在",
+      "data": {
+        "errorCode": "RESOURCE_NOT_FOUND",
+        "details": {}
+      },
+      "pass": true
+    },
+    {
+      "name": "config-update-without-permission-denied",
+      "method": "PUT",
+      "path": "/platform/configs/hotel.name",
+      "traceId": "s504-http-4-1798706289836",
+      "requestBody": {
+        "configValue": "DENIED_TEST",
+        "version": 0
+      },
+      "httpStatus": 200,
+      "code": 403,
+      "msg": "无平台管理权限",
+      "data": {
+        "errorCode": "PERMISSION_DENIED",
+        "details": {
+          "requiredPermission": "platform:config:update"
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "config-sensitive-update-rejected",
+      "method": "PUT",
+      "path": "/platform/configs/booking.secretKey",
+      "traceId": "s504-http-1-1798706289767",
+      "requestBody": {
+        "configValue": "x",
+        "version": 0
+      },
+      "httpStatus": 200,
+      "code": 400,
+      "msg": "敏感配置不允许通过平台配置接口读写",
+      "data": {
+        "errorCode": "SENSITIVE_CONFIG_FORBIDDEN",
+        "details": {}
+      },
+      "pass": true
+    },
+    {
+      "name": "config-non-whitelisted-rejected",
+      "method": "PUT",
+      "path": "/platform/configs/not.allowed",
+      "traceId": "s504-http-1-1798706289767",
+      "requestBody": {
+        "configValue": "x",
+        "version": 0
+      },
+      "httpStatus": 200,
+      "code": 400,
+      "msg": "配置键不在白名单内",
+      "data": {
+        "errorCode": "VALIDATION_FAILED",
+        "details": {
+          "field": "configKey"
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "config-update-success-version-cas",
+      "method": "PUT",
+      "path": "/platform/configs/booking.advanceDays",
+      "traceId": "s504-http-1-1798706289767",
+      "requestBody": {
+        "configValue": "31",
+        "version": 0,
+        "reason": "S5-04 HTTP 验证"
+      },
+      "httpStatus": 200,
+      "code": 200,
+      "msg": null,
+      "data": {
+        "configKey": "booking.advanceDays",
+        "configValue": "31",
+        "valueType": "INT",
+        "description": "提前预订天数",
+        "version": 1,
+        "updateTime": "2026-12-31T08:38:10.513Z"
+      },
+      "pass": true
+    },
+    {
+      "name": "config-update-stale-version-conflict",
+      "method": "PUT",
+      "path": "/platform/configs/booking.advanceDays",
+      "traceId": "s504-http-1-1798706289767",
+      "requestBody": {
+        "configValue": "32",
+        "version": 0
+      },
+      "httpStatus": 200,
+      "code": 409,
+      "msg": "配置项版本已变化，请刷新后重试",
+      "data": {
+        "errorCode": "VERSION_CONFLICT",
+        "details": {
+          "currentVersion": 1
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "config-update-invalid-int-rejected",
+      "method": "PUT",
+      "path": "/platform/configs/booking.advanceDays",
+      "traceId": "s504-http-1-1798706289767",
+      "requestBody": {
+        "configValue": "not-an-int",
+        "version": 1
+      },
+      "httpStatus": 200,
+      "code": 400,
+      "msg": "整数配置值格式非法",
+      "data": {
+        "errorCode": "VALIDATION_FAILED",
+        "details": {
+          "field": "configValue"
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "city-list-platform-read",
+      "method": "GET",
+      "path": "/platform/cities?pageNum=1&pageSize=20",
+      "traceId": "s504-http-5-1798706291169",
+      "httpStatus": 200,
+      "code": 200,
+      "msg": null,
+      "data": {
+        "list": [
+          {
+            "id": 1,
+            "cityCode": "110100",
+            "cityName": "北京市",
+            "provinceCode": null,
+            "sort": 1,
+            "status": "ACTIVE",
+            "version": 0
+          }
+        ],
+        "total": 1,
+        "pageNum": 1,
+        "pageSize": 20
+      },
+      "pass": true
+    },
+    {
+      "name": "city-create-province-without-permission",
+      "method": "POST",
+      "path": "/platform/cities",
+      "traceId": "s504-http-6-1798706291185",
+      "requestBody": {
+        "cityCode": "SH",
+        "cityName": "上海市",
+        "sort": 2
+      },
+      "httpStatus": 200,
+      "code": 403,
+      "msg": "无平台管理权限",
+      "data": {
+        "errorCode": "PERMISSION_DENIED",
+        "details": {
+          "requiredPermission": "platform:city:create"
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "city-create-province-success",
+      "method": "POST",
+      "path": "/platform/cities",
+      "traceId": "s504-http-7-1798706291404",
+      "requestBody": {
+        "cityCode": "SH",
+        "cityName": "上海市",
+        "sort": 2
+      },
+      "httpStatus": 200,
+      "code": 200,
+      "msg": null,
+      "data": {
+        "id": 96327117817989490,
+        "cityCode": "SH",
+        "cityName": "上海市",
+        "provinceCode": null,
+        "sort": 2,
+        "status": "ACTIVE",
+        "version": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "city-create-city-under-province-success",
+      "method": "POST",
+      "path": "/platform/cities",
+      "traceId": "s504-http-8-1798706291830",
+      "requestBody": {
+        "cityCode": "SH01",
+        "cityName": "上海市浦东新区",
+        "provinceCode": "SH",
+        "sort": 1
+      },
+      "httpStatus": 200,
+      "code": 200,
+      "msg": null,
+      "data": {
+        "id": 2322697115985006600,
+        "cityCode": "SH01",
+        "cityName": "上海市浦东新区",
+        "provinceCode": "SH",
+        "sort": 1,
+        "status": "ACTIVE",
+        "version": 0
+      },
+      "pass": true
+    },
+    {
+      "name": "city-create-duplicate-code-conflict",
+      "method": "POST",
+      "path": "/platform/cities",
+      "traceId": "s504-http-9-1798706292245",
+      "requestBody": {
+        "cityCode": "SH",
+        "cityName": "重复上海市"
+      },
+      "httpStatus": 200,
+      "code": 409,
+      "msg": "城市编码已存在",
+      "data": {
+        "errorCode": "DUPLICATE_CITY_CODE",
+        "details": {
+          "cityCode": "SH"
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "city-update-success-version-cas",
+      "method": "PUT",
+      "path": "/platform/cities/2322697115985006347",
+      "traceId": "s504-http-10-1798706292445",
+      "requestBody": {
+        "cityName": "上海市浦东新区（更新）",
+        "provinceCode": "SH",
+        "sort": 3,
+        "version": 0
+      },
+      "httpStatus": 200,
+      "code": 200,
+      "msg": null,
+      "data": {
+        "id": 2322697115985006600,
+        "cityCode": "SH01",
+        "cityName": "上海市浦东新区（更新）",
+        "provinceCode": "SH",
+        "sort": 3,
+        "status": "ACTIVE",
+        "version": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "city-update-immutable-code-rejected",
+      "method": "PUT",
+      "path": "/platform/cities/2322697115985006347",
+      "traceId": "s504-http-11-1798706292661",
+      "requestBody": {
+        "cityCode": "SH02",
+        "cityName": "非法改码",
+        "version": 1
+      },
+      "httpStatus": 200,
+      "code": 409,
+      "msg": "城市编码不可修改",
+      "data": {
+        "errorCode": "CITY_CODE_IMMUTABLE",
+        "details": {
+          "cityCode": "SH01"
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "city-update-stale-version-conflict",
+      "method": "PUT",
+      "path": "/platform/cities/2322697115985006347",
+      "traceId": "s504-http-12-1798706292860",
+      "requestBody": {
+        "cityName": "过期版本",
+        "version": 0
+      },
+      "httpStatus": 200,
+      "code": 409,
+      "msg": "城市版本已变化，请刷新后重试",
+      "data": {
+        "errorCode": "VERSION_CONFLICT",
+        "details": {
+          "currentVersion": 1
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "city-status-disable-success",
+      "method": "POST",
+      "path": "/platform/cities/96327117817989491/status",
+      "traceId": "s504-http-13-1798706293061",
+      "requestBody": {
+        "status": "DISABLED",
+        "version": 0,
+        "reason": "S5-04 HTTP 验证"
+      },
+      "httpStatus": 200,
+      "code": 200,
+      "msg": null,
+      "data": {
+        "id": 96327117817989490,
+        "cityCode": "SH",
+        "cityName": "上海市",
+        "provinceCode": null,
+        "sort": 2,
+        "status": "DISABLED",
+        "version": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "city-status-stale-version-conflict",
+      "method": "POST",
+      "path": "/platform/cities/96327117817989491/status",
+      "traceId": "s504-http-14-1798706293262",
+      "requestBody": {
+        "status": "ACTIVE",
+        "version": 0
+      },
+      "httpStatus": 200,
+      "code": 409,
+      "msg": "城市版本已变化，请刷新后重试",
+      "data": {
+        "errorCode": "VERSION_CONFLICT",
+        "details": {
+          "currentVersion": 1
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "city-status-same-state-invalid",
+      "method": "POST",
+      "path": "/platform/cities/96327117817989491/status",
+      "traceId": "s504-http-15-1798706293465",
+      "requestBody": {
+        "status": "DISABLED",
+        "version": 1
+      },
+      "httpStatus": 200,
+      "code": 409,
+      "msg": "城市已处于目标状态",
+      "data": {
+        "errorCode": "INVALID_STATE_TRANSITION",
+        "details": {
+          "currentStatus": "DISABLED"
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "city-status-user-principal-denied",
+      "method": "POST",
+      "path": "/platform/cities/96327117817989491/status",
+      "traceId": "s504-http-16-1798706293670",
+      "requestBody": {
+        "status": "ACTIVE",
+        "version": 1
+      },
+      "httpStatus": 200,
+      "code": 403,
+      "msg": "无平台管理权限",
+      "data": {
+        "errorCode": "PERMISSION_DENIED",
+        "details": {}
+      },
+      "pass": true
+    },
+    {
+      "name": "city-internal-service-success",
+      "method": "GET",
+      "path": "/internal/cities/SH",
+      "traceId": "s504-http-17-1798706293860",
+      "httpStatus": 200,
+      "code": 200,
+      "msg": null,
+      "data": {
+        "cityCode": "SH",
+        "cityName": "上海市",
+        "status": "DISABLED"
+      },
+      "pass": true
+    },
+    {
+      "name": "city-internal-platform-principal-denied",
+      "method": "GET",
+      "path": "/internal/cities/SH",
+      "traceId": "s504-http-18-1798706293870",
+      "httpStatus": 200,
+      "code": 403,
+      "msg": "仅允许内部服务调用",
+      "data": {
+        "errorCode": "PERMISSION_DENIED",
+        "details": {}
+      },
+      "pass": true
+    },
+    {
+      "name": "unauthenticated-request-rejected",
+      "method": "GET",
+      "path": "/platform/cities",
+      "traceId": null,
+      "httpStatus": 401,
+      "code": 401,
+      "msg": "缺少租户上下文",
+      "pass": true
+    }
+  ]
+}

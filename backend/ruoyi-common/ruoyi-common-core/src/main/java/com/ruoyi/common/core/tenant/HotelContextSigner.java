@@ -2,6 +2,7 @@ package com.ruoyi.common.core.tenant;
 
 import java.security.PrivateKey;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -63,6 +64,10 @@ public final class HotelContextSigner
         putIfNotNull(payload, "traceId", claims.traceId());
         putIfNotNull(payload, "scope", scopeMap(claims.scope()));
         putIfNotNull(payload, "clientSource", claims.clientSource());
+        if (!claims.permissions().isEmpty())
+        {
+            payload.put("permissions", new ArrayList<>(claims.permissions()));
+        }
         payload.put("iat", Date.from(Instant.ofEpochSecond(claims.issuedAt())));
         payload.put("exp", Date.from(Instant.ofEpochSecond(claims.expiresAt())));
 

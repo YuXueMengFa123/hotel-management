@@ -220,6 +220,7 @@ public class AuthFilter implements GlobalFilter, Ordered
                 .userId(loginUser.getUserid())
                 .traceId(IdUtils.fastUUID())
                 .clientSource(gatewayProperties.resolveClientSource(audience))
+                .permissions(loginUser.getPermissions())
                 .issuedAt(issuedAt)
                 .expiresAt(issuedAt + ttl)
                 .build();

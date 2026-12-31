@@ -79,10 +79,28 @@ spring:
               filters:
                 - StripPrefix=0
 
+            # 平台配置
+            - id: hotel-platform-config
+              uri: lb://hotel-platform
+              predicates:
+                - Path=/platform/configs/**
+              filters:
+                - StripPrefix=0
+
+            # 平台城市基础数据（内部 /internal/cities/** 仍走 hotel-platform 内部路由）
+            - id: hotel-platform-city
+              uri: lb://hotel-platform
+              predicates:
+                - Path=/platform/cities/**
+              filters:
+                - StripPrefix=0
+
 hotel:
   gateway:
     platform-paths:
       - /platform/tenants/**
+      - /platform/configs/**
+      - /platform/cities/**
   audit:
     enabled: true
     url: http://hotel-ops:9309/internal/audit/events

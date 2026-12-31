@@ -137,6 +137,7 @@ public final class HotelContextVerifier
                 .traceId(traceId)
                 .scope(scope)
                 .clientSource(claims.get("clientSource", String.class))
+                .permissions(permissions(claims.get("permissions")))
                 .issuedAt(claims.getIssuedAt().getTime() / 1000)
                 .expiresAt(claims.getExpiration().getTime() / 1000)
                 .build();
@@ -235,6 +236,28 @@ public final class HotelContextVerifier
         }
         return new TenantScope(String.valueOf(type), longSet(map.get("merchantIds")),
                 longSet(map.get("storeIds")));
+    }
+
+    private static Set<String> permissions(Object value)
+    {
+        if (value == null)
+        {
+            return Set.of();
+        }
+        if (!(value instanceof Collection<?> collection))
+        {
+            throw new HotelContextVerificationException("Hotel context permissions is invalid");
+        }
+        Set<String> result = new LinkedHashSet<>();
+        for (Object item : collection)
+        {
+            if (!(item instanceof String permission) || permission.isBlank())
+            {
+                throw new HotelContextVerificationException("Hotel context permission is invalid");
+            }
+            result.add(permission);
+        }
+        return result;
     }
 
     private static Set<Long> longSet(Object value)

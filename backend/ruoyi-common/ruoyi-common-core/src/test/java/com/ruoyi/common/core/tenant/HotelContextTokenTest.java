@@ -1,7 +1,9 @@
 package com.ruoyi.common.core.tenant;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.StandardCharsets;
 import java.security.KeyPair;
@@ -217,5 +219,64 @@ class HotelContextTokenTest
         HotelContextClaims verified = new HotelContextVerifier(registry).verify(token, "hotel-order");
         assertEquals(PrincipalType.SERVICE, verified.principalType());
         assertEquals("trace-service", verified.traceId());
+    }
+
+    @Test
+    void signsAndVerifiesPlatformPermissionsAndKeepsLegacyTokensReadable() throws Exception
+    {
+        KeyPair keyPair = newKeyPair();
+        HotelContextSigner signer = new HotelContextSigner("ruoyi-gateway", "gw-1", keyPair.getPrivate());
+        HotelContextClaims platform = userClaims()
+                .principalType(PrincipalType.PLATFORM)
+                .tenantId(null)
+                .membershipId(null)
+                .permissions(Set.of("platform:config:read", "platform:city:read"))
+                .build();
+
+        String token = signer.sign(platform);
+        JsonNode payload = MAPPER.readTree(Base64.getUrlDecoder().decode(token.split("\\.")[1]));
+        assertEquals(2, payload.get("permissions").size());
+
+        HotelContextClaims verified = verifier(keyPair, "ruoyi-gateway").verify(token, "hotel-order");
+        assertEquals(Set.of("platform:config:read", "platform:city:read"), verified.permissions());
+        assertTrue(verified.hasPermission("platform:config:read"));
+        assertFalse(verified.hasPermission("platform:config:update"));
+
+        String legacyToken = signer.sign(userClaims().build());
+        HotelContextClaims legacy = verifier(keyPair, "ruoyi-gateway").verify(legacyToken, "hotel-order");
+        assertTrue(legacy.permissions().isEmpty());
+        assertFalse(legacy.hasPermission("platform:config:read"));
+    }
+
+    @Test
+    void wildcardPermissionGrantMatchesExplicitPlatformPermission() throws Exception
+    {
+        KeyPair keyPair = newKeyPair();
+        HotelContextClaims admin = userClaims()
+                .principalType(PrincipalType.PLATFORM)
+                .tenantId(null)
+                .membershipId(null)
+                .permissions(Set.of("*:*:*"))
+                .build();
+        String token = new HotelContextSigner("ruoyi-gateway", "gw-1", keyPair.getPrivate()).sign(admin);
+
+        HotelContextClaims verified = verifier(keyPair, "ruoyi-gateway").verify(token, "hotel-order");
+        assertTrue(verified.hasPermission("platform:city:status"));
+    }
+
+    @Test
+    void rejectsMalformedPermissionsClaim() throws Exception
+    {
+        KeyPair keyPair = newKeyPair();
+        String token = new HotelContextSigner("ruoyi-gateway", "gw-1", keyPair.getPrivate())
+                .sign(userClaims().build());
+        String[] parts = token.split("\\.");
+        ObjectNode payload = (ObjectNode) MAPPER.readTree(Base64.getUrlDecoder().decode(parts[1]));
+        payload.put("permissions", "platform:config:read");
+        String malformedPayload = Base64.getUrlEncoder().withoutPadding()
+                .encodeToString(MAPPER.writeValueAsString(payload).getBytes(StandardCharsets.UTF_8));
+
+        assertThrows(HotelContextVerificationException.class, () -> verifier(keyPair, "ruoyi-gateway")
+                .verify(parts[0] + "." + malformedPayload + "." + parts[2], "hotel-order"));
     }
 }

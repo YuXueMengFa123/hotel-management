@@ -80,7 +80,8 @@ class AuthFilterTest
         ObjectProvider<HotelContextSigner> provider = mock(ObjectProvider.class);
         when(provider.getIfAvailable()).thenReturn(signer);
         signerProvider = provider;
-        gatewayProperties.setPlatformPaths(List.of("/platform/tenants/**"));
+        gatewayProperties.setPlatformPaths(List.of("/platform/tenants/**", "/platform/configs/**",
+                "/platform/cities/**"));
         auditClient = mock(HotelAuditClient.class);
         @SuppressWarnings("unchecked")
         ObjectProvider<HotelAuditClient> providerAudit = mock(ObjectProvider.class);
@@ -232,7 +233,8 @@ class AuthFilterTest
     void issuesPlatformContextForExplicitCrossTenantPermission()
     {
         LoginUser loginUser = tenantLoginUser();
-        loginUser.setPermissions(Set.of(SecurityConstants.PLATFORM_CROSS_TENANT_PERMISSION));
+        loginUser.setPermissions(Set.of(SecurityConstants.PLATFORM_CROSS_TENANT_PERMISSION,
+                "platform:config:read"));
         when(redisService.hasKey(anyString())).thenReturn(true);
         when(redisService.getCacheObject(anyString())).thenReturn(loginUser);
         MockServerWebExchange exchange = exchange("/platform/tenants/1001", token(claimValues()),
@@ -257,6 +259,9 @@ class AuthFilterTest
         assertEquals(7L, claims.userId());
         assertNull(claims.tenantId());
         assertNull(claims.membershipId());
+        assertEquals(Set.of(SecurityConstants.PLATFORM_CROSS_TENANT_PERMISSION, "platform:config:read"),
+                claims.permissions());
+        assertEquals(true, claims.hasPermission("platform:config:read"));
     }
 
     @Test

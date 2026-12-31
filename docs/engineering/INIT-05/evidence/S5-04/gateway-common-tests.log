@@ -1,0 +1,223 @@
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+16:36:35.318 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Starting...
+16:36:35.679 [main] INFO com.zaxxer.hikari.pool.HikariPool -- HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:outbox-auto-config user=SA
+16:36:35.683 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Start completed.
+16:36:35.963 [main] INFO org.springframework.scheduling.config.TaskSchedulerRouter -- No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+16:36:36.038 [pool-2-thread-1] ERROR org.springframework.scheduling.support.TaskUtils$LoggingErrorHandler -- Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [SELECT id, tenant_id, trace_id, event_id, aggregate_type, aggregate_id, event_type,
+payload, retry_count
+ FROM ht_event_outbox WHERE  publish_status = 'PENDING' AND (next_retry_time IS NULL OR next_retry_time <= ?)  ORDER BY create_time, id LIMIT ? FOR UPDATE]
+	at org.springframework.jdbc.support.SQLExceptionSubclassTranslator.doTranslate(SQLExceptionSubclassTranslator.java:112)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:723)
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:754)
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:767)
+	at org.springframework.jdbc.core.JdbcTemplate.query(JdbcTemplate.java:825)
+	at com.ruoyi.common.core.outbox.HotelOutboxRepository.lambda$claimPending$1(HotelOutboxRepository.java:148)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at com.ruoyi.common.core.outbox.HotelOutboxRepository.claimPending(HotelOutboxRepository.java:145)
+	at com.ruoyi.common.core.outbox.HotelOutboxPublisher.publishPending(HotelOutboxPublisher.java:62)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:498)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.config.Task$OutcomeTrackingRunnable.run(Task.java:87)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:358)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "HT_EVENT_OUTBOX" not found (this database is empty); SQL statement:
+SELECT id, tenant_id, trace_id, event_id, aggregate_type, aggregate_id, event_type,
+payload, retry_count
+ FROM ht_event_outbox WHERE  publish_status = 'PENDING' AND (next_retry_time IS NULL OR next_retry_time <= ?)  ORDER BY create_time, id LIMIT ? FOR UPDATE [42104-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.Parser.getTableOrViewNotFoundDbException(Parser.java:7932)
+	at org.h2.command.Parser.getTableOrViewNotFoundDbException(Parser.java:7916)
+	at org.h2.command.Parser.readTableOrView(Parser.java:7895)
+	at org.h2.command.Parser.readTablePrimary(Parser.java:1769)
+	at org.h2.command.Parser.readTableReference(Parser.java:2249)
+	at org.h2.command.Parser.parseSelectFromPart(Parser.java:2702)
+	at org.h2.command.Parser.parseSelect(Parser.java:2810)
+	at org.h2.command.Parser.parseQueryPrimary(Parser.java:2692)
+	at org.h2.command.Parser.parseQueryTerm(Parser.java:2547)
+	at org.h2.command.Parser.parseQueryExpressionBody(Parser.java:2526)
+	at org.h2.command.Parser.parseQueryExpressionBodyAndEndOfQuery(Parser.java:2519)
+	at org.h2.command.Parser.parseQueryExpression(Parser.java:2512)
+	at org.h2.command.Parser.parseQuery(Parser.java:2479)
+	at org.h2.command.Parser.parsePrepared(Parser.java:610)
+	at org.h2.command.Parser.parse(Parser.java:581)
+	at org.h2.command.Parser.parse(Parser.java:556)
+	at org.h2.command.Parser.prepareCommand(Parser.java:484)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:645)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:561)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1164)
+	at org.h2.jdbc.JdbcPreparedStatement.<init>(JdbcPreparedStatement.java:93)
+	at org.h2.jdbc.JdbcConnection.prepareStatement(JdbcConnection.java:315)
+	at com.zaxxer.hikari.pool.ProxyConnection.prepareStatement(ProxyConnection.java:328)
+	at com.zaxxer.hikari.pool.HikariProxyConnection.prepareStatement(HikariProxyConnection.java)
+	at org.springframework.jdbc.core.JdbcTemplate$SimplePreparedStatementCreator.createPreparedStatement(JdbcTemplate.java:1719)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:656)
+	... 22 common frames omitted
+16:36:36.127 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Shutdown initiated...
+16:36:36.150 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-1 - Shutdown completed.
+16:36:36.314 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-2 - Starting...
+16:36:36.316 [main] INFO com.zaxxer.hikari.pool.HikariPool -- HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:outbox-auto-config user=SA
+16:36:36.316 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-2 - Start completed.
+16:36:36.322 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-2 - Shutdown initiated...
+16:36:36.323 [main] INFO com.zaxxer.hikari.HikariDataSource -- HikariPool-2 - Shutdown completed.
+16:36:37.101 [main] ERROR com.ruoyi.common.core.outbox.HotelOutboxPublisher -- Outbox event 4 (MEMBERSHIP_ROLE_GRANTED) reached max retries; marked FAILED for manual replay: broker unavailable
+16:36:37.114 [main] WARN com.ruoyi.common.core.outbox.HotelOutboxPublisher -- Failed to publish outbox event 2 (MEMBERSHIP_ROLE_GRANTED), retry 1 in 2s: broker unavailable
+16:36:37.120 [main] WARN com.ruoyi.common.core.outbox.HotelOutboxPublisher -- Event signer or Outbox transport is unavailable; pending outbox events are kept
+16:36:37.445 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �Ƶ����������ʧ�� path=/internal/membership/user/1 traceId=trace-exception reason=handler failed
+16:36:37.447 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �⻧�������쳣·�������� path=/internal/membership/user/1 traceId=trace-exception
+16:36:37.452 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �⻧��������ǩʧ�� path=/internal/membership/user/1 reason=Hotel context token is malformed
+16:36:37.653 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �Ƶ����������ʧ�� path=/internal/membership/user/1 traceId=trace-1 reason=handler failed
+16:36:37.654 [main] WARN com.ruoyi.common.core.tenant.HotelContextFilter -- �⻧�������쳣·�������� path=/internal/membership/user/1 traceId=trace-1
+16:36:37.929 [main] WARN com.ruoyi.common.core.tenant.TenantJdbcTemplate -- �⻧���ݷ��ʱ��ܾ�: �⻧��������Խ�� index=1
+16:36:37.933 [main] WARN com.ruoyi.common.core.tenant.TenantJdbcTemplate -- �⻧���ݷ��ʱ��ܾ�: �⻧�����������Ĳ�һ�� index=3
+16:36:37.935 [main] WARN com.ruoyi.common.core.tenant.TenantJdbcTemplate -- �⻧���ݷ��ʱ��ܾ�: ȱ���⻧������
+16:36:37.938 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:36:37.945 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �������⻧/ȫ�ְ�����: not_a_tenant_table
+16:36:37.948 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ȱ���⻧������
+16:36:37.951 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_message_template
+16:36:37.957 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_message_template
+16:36:37.964 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT �� tenant_id ����Ϊ����
+16:36:37.968 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:36:37.974 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �������⻧/ȫ�ְ�����: ht_tenant
+16:36:37.981 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧ SQL ����������ע��
+16:36:37.981 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧ SQL ����������ע��
+16:36:37.987 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:36:37.995 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:36:37.999 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT ������ʽд�� tenant_id
+16:36:38.003 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT ������ʽд�� tenant_id
+16:36:38.009 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ������ schema/database �޶����⻧��: ht_tenant_role
+16:36:38.012 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ������ schema/database �޶����⻧��: ht_tenant_role
+16:36:38.014 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ������ schema/database �޶����⻧��: ht_tenant_role
+16:36:38.016 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧ SQL ����������ע��
+16:36:38.016 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧ SQL ����������ע��
+16:36:38.025 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ��֧�� INSERT ... ON DUPLICATE KEY UPDATE
+16:36:38.028 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ��֧�� INSERT ... ON DUPLICATE KEY UPDATE
+16:36:38.031 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:36:38.036 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ��֧�� WITH ��ѯ
+16:36:38.042 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ȫ�ֱ�������ͨ���⻧��������: ht_city
+16:36:38.047 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: ��֧��Ƕ�ײ�ѯ�� WITH �ڵ��⻧��
+16:36:38.051 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_membership
+16:36:38.054 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: INSERT �����ظ�д�� tenant_id
+16:36:38.136 [main] WARN com.ruoyi.common.core.tenant.TenantSqlInterceptor -- MyBatis �⻧ SQL ���ܾ� statement=test.select �⻧�����������Ĳ�һ�� index=2
+16:36:38.380 [main] WARN com.ruoyi.common.core.tenant.TenantSqlInterceptor -- MyBatis �⻧ SQL ���ܾ� statement=test.hotel �⻧�����������Ĳ�һ�� index=1
+16:36:38.389 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+16:36:38.396 [main] WARN com.ruoyi.common.core.tenant.TenantSqlGuard -- �⻧ SQL ����: �⻧��ȱ�ٲ����� tenant_id ����: ht_tenant_role
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (D:\03_soft_install\01_install\maven\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+16:36:57.690 [main] ERROR c.r.g.f.AuthFilter - [unauthorizedResponse,454] - [��Ȩ�쳣����]����·��:/api/order/list,������Ϣ:�⻧��Ȩ״̬�ѱ仯�������µ�¼���л��⻧
+16:36:57.988 [main] ERROR c.r.g.f.AuthFilter - [auditAndForbidden,270] - [��Ȩ�쳣����]ƽ̨ԽȨ���д��ʧ��
+java.lang.IllegalStateException: audit down
+	at com.ruoyi.common.core.audit.HotelAuditClient.record(HotelAuditClient.java:35)
+	at com.ruoyi.gateway.filter.AuthFilter.auditAndForbidden(AuthFilter.java:266)
+	at com.ruoyi.gateway.filter.AuthFilter.attachPlatformContext(AuthFilter.java:202)
+	at com.ruoyi.gateway.filter.AuthFilter.filter(AuthFilter.java:165)
+	at com.ruoyi.gateway.filter.AuthFilterTest.platformAuditFailureReturns503(AuthFilterTest.java:325)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:194)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+16:36:57.994 [main] ERROR c.r.g.f.AuthFilter - [serviceUnavailableResponse,466] - [��Ȩ�쳣����]����·��:/platform/tenants/1001,������Ϣ:���д��ʧ��
+16:36:58.017 [main] ERROR c.r.g.f.AuthFilter - [forbiddenResponse,460] - [��Ȩ�쳣����]����·��:/api/order/list,������Ϣ:��ǰ��¼״̬δѡ���⻧
+16:36:58.028 [main] ERROR c.r.g.f.AuthFilter - [forbiddenResponse,460] - [��Ȩ�쳣����]����·��:/platform/tenants/1001,������Ϣ:ȱ��ƽ̨�����⻧Ȩ��
+16:36:58.050 [main] ERROR c.r.g.f.AuthFilter - [attachHotelContext,323] - [��Ȩ�쳣����]�Ƶ��ڲ�������ǩ����δ����
+16:36:58.051 [main] ERROR c.r.g.f.AuthFilter - [serviceUnavailableResponse,466] - [��Ȩ�쳣����]����·��:/api/order/list,������Ϣ:�Ƶ��ڲ�������ǩ����δ����

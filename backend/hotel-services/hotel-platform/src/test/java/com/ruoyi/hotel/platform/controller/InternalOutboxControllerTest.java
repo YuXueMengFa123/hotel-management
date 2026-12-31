@@ -42,7 +42,8 @@ class InternalOutboxControllerTest
         long now = Instant.now().getEpochSecond();
         when(verifier.verify("service-token", "hotel-platform")).thenReturn(
                 new HotelContextClaims(1, "ruoyi-auth", "hotel-platform", "ruoyi-auth",
-                        PrincipalType.SERVICE, null, null, null, "trace", null, "hotel-platform", now, now + 300));
+                        PrincipalType.SERVICE, null, null, null, "trace", null, "hotel-platform", now, now + 300,
+                        java.util.Set.of()));
         HotelOutboxEvent event = new HotelOutboxEvent(40L, 1002L, "trace", "event-1", "MEMBERSHIP", "2002",
                 "MEMBERSHIP_ROLE_GRANTED", "{}", 2);
         when(repository.findFailed(200)).thenReturn(List.of(event));
