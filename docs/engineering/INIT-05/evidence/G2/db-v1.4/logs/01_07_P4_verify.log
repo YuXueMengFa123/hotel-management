@@ -1,0 +1,53 @@
+section
+POST_STATE
+id	tenant_type	tenant_status	init_status	default_merchant_id	init_request_key	init_attempt_count	init_error_code	init_error_message
+100	GROUP	ACTIVE	NOT_APPLICABLE	NULL	NULL	0	NULL	NULL
+101	SINGLE	ACTIVE	SUCCESS	201	LEGACY_INIT_101	0	NULL	NULL
+102	SINGLE	PENDING	FAILED	NULL	LEGACY_INIT_102	0	LEGACY_NOT_INITIALIZED	历史租户未完成默认商户初始化，请联系平台管理员重试
+103	SINGLE	PENDING	FAILED	NULL	LEGACY_INIT_103	0	LEGACY_NOT_INITIALIZED	历史租户未完成默认商户初始化，请联系平台管理员重试
+104	SINGLE	SUSPENDED	SUCCESS	205	LEGACY_INIT_104	0	NULL	NULL
+105	SINGLE	SUSPENDED	SUCCESS	206	LEGACY_INIT_105	0	NULL	NULL
+106	SINGLE	CLOSED	SUCCESS	207	LEGACY_INIT_106	0	NULL	NULL
+id	tenant_id	merchant_status	is_default	request_key	request_hash	version
+201	101	ACTIVE	1	default:101	ba863d77cb4988f432e76767810b14e4797a58c40a2a4ab66cce5db4acc655b8	0
+202	101	ACTIVE	0	NULL	NULL	0
+203	101	SUSPENDED	0	NULL	NULL	0
+205	104	ACTIVE	1	default:104	13fe9ad32d36c86cca9f8ce4c2b7bf9a5ea7b955658bb4866647cc1ee2225ead	0
+206	105	SUSPENDED	1	default:105	3a8629e9d7f2335c54f65a230e482293233e8a64ba74bd751fe787875be9eb54	0
+207	106	CLOSED	1	default:106	7d777210b928084c0c227f582f3caef58c2fcf1c9ba75b988f9c5b4aa5757e73	0
+210	100	ACTIVE	0	NULL	NULL	0
+id	tenant_id	merchant_id	store_type	contact_name	contact_phone	remark	request_key	request_hash	version
+301	101	201	STANDARD	NULL	NULL	NULL	NULL	NULL	0
+302	101	202	STANDARD	NULL	NULL	NULL	NULL	NULL	0
+303	105	206	STANDARD	NULL	NULL	NULL	NULL	NULL	0
+304	104	205	STANDARD	NULL	NULL	NULL	NULL	NULL	0
+id	tenant_id	sys_user_id	membership_status	is_owner	owner_guard	employee_no	employee_name	expire_time	version
+1001	100	1100	ACTIVE	1	100	NULL	NULL	NULL	0
+1002	101	1101	ACTIVE	1	101	NULL	NULL	NULL	0
+1003	102	1102	ACTIVE	1	102	NULL	NULL	NULL	0
+1004	103	1103	ACTIVE	1	103	NULL	NULL	NULL	0
+1005	104	1104	ACTIVE	1	104	NULL	NULL	NULL	0
+1006	105	1105	ACTIVE	1	105	NULL	NULL	NULL	0
+1007	106	1106	ACTIVE	1	106	NULL	NULL	NULL	0
+1008	101	1199	ACTIVE	0	NULL	NULL	NULL	NULL	0
+1009	101	1200	INVITED	0	NULL	NULL	NULL	NULL	0
+section	platform_config_rows	city_rows	tenant_rows	membership_rows	role_rows	merchant_rows	store_rows
+ROW_COUNTS	1	1	7	9	4	7	4
+check_code	check_name	violation_count	sample_ids	required_action
+P4-01	残留 tenant_status=DISABLED	0	-	回滚/从快照恢复并修正后重新迁移
+P4-02	GROUP 租户必须 NOT_APPLICABLE 且无默认商户	0	-	回滚/从快照恢复并核对 P2-2
+P4-03	SINGLE ACTIVE 必须 SUCCESS + 同租户 ACTIVE 默认商户且 is_default=1	0	-	回滚/从快照恢复并核对 P2-5
+P4-04A	每租户 is_default=1 数量必须等于 default_merchant_id 是否需要（0/1）	0	-	回滚/从快照恢复并核对默认商户清单
+P4-04B	default_merchant_id 指向的商户缺失、跨租户或未标记 is_default=1	0	-	回滚/从快照恢复并核对默认商户清单
+P4-05	每租户 owner 数量 != 1	0	-	回滚/从快照恢复并修复 owner 唯一性
+P4-06	同租户 role_name 重复	0	-	回滚/从快照恢复并修复角色重名
+P4-07	默认商户 request_key/request_hash 与固定规则不一致	0	-	回滚/从快照恢复；检查既有 key/hash 是否被非预期写入
+P4-08	迁移时点非默认历史商户不得带创建幂等 key/hash	0	-	核对 P2-5：非默认历史商户 request_key/request_hash 应保持 NULL
+P4-09	迁移时点历史门店不得带创建幂等 key/hash	0	-	核对 P2：门店 request_key/request_hash 应保持 NULL
+P4-10	ht_store.store_type 值域非法	0	-	核对 store_type 默认 STANDARD 或有效历史值
+P4-11	租户 init_request_key/hash 不一致或非迁移内部 LEGACY_INIT 规则	0	-	核对 P2-3/P2-4 历史幂等回填规则
+P4-12	V1.4 目标列缺失数量（应为 0）	0	present=29/29	核对 P1 是否完整执行；失败则回滚/从快照恢复
+P4-13	V1.4 新增唯一键缺失数量（应为 0）	0	present=6/6	核对 P3 是否完整执行；失败则回滚/从快照恢复
+P4-14	既有唯一键缺失（应保留 7 个）	0	present=7/7	核对既有 V1.3 唯一键；失败则回滚/从快照恢复
+violation_total	p4_result
+0	P4_PASS

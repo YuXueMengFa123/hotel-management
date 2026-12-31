@@ -1,0 +1,12 @@
+step	affected_rows
+P2-1 tenant DISABLED->SUSPENDED	1
+step	affected_rows
+P2-2 GROUP init_status->NOT_APPLICABLE	1
+step	affected_rows
+P2-3 SINGLE SUCCESS legacy key/hash backfill	4
+step	affected_rows
+P2-4 SINGLE pending->FAILED(LEGACY_NOT_INITIALIZED)	2
+step	affected_rows
+P2-5 default merchants flagged and keyed	4
+p2_result
+P2_DONE

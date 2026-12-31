@@ -1,0 +1,1 @@
+MATCH (CHECKSUM TABLE baseline vs snapshot restore): 14 lines

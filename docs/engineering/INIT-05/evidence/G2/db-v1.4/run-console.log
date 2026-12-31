@@ -1,0 +1,91 @@
+启动隔离 MySQL 容器 (mysql:8.0) ...
+MySQL 容器就绪: 8.0.46
+=== 场景 1：有效存量 P0->P1->P2->P3->P4 + 数据断言 ===
+  01_baseline.log -> exit 0
+  01_02_fixture_valid.log -> exit 0
+  01_03_P0_precheck.log -> exit 0
+  ASSERT OK [01_03_P0_precheck.log] 0	P0_PASS
+  01_04_P1_schema.log -> exit 0
+  ASSERT OK [01_04_P1_schema.log] P1_DONE
+  01_05_P2_backfill.log -> exit 0
+  ASSERT OK [01_05_P2_backfill.log] P2-1 tenant DISABLED->SUSPENDED	1
+  ASSERT OK [01_05_P2_backfill.log] P2-2 GROUP init_status->NOT_APPLICABLE	1
+  ASSERT OK [01_05_P2_backfill.log] P2-3 SINGLE SUCCESS legacy key/hash backfill	4
+  ASSERT OK [01_05_P2_backfill.log] P2-4 SINGLE pending->FAILED(LEGACY_NOT_INITIALIZED)	2
+  ASSERT OK [01_05_P2_backfill.log] P2-5 default merchants flagged and keyed	4
+  ASSERT OK [01_05_P2_backfill.log] P2_DONE
+  01_06_P3_constraints.log -> exit 0
+  ASSERT OK [01_06_P3_constraints.log] P3_DONE
+  01_07_P4_verify.log -> exit 0
+  ASSERT OK [01_07_P4_verify.log] 0	P4_PASS
+  01_08_post_migration_checks.log -> exit 0
+  ASSERT OK [01_08_post_migration_checks.log] CHECKS_PASS
+=== 场景 2：唯一约束负向 + 正向作用域 + 残留检查 ===
+  02_01_neg_01_dup_owner.log -> exit 1 (expected failure)
+  ASSERT OK [02_01_neg_01_dup_owner.log] ERROR 1062
+  ASSERT OK [02_01_neg_01_dup_owner.log] uk_tenant_owner_guard
+  02_02_neg_02_dup_default_merchant.log -> exit 1 (expected failure)
+  ASSERT OK [02_02_neg_02_dup_default_merchant.log] ERROR 1062
+  ASSERT OK [02_02_neg_02_dup_default_merchant.log] uk_merchant_tenant_default
+  02_03_neg_03_dup_role_name.log -> exit 1 (expected failure)
+  ASSERT OK [02_03_neg_03_dup_role_name.log] ERROR 1062
+  ASSERT OK [02_03_neg_03_dup_role_name.log] uk_tenant_role_name
+  02_04_neg_04_dup_tenant_init_key.log -> exit 1 (expected failure)
+  ASSERT OK [02_04_neg_04_dup_tenant_init_key.log] ERROR 1062
+  ASSERT OK [02_04_neg_04_dup_tenant_init_key.log] uk_tenant_init_request_key
+  02_05_neg_05_dup_merchant_request_key.log -> exit 1 (expected failure)
+  ASSERT OK [02_05_neg_05_dup_merchant_request_key.log] ERROR 1062
+  ASSERT OK [02_05_neg_05_dup_merchant_request_key.log] uk_merchant_tenant_request
+  02_06_neg_06_dup_store_request_key.log -> exit 1 (expected failure)
+  ASSERT OK [02_06_neg_06_dup_store_request_key.log] ERROR 1062
+  ASSERT OK [02_06_neg_06_dup_store_request_key.log] uk_store_merchant_request
+  02_07_post_negative_residue_check.log -> exit 0
+  ASSERT OK [02_07_post_negative_residue_check.log] RESIDUE_CHECK_PASS
+  02_08_positive_uniqueness_scope.log -> exit 0
+  ASSERT OK [02_08_positive_uniqueness_scope.log] POSITIVE_UNIQUENESS_PASS	2	1	2	2
+  02_09_post_positive_residue_check.log -> exit 0
+  ASSERT OK [02_09_post_positive_residue_check.log] RESIDUE_CHECK_PASS
+=== 场景 3：P0 已迁移防重入（P0-02C/P0-06/P0-11/P0-12 阻断，exit 0） ===
+  03_01_p0_reentry_after_migration.log -> exit 0
+  ASSERT OK [03_01_p0_reentry_after_migration.log] 38	P0_BLOCKED
+  ASSERT OK [03_01_p0_reentry_after_migration.log] P0-11
+  ASSERT OK [03_01_p0_reentry_after_migration.log] P0-12
+=== 场景 4：结构回滚 SHOW CREATE TABLE 精确比对 ===
+  04_01_rollback_structure.log -> exit 0
+  ASSERT OK [04_01_rollback_structure.log] STRUCTURE_ROLLBACK_DONE
+  MATCH: SHOW CREATE TABLE baseline vs structure rollback
+=== 场景 5：迁移前快照恢复 + 全表 CHECKSUM 比对 ===
+  05_02_snapshot_restore.log -> exit 0
+  05_03_snapshot_restore_check.log -> exit 0
+  ASSERT OK [05_03_snapshot_restore_check.log] RESTORE_CHECK_PASS
+  MATCH: SHOW CREATE TABLE baseline vs snapshot restore
+  MATCH: CHECKSUM TABLE baseline vs snapshot restore
+=== 场景 6：P2 默认商户幂等键不一致保护（先于事务阻断） ===
+  06_baseline.log -> exit 0
+  06_02_fixture_valid.log -> exit 0
+  06_03_P0_precheck.log -> exit 0
+  ASSERT OK [06_03_P0_precheck.log] 0	P0_PASS
+  06_04_P1_schema.log -> exit 0
+  06_06_P2_guard_blocked.log -> exit 1 (expected failure)
+  ASSERT OK [06_06_P2_guard_blocked.log] ERROR 1644
+  ASSERT OK [06_06_P2_guard_blocked.log] P2 blocked: default merchant request key/hash mismatch
+  06_07_p2_guard_unchanged_check.log -> exit 0
+  ASSERT OK [06_07_p2_guard_unchanged_check.log] P2_GUARD_UNCHANGED_PASS
+=== 场景 7：P0 阻断矩阵（20 项）且不执行 DDL ===
+  07_baseline.log -> exit 0
+  07_02_fixture_blocker.log -> exit 0
+  07_03_P0_blocker.log -> exit 0
+  ASSERT OK [07_03_P0_blocker.log] 20	P0_BLOCKED
+  07_04_blocker_schema_unchanged.log -> exit 0
+  ASSERT OK [07_04_blocker_schema_unchanged.log] BLOCKER_SCHEMA_UNCHANGED_PASS
+=== 场景 8：P0-10A/10B 既有唯一键重复检测（隔离库临时移除既有 UK 构造） ===
+  08_baseline.log -> exit 0
+  08_02_fixture_valid.log -> exit 0
+  08_04_insert_duplicate_fixture.log -> exit 0
+  08_05_P0_detects_existing_duplicates.log -> exit 0
+  ASSERT OK [08_05_P0_detects_existing_duplicates.log] 2	P0_BLOCKED
+  ASSERT OK [08_05_P0_detects_existing_duplicates.log] P0-10A
+  ASSERT OK [08_05_P0_detects_existing_duplicates.log] 101:1199
+  ASSERT OK [08_05_P0_detects_existing_duplicates.log] P0-10B
+  ASSERT OK [08_05_P0_detects_existing_duplicates.log] 101:R_TENANT_ADMIN
+=== ALL_PASS ===

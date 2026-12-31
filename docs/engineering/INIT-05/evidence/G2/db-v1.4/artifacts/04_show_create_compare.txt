@@ -1,0 +1,1 @@
+MATCH (SHOW CREATE TABLE baseline vs structure rollback): 112 lines

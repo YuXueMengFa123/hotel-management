@@ -1,0 +1,14 @@
+hotel_platform.ht_platform_config	2384332217
+hotel_platform.ht_city	1214566818
+hotel_platform.ht_tenant	4010081489
+hotel_platform.ht_tenant_membership	2778587643
+hotel_platform.ht_tenant_role	3148770481
+hotel_platform.ht_tenant_role_permission	1574657430
+hotel_platform.ht_tenant_membership_role	784569397
+hotel_platform.ht_event_outbox	2307808715
+hotel_merchant.ht_merchant	617576053
+hotel_merchant.ht_store	4258814136
+hotel_merchant.ht_store_business_config	3915822520
+hotel_merchant.ht_merchant_user	3755619731
+hotel_merchant.ht_store_user	191878526
+hotel_merchant.ht_event_outbox	370283169

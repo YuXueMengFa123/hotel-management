@@ -1,0 +1,112 @@
+ht_platform_config	CREATE TABLE `ht_platform_config` (
+  `id` bigint NOT NULL COMMENT '主键ID，使用雪花算法或统一ID服务生成',
+  `config_key` varchar(128) NOT NULL COMMENT '配置项键名',
+  `config_value` text COMMENT '配置项值',
+  `config_type` varchar(32) NOT NULL DEFAULT 'STRING' COMMENT '配置值类型',
+  `config_desc` varchar(255) DEFAULT NULL COMMENT '配置项说明',
+  `status` tinyint NOT NULL DEFAULT '1' COMMENT '启用状态：0-禁用，1-启用',
+  `create_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间（UTC）',
+  `update_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '最后更新时间（UTC）',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_config_key` (`config_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='平台配置'
+ht_city	CREATE TABLE `ht_city` (
+  `id` bigint NOT NULL COMMENT '主键ID，使用雪花算法或统一ID服务生成',
+  `parent_id` bigint NOT NULL DEFAULT '0' COMMENT '上级城市或父级记录ID',
+  `city_code` varchar(20) NOT NULL COMMENT '城市行政区划代码',
+  `city_name` varchar(64) NOT NULL COMMENT '城市名称',
+  `city_level` tinyint NOT NULL COMMENT '行政区划级别',
+  `sort_no` int NOT NULL DEFAULT '0' COMMENT '显示排序值',
+  `status` tinyint NOT NULL DEFAULT '1' COMMENT '启用状态：0-禁用，1-启用',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_city_code` (`city_code`),
+  KEY `idx_parent_sort` (`parent_id`,`sort_no`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='城市信息'
+ht_tenant	CREATE TABLE `ht_tenant` (
+  `id` bigint NOT NULL COMMENT '主键ID，使用雪花算法或统一ID服务生成',
+  `tenant_no` varchar(32) NOT NULL COMMENT '租户编号，全平台唯一',
+  `tenant_name` varchar(128) NOT NULL COMMENT '租户名称',
+  `tenant_type` varchar(16) NOT NULL DEFAULT 'SINGLE' COMMENT '租户类型：GROUP-集团；SINGLE-单体',
+  `tenant_status` varchar(20) NOT NULL DEFAULT 'PENDING' COMMENT '租户状态：PENDING/ACTIVE/SUSPENDED/CLOSED',
+  `init_status` varchar(20) NOT NULL DEFAULT 'PENDING' COMMENT '默认商户初始化状态：PENDING/PROCESSING/SUCCESS/FAILED',
+  `default_merchant_id` bigint DEFAULT NULL COMMENT '默认商户ID，由商户服务异步创建并回填',
+  `contact_name` varchar(64) DEFAULT NULL COMMENT '租户联系人',
+  `contact_phone` varchar(32) DEFAULT NULL COMMENT '租户联系电话',
+  `expire_time` datetime(3) DEFAULT NULL COMMENT '租户服务到期时间（UTC），为空表示不设到期时间',
+  `remark` varchar(500) DEFAULT NULL COMMENT '备注信息',
+  `version` bigint NOT NULL DEFAULT '0' COMMENT '乐观锁版本号',
+  `create_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间（UTC）',
+  `update_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '最后更新时间（UTC）',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_tenant_no` (`tenant_no`),
+  KEY `idx_tenant_status` (`tenant_status`,`create_time`),
+  KEY `idx_init_status` (`init_status`,`create_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='租户主表'
+ht_tenant_membership	CREATE TABLE `ht_tenant_membership` (
+  `id` bigint NOT NULL COMMENT '主键ID，使用雪花算法或统一ID服务生成',
+  `tenant_id` bigint NOT NULL COMMENT '所属租户ID',
+  `sys_user_id` bigint NOT NULL COMMENT '关联若依系统用户主键ID',
+  `membership_status` varchar(20) NOT NULL DEFAULT 'INVITED' COMMENT '成员状态：INVITED/ACTIVE/DISABLED/QUIT',
+  `is_owner` tinyint NOT NULL DEFAULT '0' COMMENT '是否租户所有者：0-否，1-是',
+  `joined_time` datetime(3) DEFAULT NULL COMMENT '加入租户时间（UTC）',
+  `create_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间（UTC）',
+  `update_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '最后更新时间（UTC）',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_tenant_user` (`tenant_id`,`sys_user_id`),
+  KEY `idx_user_status` (`sys_user_id`,`membership_status`),
+  KEY `idx_tenant_status` (`tenant_id`,`membership_status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='租户成员关系'
+ht_tenant_role	CREATE TABLE `ht_tenant_role` (
+  `id` bigint NOT NULL COMMENT '主键ID，使用雪花算法或统一ID服务生成',
+  `tenant_id` bigint NOT NULL COMMENT '所属租户ID',
+  `role_code` varchar(64) NOT NULL COMMENT '租户内角色编码',
+  `role_name` varchar(128) NOT NULL COMMENT '角色名称',
+  `data_scope_type` varchar(32) NOT NULL DEFAULT 'ALL_MERCHANT' COMMENT '数据范围：ALL_MERCHANT/ASSIGNED_MERCHANT/ASSIGNED_STORE',
+  `is_system` tinyint NOT NULL DEFAULT '0' COMMENT '是否系统内置角色：0-否，1-是',
+  `role_status` tinyint NOT NULL DEFAULT '1' COMMENT '角色状态：0-禁用，1-启用',
+  `create_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间（UTC）',
+  `update_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '最后更新时间（UTC）',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_tenant_role_code` (`tenant_id`,`role_code`),
+  KEY `idx_tenant_status` (`tenant_id`,`role_status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='租户角色'
+ht_merchant	CREATE TABLE `ht_merchant` (
+  `id` bigint NOT NULL COMMENT '主键ID，使用雪花算法或统一ID服务生成',
+  `tenant_id` bigint NOT NULL COMMENT '所属租户ID，用于租户数据隔离',
+  `merchant_no` varchar(32) NOT NULL COMMENT '商户编号',
+  `merchant_name` varchar(128) NOT NULL COMMENT '商户名称',
+  `contact_name` varchar(64) DEFAULT NULL COMMENT '联系人姓名',
+  `contact_phone` varchar(32) DEFAULT NULL COMMENT '联系人电话',
+  `merchant_status` varchar(20) NOT NULL DEFAULT 'PENDING' COMMENT '商户状态',
+  `settlement_mode` varchar(20) NOT NULL DEFAULT 'PLATFORM' COMMENT '商户收款模式：PLATFORM-平台统一收款；MERCHANT-商户独立收款',
+  `commission_rate` decimal(8,4) NOT NULL DEFAULT '0.0000' COMMENT '商户默认佣金比例，按小数保存，例如0.0500表示5%',
+  `remark` varchar(500) DEFAULT NULL COMMENT '备注信息',
+  `create_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间（UTC）',
+  `update_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '最后更新时间（UTC）',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_merchant_no` (`merchant_no`),
+  KEY `idx_tenant_id` (`tenant_id`),
+  KEY `idx_merchant_status` (`merchant_status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='商户主表'
+ht_store	CREATE TABLE `ht_store` (
+  `id` bigint NOT NULL COMMENT '主键ID，使用雪花算法或统一ID服务生成',
+  `tenant_id` bigint NOT NULL COMMENT '所属租户ID，用于租户数据隔离',
+  `merchant_id` bigint NOT NULL COMMENT '所属商户ID，用于商户数据隔离',
+  `store_no` varchar(32) NOT NULL COMMENT '门店编号',
+  `store_name` varchar(128) NOT NULL COMMENT '门店名称',
+  `province_code` varchar(20) DEFAULT NULL COMMENT '省级行政区划代码',
+  `city_code` varchar(20) DEFAULT NULL COMMENT '城市行政区划代码',
+  `district_code` varchar(20) DEFAULT NULL COMMENT '区县行政区划代码',
+  `address` varchar(255) DEFAULT NULL COMMENT '地址文本',
+  `longitude` decimal(10,7) DEFAULT NULL COMMENT '经度',
+  `latitude` decimal(10,7) DEFAULT NULL COMMENT '纬度',
+  `timezone` varchar(64) NOT NULL DEFAULT 'Asia/Shanghai' COMMENT '门店IANA时区标识，用于当地入住日期和营业时间换算',
+  `store_status` varchar(20) NOT NULL DEFAULT 'PENDING' COMMENT '门店状态',
+  `create_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) COMMENT '创建时间（UTC）',
+  `update_time` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3) COMMENT '最后更新时间（UTC）',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_merchant_store_no` (`merchant_id`,`store_no`),
+  KEY `idx_tenant_id` (`tenant_id`),
+  KEY `idx_merchant_status` (`merchant_id`,`store_status`),
+  KEY `idx_city_status` (`city_code`,`store_status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='门店主表'

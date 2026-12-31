@@ -1,0 +1,30 @@
+test_code	expected	actual	passed
+CHK-01	1	1	1
+CHK-02	1	1	1
+CHK-03	2	2	1
+CHK-04	1	1	1
+CHK-05	4	4	1
+CHK-06	2	2	1
+CHK-07	1	1	1
+CHK-08	4	4	1
+CHK-09	3	3	1
+CHK-10	7	7	1
+CHK-11	4	4	1
+CHK-12	1	1	1
+CHK-13	9	9	1
+CHK-14	1	1	1
+CHK-15	2	2	1
+CHK-16	1	1	1
+CHK-17	2	2	1
+CHK-18	1	1	1
+CHK-19	1	1	1
+CHK-20	2	2	1
+CHK-21	2	2	1
+CHK-22	2	2	1
+CHK-23	2	2	1
+CHK-24	7	7	1
+CHK-25	0	0	1
+total_checks	passed_checks	failed_checks
+25	25	0
+checks_result
+CHECKS_PASS

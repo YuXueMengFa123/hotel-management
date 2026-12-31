@@ -1,0 +1,2 @@
+rollback_result	data_note
+STRUCTURE_ROLLBACK_DONE	P2 数据值仍需由迁移前快照恢复，本脚本不修改数据

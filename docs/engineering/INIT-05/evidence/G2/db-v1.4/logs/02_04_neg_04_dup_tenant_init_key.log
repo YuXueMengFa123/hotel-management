@@ -1,0 +1,1 @@
+ERROR 1062 (23000) at line 2: Duplicate entry 'LEGACY_INIT_101' for key 'ht_tenant.uk_tenant_init_request_key'

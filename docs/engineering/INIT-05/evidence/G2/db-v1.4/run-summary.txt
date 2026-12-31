@@ -1,0 +1,8 @@
+INIT-05 DB V1.4 隔离 MySQL 8 验证：PASS
+run_at_local=2026-12-31T15:14:04+08:00
+docker_server=29.10.2
+mysql_image=mysql:8.0
+mysql_server=8.0.46
+repo_head=a073a9597dc4f24959be95da1dfe1751d7cbb8d1
+scenarios=valid_migration;unique_constraints;P0_reentry;structure_rollback;snapshot_restore;P2_guard;P0_blocker_matrix;P0_10_detection
+result=ALL_PASS

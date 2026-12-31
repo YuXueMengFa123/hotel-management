@@ -1,0 +1,42 @@
+mysql_version	sql_mode	character_set_server	collation_server	system_time_zone	checked_at_utc
+8.0.46	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	utf8mb4	utf8mb4_0900_ai_ci	UTC	2026-12-31 07:13:42.969
+tenant_type	tenant_status	init_status	tenant_count
+GROUP	ACTIVE	NOT_APPLICABLE	1
+SINGLE	ACTIVE	SUCCESS	1
+SINGLE	CLOSED	SUCCESS	1
+SINGLE	PENDING	FAILED	2
+SINGLE	SUSPENDED	SUCCESS	2
+tenant_id	tenant_type	tenant_status	init_status	default_merchant_id	merchant_no	default_merchant_status
+100	GROUP	ACTIVE	NOT_APPLICABLE	NULL	NULL	NULL
+101	SINGLE	ACTIVE	SUCCESS	201	M201	ACTIVE
+102	SINGLE	PENDING	FAILED	NULL	NULL	NULL
+103	SINGLE	PENDING	FAILED	NULL	NULL	NULL
+104	SINGLE	SUSPENDED	SUCCESS	205	M205	ACTIVE
+105	SINGLE	SUSPENDED	SUCCESS	206	M206	SUSPENDED
+106	SINGLE	CLOSED	SUCCESS	207	M207	CLOSED
+id	tenant_id	role_code	role_name	data_scope_type	role_status
+300	100	GROUP_OWNER	集团管理员	ALL_MERCHANT	1
+301	101	R_TENANT_ADMIN	租户管理员	ALL_MERCHANT	1
+302	101	R_CASHIER	收银员	ASSIGNED_STORE	1
+303	102	R_TENANT_ADMIN	租户管理员	ALL_MERCHANT	1
+check_code	check_name	blocker_count	blocker_ids	required_action
+P0-01	MySQL 主版本 >= 8	0	8.0.46	升级到 MySQL 8.0 并重新评审后再迁移
+P0-02A	ht_tenant.tenant_type 未知值	0	-	人工修正租户类型后再迁移
+P0-02B	ht_tenant.tenant_status 未知值	0	-	人工修正租户状态后再迁移
+P0-02C	ht_tenant.init_status 未知值	1	100	人工修正初始化状态后再迁移
+P0-02D	ht_tenant_membership.membership_status 未知值	0	-	人工修正成员状态后再迁移
+P0-02E	ht_tenant_role.data_scope_type 未知值	0	-	人工修正角色数据范围后再迁移
+P0-03	默认商户引用缺失、悬空或跨租户	0	-	人工修复 default_merchant_id 或商户归属后再迁移
+P0-04	GROUP 租户存在 default_merchant_id	0	-	人工核对并清空 GROUP 默认商户引用后再迁移
+P0-05	SINGLE ACTIVE 初始化/默认商户不合规	0	-	人工修复为 SUCCESS + 同租户 ACTIVE 默认商户，或按审批清单处置
+P0-06	SINGLE PENDING 状态组合不可迁移	2	102,103	人工核对并处置：仅 PENDING/PROCESSING 且无默认商户可置 FAILED+人工重试
+P0-07	SINGLE SUSPENDED/CLOSED/DISABLED 未成功初始化	0	-	人工核对处置：非 ACTIVE 租户须已 SUCCESS 且存在同租户默认商户
+P0-08A	每租户 is_owner=1 成员数不等于 1	0	-	人工修复 owner 唯一性后再迁移
+P0-08B	ht_tenant_membership.is_owner 非 0/1	0	-	人工修正 owner 标记后再迁移
+P0-09	同租户 ht_tenant_role.role_name 重复	0	-	人工合并或改名重复角色后再迁移；不自动重命名
+P0-10A	uk_tenant_user 重复计数	0	-	人工修复成员唯一性后再迁移
+P0-10B	uk_tenant_role_code 重复计数	0	-	人工修复角色编码唯一性后再迁移
+P0-11	V1.4 目标列已存在（疑似已迁移/部分迁移）	29	hotel_merchant.ht_merchant.address,hotel_merchant.ht_merchant.city_code,hotel_merchant.ht_merchant.default_guard,hotel_merchant.ht_merchant.is_default,hotel_merchant.ht_merchant.request_hash,hotel_merchant.ht_merchant.request_key,hotel_merchant.ht_merchant.version,hotel_merchant.ht_store.contact_name,hotel_merchant.ht_store.contact_phone,hotel_merchant.ht_store.remark,hotel_merchant.ht_store.request_hash,hotel_merchant.ht_store.request_key,hotel_merchant.ht_store.store_type,hotel_merchant.ht_store.version,hotel_platform.ht_city.version,hotel_platform.ht_platform_config.version,hotel_platform.ht_tenant.init_attempt_count,hotel_platform.ht_tenant.init_error_code,hotel_platform.ht_tenant.init_error_message,hotel_platform.ht_tenant.init_last_attempt_time,hotel_platform.ht_tenant.init_request_hash,hotel_platform.ht_tenant.init_request_key,hotel_platform.ht_tenant_membership.employee_name,hotel_platform.ht_tenant_membership.employee_no,hotel_platform.ht_tenant_membership.expire_time,hotel_platform.ht_tenant_membership.owner_guard,hotel_platform.ht_tenant_membership.version,hotel_platform.ht_tenant_role.remark,hotel_platform.ht_tenant_role.version	不得重复迁移；先核对迁移记录并走备份恢复/变更评审
+P0-12	V1.4 目标唯一键已存在（疑似已迁移/部分迁移）	6	hotel_merchant.ht_merchant.uk_merchant_tenant_default,hotel_merchant.ht_merchant.uk_merchant_tenant_request,hotel_merchant.ht_store.uk_store_merchant_request,hotel_platform.ht_tenant.uk_tenant_init_request_key,hotel_platform.ht_tenant_membership.uk_tenant_owner_guard,hotel_platform.ht_tenant_role.uk_tenant_role_name	不得重复迁移；先核对迁移记录并走备份恢复/变更评审
+blocker_total	p0_result
+38	P0_BLOCKED
